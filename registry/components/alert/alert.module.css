@@ -13,3 +13,6 @@
 .dismiss:active { transform: scale(.96); transition-duration: var(--duration-instant); transition-timing-function: var(--ease-standard); }
 @media (hover: hover) and (pointer: fine) { .dismiss:hover { background: var(--surface-muted); color: var(--foreground); } }
 @media (prefers-reduced-motion: reduce) { .dismiss { transition: none; } .dismiss:active { transform: none; } }
+
+/* AnimatePresence pops the outgoing .description out of flow at its measured offset; its margin would then move it as it leaves. */
+.description[data-motion-pop-id] { margin: 0; }

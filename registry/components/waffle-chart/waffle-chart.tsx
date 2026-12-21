@@ -175,7 +175,7 @@ export function WaffleChart({ data, label, unit = "", formatValue, rows = 10, co
 
   // The tooltip glides between cells on its own spring and stays inside the figure.
   const tipX = useMotionValue(0), tipY = useMotionValue(0);
-  const follow = { stiffness: 520, damping: 44, restDelta: .01 };
+  const follow = { ...motionTokens.spring.responsive, restDelta: .01 };
   const glideX = useSpring(tipX, follow), glideY = useSpring(tipY, follow);
   const wasShown = useRef(false);
   useLayoutEffect(() => {
@@ -261,6 +261,7 @@ export function WaffleChart({ data, label, unit = "", formatValue, rows = 10, co
             style={{ width: size, height: size, "--cell": colorOf(cell.key), "--delay": `${delay}s` } as CSSProperties}
             initial={reduced ? false : { x, y, scale: .4, opacity: 0 }}
             animate={shown ? { x, y, scale: dip, opacity: cell.key === null ? 0 : 1 } : { x, y, scale: .4, opacity: 0 }}
+            // motion: cells travelling between categories dip in scale along the way; a chart re-draw keeps its own keyframe length.
             transition={reduced ? { duration: 0 } : {
               x: { ...settle, delay }, y: { ...settle, delay },
               scale: travel ? { duration: .62, times: [0, .42, 1], ease: motionTokens.ease.inOut, delay } : { ...spring.snappy, delay: delay * .6 },

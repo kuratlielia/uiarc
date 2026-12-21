@@ -33,7 +33,7 @@
 /* The graph column: a small toolbar and the scaled graph under it. */
 .canvas { display: grid; justify-items: center; gap: var(--space-4); min-width: 0; }
 .toolbar { display: flex; width: min(100%, 640px); align-items: center; justify-content: space-between; gap: var(--space-3); }
-.file { display: inline-flex; min-width: 0; align-items: center; gap: 8px; color: var(--text-secondary); font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace); font-size: 13px; }
+.file { display: inline-flex; min-width: 0; align-items: center; gap: 8px; color: var(--text-secondary); font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace); font-size: calc(var(--text-sm) - 1px); }
 .live { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--text-muted); transition: background-color var(--duration-standard) var(--ease-standard); }
 .live[data-on] { background: var(--success); }
 
@@ -49,7 +49,7 @@
   position: absolute; display: flex; align-items: center; gap: 12px;
   border: 1px solid var(--border); border-radius: 14px; padding: 0 14px;
   background: var(--surface); box-shadow: var(--node-shadow);
-  font-size: 13px; line-height: 1.3;
+  font-size: calc(var(--text-sm) - 1px); line-height: 1.3;
   transition: border-color var(--duration-standard) var(--ease-standard), opacity var(--duration-standard) var(--ease-standard), background-color var(--duration-standard) var(--ease-standard);
 }
 .node[data-status="running"] { border-color: color-mix(in oklab, var(--accent) 70%, var(--border)); background: color-mix(in oklab, var(--accent) 4%, var(--surface)); }
@@ -76,7 +76,7 @@
 .node[data-compact] .state { grid-column: 2; grid-row: 1; }
 
 /* The run summary under the graph. */
-.summary { position: absolute; left: 0; display: flex; height: 44px; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border-subtle); padding: 0 2px; color: var(--text-muted); font-size: 13px; }
+.summary { position: absolute; left: 0; display: flex; height: 44px; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border-subtle); padding: 0 2px; color: var(--text-muted); font-size: calc(var(--text-sm) - 1px); }
 .event { display: inline-flex; align-items: center; gap: 12px; }
 .event code { border: 1px solid var(--border-subtle); border-radius: 6px; padding: 1px 7px; background: var(--surface); color: var(--text-secondary); font-family: var(--font-mono, ui-monospace, "SF Mono", Menlo, monospace); font-size: var(--text-xs); }
 .num { font-variant-numeric: tabular-nums; }

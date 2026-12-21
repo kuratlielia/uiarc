@@ -56,7 +56,7 @@ textarea.control { white-space: pre-wrap; overflow-wrap: break-word; }
 .save:active, .cancel:active { transform: scale(.96); }
 @media (hover: hover) and (pointer: fine) { .save:hover { background: color-mix(in oklab, var(--foreground) 86%, var(--background)); } .cancel:hover { border-color: var(--border-strong); background: var(--surface-muted); color: var(--foreground); } }
 .pencil { margin-left: 2px; color: var(--text-muted); cursor: pointer; }
-.spinner { display: block; width: 14px; height: 14px; margin-left: 2px; border: 1.5px solid var(--text-muted); border-right-color: transparent; border-radius: var(--radius-pill); animation: spin .7s linear infinite; }
+.spinner { display: block; width: 14px; height: 14px; margin-left: 2px; border: 1.5px solid var(--text-muted); border-right-color: transparent; border-radius: var(--radius-pill); animation: spin .7s linear infinite; } /* motion: continuous spinner loop. */
 .saved { display: grid; margin-left: 1px; place-items: center; color: var(--success); }
 .failedIcon { margin-left: 1px; color: var(--danger); }
 

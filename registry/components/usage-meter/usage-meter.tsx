@@ -34,6 +34,7 @@ const { spring, duration, ease, blur } = motionTokens;
 /** Motion drops inherited velocity on time-defined springs, so values that retarget mid-flight run the same springs written as stiffness and damping. */
 const physical = ({ visualDuration, bounce }: { visualDuration: number; bounce: number }, restDelta = .001) => { const root = (2 * Math.PI) / (visualDuration * 1.2); return { type: "spring" as const, stiffness: root * root, damping: 2 * (1 - bounce) * root, restDelta, restSpeed: restDelta * 2 }; };
 const settle = physical(spring.smooth);
+// motion: the bars fill in once like a chart drawing in, a little longer than interface motion.
 const reveal = physical({ visualDuration: duration.considered + .1, bounce: 0 });
 const turn = physical(spring.smooth);
 const fit = physical(spring.morph, .01);
@@ -60,9 +61,9 @@ const rise: Variants = {
   gone: (direction: number) => ({ opacity: 0, y: `${-.3 * direction}em`, scale: 1, filter: `blur(${blur.subtle}px)`, transition: { duration: duration.instant, ease: [...ease.standard] } }),
 };
 const pop: Variants = {
-  hidden: { opacity: 0, y: 0, scale: .6, filter: `blur(${blur.subtle + 1}px)` },
+  hidden: { opacity: 0, y: 0, scale: .7, filter: `blur(${blur.subtle}px)` },
   shown: { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", transition: { ...spring.snappy, opacity: { duration: duration.fast, ease: [...ease.enter] }, filter: { duration: duration.fast, ease: [...ease.enter] } } },
-  gone: { opacity: 0, y: 0, scale: .6, filter: `blur(${blur.subtle + 1}px)`, transition: { duration: duration.instant, ease: [...ease.standard] } },
+  gone: { opacity: 0, y: 0, scale: .7, filter: `blur(${blur.subtle}px)`, transition: { duration: duration.instant, ease: [...ease.standard] } },
 };
 const fade: Variants = { hidden: { opacity: 0, y: 0, scale: 1, filter: "blur(0px)" }, shown: { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", transition: { duration: duration.fast } }, gone: { opacity: 0, y: 0, scale: 1, filter: "blur(0px)", transition: { duration: duration.instant } } };
 
@@ -238,7 +239,7 @@ export function UsageMeter({ label, segments, limit, unit = "", decimals = 1, fr
       const amount = store.get(segment.id);
       if (!amount || amount.get() === segment.value) return null;
       if (reduced) { amount.jump(segment.value); return null; }
-      return soon(() => animate(amount, segment.value, first ? { ...reveal, delay: index * .07 } : settle));
+      return soon(() => animate(amount, segment.value, first ? { ...reveal, delay: index * motionTokens.stagger.line } : settle));
     });
     return () => stops.forEach(stop => stop?.());
     // `values` carries every segment id and value.

@@ -70,7 +70,7 @@ const blurSoft = `blur(${motionTokens.blur.soft}px)`;
 const blurSubtle = `blur(${motionTokens.blur.subtle}px)`;
 const none = "blur(0px)";
 const instant: Transition = { duration: 0 };
-const exitSpring: Transition = { type: "spring", visualDuration: 0.28, bounce: 0 };
+const exitSpring: Transition = { ...motionTokens.spring.smooth };
 
 /** Values rise when they grow and fall when they shrink; the outgoing value leaves the opposite way. */
 const roll: Variants = {
@@ -161,7 +161,7 @@ function SubscribeControl({ reduce }: { reduce: boolean }) {
             </motion.form>}
             {state === "done" && <motion.div key="done" className={styles.subscribeDone} initial={{ opacity: 0, scale: 0.96, filter: blurSubtle }} animate={{ opacity: 1, scale: 1, filter: none }} exit={leave} transition={swap}>
               <svg className={styles.drawnCheck} width={15} height={15} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <motion.path d="M4 12.5l5 5L20 6.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={reduce ? instant : { duration: 0.42, ease: [...motionTokens.ease.standard], delay: 0.12 }} />
+                <motion.path d="M4 12.5l5 5L20 6.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={reduce ? instant : { duration: motionTokens.duration.considered, ease: [...motionTokens.ease.standard], delay: 0.12 }} />
               </svg>
               <span>Subscribed</span>
               <button ref={undoRef} type="button" className={styles.subscribeUndo} onClick={undo} aria-label={`Undo subscription for ${email.trim()}`}>Undo</button>
@@ -331,7 +331,7 @@ export function ChangelogFeed({
           const on = filters.includes(kind.id);
           return <button key={kind.id} type="button" className={styles.chip} data-kind={kind.id} aria-pressed={on} onClick={() => toggleFilter(kind.id)}>
             <motion.span className={styles.chipMark} aria-hidden="true" initial={false} animate={{ width: on ? 16 : 7, height: on ? 16 : 7 }} transition={reduce ? instant : motionTokens.spring.morph}>
-              <motion.span className={styles.chipTick} initial={false} animate={{ opacity: on ? 1 : 0, scale: on ? 1 : 0.4 }} transition={reduce ? instant : { ...motionTokens.spring.snappy, delay: on ? 0.05 : 0 }}><Check size={11} strokeWidth={2.6} /></motion.span>
+              <motion.span className={styles.chipTick} initial={false} animate={{ opacity: on ? 1 : 0, scale: on ? 1 : 0.7 }} transition={reduce ? instant : { ...motionTokens.spring.snappy, delay: on ? 0.05 : 0 }}><Check size={11} strokeWidth={2.6} /></motion.span>
             </motion.span>
             <span>{kind.label}</span>
             <span className={styles.chipCount}>{kindCounts[kind.id]}</span>

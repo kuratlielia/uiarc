@@ -93,23 +93,23 @@ function reducer(state: State, action: Action): State {
 /** Rows open and close their height on a spring that never overshoots; closing is a little quicker than opening. */
 const collapse = (reduced: boolean) => ({
   initial: { height: 0, opacity: 0 },
-  animate: { height: "auto", opacity: 1, transition: reduced ? { height: { duration: 0 }, opacity: { duration: .15 } } : { height: motionTokens.spring.smooth, opacity: { duration: motionTokens.duration.standard, ease: enter, delay: .04 } } },
-  exit: { height: 0, opacity: 0, transition: reduced ? { duration: 0 } : { height: { ...motionTokens.spring.smooth, visualDuration: .32 }, opacity: { duration: motionTokens.duration.fast, ease: standard } } },
+  animate: { height: "auto", opacity: 1, transition: reduced ? { height: { duration: 0 }, opacity: { duration: motionTokens.duration.fast } } : { height: motionTokens.spring.smooth, opacity: { duration: motionTokens.duration.standard, ease: enter, delay: .04 } } },
+  exit: { height: 0, opacity: 0, transition: reduced ? { duration: 0 } : { height: motionTokens.spring.smooth, opacity: { duration: motionTokens.duration.fast, ease: standard } } },
 });
 const rise: Variants = {
   enter: (direction: number) => ({ opacity: 0, y: `${.3 * direction}em`, filter: `blur(${motionTokens.blur.soft}px)` }),
-  center: { opacity: 1, y: "0em", filter: "blur(0px)", transition: { duration: .22, ease: enter } },
-  exit: (direction: number) => ({ opacity: 0, y: `${-.3 * direction}em`, filter: `blur(${motionTokens.blur.subtle}px)`, transition: { duration: .15, ease: standard } }),
+  center: { opacity: 1, y: "0em", filter: "blur(0px)", transition: { duration: motionTokens.duration.standard, ease: enter } },
+  exit: (direction: number) => ({ opacity: 0, y: `${-.3 * direction}em`, filter: `blur(${motionTokens.blur.subtle}px)`, transition: { duration: motionTokens.duration.fast, ease: standard } }),
 };
-const fade: Variants = { enter: { opacity: 0 }, center: { opacity: 1, transition: { duration: .15 } }, exit: { opacity: 0, transition: { duration: .1 } } };
+const fade: Variants = { enter: { opacity: 0 }, center: { opacity: 1, transition: { duration: motionTokens.duration.fast } }, exit: { opacity: 0, transition: { duration: motionTokens.duration.instant } } };
 const roll: Variants = {
   enter: (direction: number) => ({ opacity: 0, y: `${.45 * direction}em`, filter: `blur(${motionTokens.blur.subtle}px)` }),
   center: { opacity: 1, y: "0em", filter: "blur(0px)", transition: { y: motionTokens.spring.snappy, opacity: { duration: motionTokens.duration.fast }, filter: { duration: motionTokens.duration.fast } } },
-  exit: (direction: number) => ({ opacity: 0, y: `${-.45 * direction}em`, filter: `blur(${motionTokens.blur.subtle}px)`, transition: { duration: .14, ease: standard } }),
+  exit: (direction: number) => ({ opacity: 0, y: `${-.45 * direction}em`, filter: `blur(${motionTokens.blur.subtle}px)`, transition: { duration: motionTokens.duration.fast, ease: standard } }),
 };
 const iconSwap = (reduced: boolean) => reduced
-  ? { initial: { opacity: 0 }, animate: { opacity: 1, transition: { duration: .15 } }, exit: { opacity: 0, transition: { duration: .1 } } }
-  : { initial: { opacity: 0, scale: .6, filter: `blur(${motionTokens.blur.subtle}px)` }, animate: { opacity: 1, scale: 1, filter: "blur(0px)", transition: { scale: motionTokens.spring.snappy, opacity: { duration: motionTokens.duration.fast, ease: enter }, filter: { duration: motionTokens.duration.fast, ease: enter } } }, exit: { opacity: 0, scale: .6, filter: `blur(${motionTokens.blur.subtle}px)`, transition: { duration: .12, ease: standard } } };
+  ? { initial: { opacity: 0 }, animate: { opacity: 1, transition: { duration: motionTokens.duration.fast } }, exit: { opacity: 0, transition: { duration: motionTokens.duration.instant } } }
+  : { initial: { opacity: 0, scale: .6, filter: `blur(${motionTokens.blur.subtle}px)` }, animate: { opacity: 1, scale: 1, filter: "blur(0px)", transition: { scale: motionTokens.spring.snappy, opacity: { duration: motionTokens.duration.fast, ease: enter }, filter: { duration: motionTokens.duration.fast, ease: enter } } }, exit: { opacity: 0, scale: .6, filter: `blur(${motionTokens.blur.subtle}px)`, transition: { duration: motionTokens.duration.instant, ease: standard } } };
 
 /** Every label the slot can show sits invisibly underneath, so a swap never changes the slot's size. */
 function SwapText({ text, options, reduced }: { text: string; options: string[]; reduced: boolean }) {
@@ -298,7 +298,7 @@ export function OnboardingChecklist({ title, doneTitle = "You’re all set", ste
   const completed = steps.filter(step => state.settled.includes(step.id));
   const titleId = `${baseId}-title`, bodyId = `${baseId}-body`, groupId = `${baseId}-completed`;
   const bodyTransition: Transition = reduced ? { duration: 0 } : state.hidden
-    ? { height: { ...motionTokens.spring.smooth, visualDuration: .34 }, opacity: { duration: motionTokens.duration.fast, ease: standard } }
+    ? { height: motionTokens.spring.smooth, opacity: { duration: motionTokens.duration.fast, ease: standard } }
     : { height: motionTokens.spring.smooth, opacity: { duration: motionTokens.duration.standard, ease: enter, delay: .05 } };
 
   return <section ref={root} className={[styles.card, className].filter(Boolean).join(" ")} aria-labelledby={titleId} data-complete={allDone || undefined} data-hidden={state.hidden || undefined}>

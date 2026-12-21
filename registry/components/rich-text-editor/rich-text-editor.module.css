@@ -125,7 +125,7 @@
   -webkit-tap-highlight-color: transparent;
   transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), transform var(--duration-instant) var(--ease-standard);
 }
-.tool:active { transform: scale(.92); }
+.tool:active { transform: scale(.96); }
 .tool[aria-pressed="true"] { background: var(--accent-subtle); color: var(--accent-strong); }
 .tool:focus-visible { background: var(--surface-muted); color: var(--foreground); }
 @media (hover: hover) and (pointer: fine) { .tool:hover { background: var(--surface-muted); color: var(--foreground); } .tool[aria-pressed="true"]:hover { background: var(--accent-subtle); color: var(--accent-strong); } }
@@ -158,7 +158,7 @@
   transition: background-color var(--duration-standard) var(--ease-standard), color var(--duration-standard) var(--ease-standard), transform var(--duration-instant) var(--ease-standard);
 }
 .apply[data-ready] { background: var(--accent); color: var(--accent-foreground); }
-.apply:active { transform: scale(.92); }
+.apply:active { transform: scale(.96); }
 
 /* Slash menu. */
 .slash {

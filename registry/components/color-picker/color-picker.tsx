@@ -48,10 +48,11 @@ const physical = (visualDuration: number, bounce: number): Transition => {
   return { type: "spring", stiffness: root * root, damping: 2 * (1 - bounce) * root, mass: 1, restDelta: .0005, restSpeed: .005 };
 };
 /** Thumbs chase the pointer on a quick spring with a little life, so a click lands with a soft settle and a drag trails by a hair. */
-const thumbSpring = physical(.26, 0);
+const thumbSpring = physical(spring.snappy.visualDuration, 0);
 /** Under a finger or mouse drag the thumb stays glued to the pointer: a stiff spring with no bounce, so it never trails or wobbles. */
+// motion: a drag follower, not a transition; it stays near-instant so the thumb never trails the pointer.
 const dragSpring = physical(.1, 0);
-const openSpring = physical(spring.morph.visualDuration, .1), closeSpring = physical(.3, 0);
+const openSpring = physical(spring.morph.visualDuration, 0), closeSpring = physical(spring.snappy.visualDuration, 0);
 const instant: Transition = { duration: 0 };
 
 /* Color math. sRGB channels are 0 to 1. */
@@ -380,6 +381,7 @@ export function ColorPicker({
     const next = parseColor(draft, hsva.h);
     if (!next) {
       setInvalid(true);
+      // motion: an error shake is a physical keyframe effect with its own length.
       if (!reduced) animate(fieldX, [0, -5, 4, -2, 0], { duration: .32, ease: [...ease.standard] });
       return false;
     }

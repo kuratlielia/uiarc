@@ -69,9 +69,10 @@ const unresistY = (shown: number) => {
   return Math.sign(shown) * (FREE_Y + (1 / (1 - stretch / STRETCH_Y) - 1) * STRETCH_Y / .55);
 };
 const clampUnit = (value: number) => Math.min(1, Math.max(0, value));
+// motion: a thrown card's follow-through carries the gesture's velocity off screen, a physical effect
 const throwSpring = { type: "spring", visualDuration: .5, bounce: 0 } as const;
-const fadeOut = { duration: .22, delay: .12, ease: [...motionTokens.ease.standard] } as const;
-const reducedFade = { duration: .15, ease: "linear" } as const;
+const fadeOut = { duration: motionTokens.duration.standard, delay: .12, ease: [...motionTokens.ease.standard] } as const;
+const reducedFade = { duration: motionTokens.duration.fast, ease: "linear" } as const;
 
 function velocityOf(samples: { t: number; x: number; y: number }[], now: number): Point {
   const recent = samples.filter(sample => now - sample.t <= 80);

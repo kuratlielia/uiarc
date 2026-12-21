@@ -210,6 +210,8 @@ export function ActivityHeatmap({ days, label, period, unit: unitProp = CONTRIBU
   const [open, setOpen] = useState(false);
   const [change, setChange] = useState<Change>("instant");
   const openRef = useRef(false);
+  // Arrow keys land the bubble on the next day instantly; only pointer moves glide.
+  const keyedRef = useRef(false);
   const hideTimer = useRef(0);
   const tipX = useMotionValue(0), tipY = useMotionValue(0), tipWidth = useMotionValue<number | "auto">("auto");
 
@@ -250,7 +252,7 @@ export function ActivityHeatmap({ days, label, period, unit: unitProp = CONTRIBU
         animate(tipWidth, width, motionTokens.spring.morph);
       } else { tipX.jump(x); tipY.jump(y); tipWidth.jump(width); }
     };
-    place(open && openRef.current && !reduced);
+    place(open && openRef.current && !reduced && !keyedRef.current);
     openRef.current = open;
     if (!open) return;
     // The grid scrolls sideways on narrow screens; the bubble stays pinned to its cell while it does.
@@ -268,6 +270,7 @@ export function ActivityHeatmap({ days, label, period, unit: unitProp = CONTRIBU
 
   function onGridPointerOver(event: PointerEvent<HTMLDivElement>) {
     const hit = indexOf(event.target as Element);
+    keyedRef.current = false;
     if (hit) show(contentFor(hit.index, hit.cell));
   }
   function onGridPointerLeave(event: PointerEvent<HTMLDivElement>) {
@@ -292,6 +295,7 @@ export function ActivityHeatmap({ days, label, period, unit: unitProp = CONTRIBU
     const moves: Record<string, number> = { ArrowUp: hit.index - 1, ArrowDown: hit.index + 1, ArrowLeft: hit.index - 7, ArrowRight: hit.index + 7, Home: 0, End: model.length - 1 };
     if (event.key in moves) {
       event.preventDefault();
+      keyedRef.current = true;
       focusDay(Math.min(Math.max(moves[event.key]!, 0), model.length - 1));
     } else if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();

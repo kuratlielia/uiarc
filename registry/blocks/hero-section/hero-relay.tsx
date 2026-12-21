@@ -159,6 +159,7 @@ export function HeroRelay({ primaryAction = { label: "Start building", doneLabel
         className={styles.canvas}
         initial={animateIn ? { opacity: 0, y: 24 } : false}
         animate={{ opacity: 1, y: 0 }}
+        // motion: page-load hero canvas reveal, a one-off entrance timeline.
         transition={{ duration: 1, ease: ease.enter, delay: .28 }}
       >
         <div className={styles.toolbar}>
@@ -179,7 +180,7 @@ export function HeroRelay({ primaryAction = { label: "Start building", doneLabel
                     className={styles.flow}
                     initial={false}
                     animate={{ pathLength: lit ? 1 : 0, opacity: lit ? 1 : 0 }}
-                    transition={lit && !reduced ? { pathLength: { duration: PHASES[edge.phase]! / 1000, ease: ease.inOut }, opacity: { duration: .08 } } : { duration: 0 }}
+                    transition={lit && !reduced ? { pathLength: { duration: PHASES[edge.phase]! / 1000, ease: ease.inOut }, opacity: { duration: motionTokens.duration.instant } } : { duration: 0 }}
                   />
                 </g>;
               })}

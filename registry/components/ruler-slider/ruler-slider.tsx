@@ -181,6 +181,7 @@ export function RulerSlider({ label, value, defaultValue, onValueChange, onValue
     coasting.current = true;
     if (release < min || release > max) {
       // Past an end the band pulls the tape home with the speed it was thrown at.
+      // motion: a rubber-band return after a throw, a physical effect whose slight bounce is the point
       flight.current = animate(pos, clamp(release, min, max), { ...physical({ visualDuration: .5, bounce: .1 }), velocity, onComplete: done });
       return;
     }

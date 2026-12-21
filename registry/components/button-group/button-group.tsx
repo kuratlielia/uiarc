@@ -168,6 +168,8 @@ export function ButtonGroup({ items, menu, label, variant = "outline", size = "m
 
   const x = useMotionValue(0), y = useMotionValue(0), width = useMotionValue(0), height = useMotionValue(0), opacity = useMotionValue(0);
   const shown = useRef<string | null>(null);
+  // Keyboard moves land on the new segment instantly; only pointer moves glide.
+  const keyboardMove = useRef(false);
 
   useLayoutEffect(() => {
     const node = segmentIn(root.current, active);
@@ -179,8 +181,8 @@ export function ButtonGroup({ items, menu, label, variant = "outline", size = "m
     }
     const target = boxOf(root.current!, node);
     const values = [x, y, width, height];
-    if (!shown.current || reduced) {
-      // Arriving from nowhere, it appears in place; only moves between segments travel.
+    if (!shown.current || reduced || keyboardMove.current) {
+      // Arriving from nowhere, or moved by the keyboard, it appears in place; only pointer moves between segments travel.
       values.forEach((value, index) => value.jump(target[index]!));
       animate(opacity, 1, { duration: reduced ? motionTokens.duration.instant : motionTokens.duration.fast, ease: [...motionTokens.ease.standard] });
     } else {
@@ -245,9 +247,9 @@ export function ButtonGroup({ items, menu, label, variant = "outline", size = "m
     for (const node of segmentsIn(root.current)) if (inside(node, event.clientX, event.clientY)) return inert(node) ? null : node.dataset.key ?? null;
     return null;
   };
-  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => { if (event.pointerType !== "touch") setHover(hit(event)); };
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => { keyboardMove.current = false; if (event.pointerType !== "touch") setHover(hit(event)); };
   const onPointerLeave = () => setHover(null);
-  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => { if (event.button === 0) setPressed(hit(event)); };
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => { keyboardMove.current = false; if (event.button === 0) setPressed(hit(event)); };
 
   // Keyboard focus shows the highlight; a mouse click focuses without it, so nothing stays lit after the pointer leaves.
   const onFocus = (event: FocusEvent<HTMLDivElement>) => {
@@ -262,6 +264,7 @@ export function ButtonGroup({ items, menu, label, variant = "outline", size = "m
 
   // Tab visits every segment in order; arrow keys along the orientation, Home and End also move between them.
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    keyboardMove.current = true;
     if (event.defaultPrevented) return;
     // Disabled segments stay focusable (aria-disabled), so the keyboard can find them and hear why nothing happens.
     const list = segmentsIn(root.current).filter(node => !(node as HTMLButtonElement).disabled);

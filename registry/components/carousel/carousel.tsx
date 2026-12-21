@@ -170,6 +170,7 @@ export function Carousel({ label, children, index: controlledIndex, defaultIndex
     if (!running || !interval) return;
     const drain = drains[index];
     if (!drain) return;
+    // motion: the autoplay progress drains over the product interval, a timer rather than interface motion
     const controls = animate(drain, 1, { duration: (1 - drain.get()) * interval / 1000, ease: "linear", onComplete: () => advance() });
     return () => controls.stop();
   }, [running, index, interval, drains]);

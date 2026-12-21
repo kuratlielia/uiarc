@@ -21,8 +21,8 @@ const pressVariants: Variants = {
   pressed: (button: RefObject<HTMLButtonElement | null>) => ({ scale: (button.current?.offsetWidth ?? 0) > 220 ? .985 : .97, transition: { duration: motionTokens.duration.instant, ease: [...motionTokens.ease.standard] } }),
 };
 const rest: TargetAndTransition = { opacity: 1, y: 0, scale: 1, filter: "blur(0px)" };
-const labelIn = { duration: .16, ease: [...motionTokens.ease.enter] } as const;
-const labelOut: TargetAndTransition = { opacity: 0, transition: { duration: .1, ease: [...motionTokens.ease.standard] } };
+const labelIn = { duration: motionTokens.duration.fast, ease: [...motionTokens.ease.enter] } as const;
+const labelOut: TargetAndTransition = { opacity: 0, transition: { duration: motionTokens.duration.instant, ease: [...motionTokens.ease.standard] } };
 const iconIn: TargetAndTransition = { opacity: 0, scale: .6, filter: `blur(${motionTokens.blur.subtle}px)` };
 const iconOut: TargetAndTransition = { ...iconIn, transition: { duration: motionTokens.duration.fast, ease: [...motionTokens.ease.standard] } };
 /** The arrow leaves in the direction of the action and returns from behind once the button resets. */
@@ -53,7 +53,7 @@ function useMorphWidth(content: RefObject<HTMLElement | null>, key: string, redu
       const next = entry.contentRect.width;
       if (!next || !measured || reduced || performance.now() > armedUntil.current) { measured = next > 0; width.jump(next || "auto"); delete slot.dataset.morphing; return; }
       slot.dataset.morphing = "";
-      animate(width, next, { type: "spring", visualDuration: .24, bounce: 0, onComplete: () => { delete slot.dataset.morphing; } });
+      animate(width, next, { ...motionTokens.spring.morph, onComplete: () => { delete slot.dataset.morphing; } });
     });
     observer.observe(node);
     return () => observer.disconnect();

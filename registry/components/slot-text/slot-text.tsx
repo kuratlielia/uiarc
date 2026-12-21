@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { CSSProperties } from "react";
 import { AnimatePresence, animate, motion, useMotionValue, usePresence, useReducedMotion, useTransform, useVelocity } from "motion/react";
 import styles from "./slot-text.module.css";
+import { motionTokens } from "@/lib/motion-tokens";
 
 /**
  * Text and numbers that spin into their new value like slot machine reels. Every character is a reel; digits count through
@@ -130,7 +131,7 @@ function Reel({ char, order, entering, rising, duration, stagger, spins, reduced
   useLayoutEffect(() => {
     if (isPresent) return;
     if (reduced) { safeToRemove(); return; }
-    const exit = animate(width, 0, { type: "spring", visualDuration: .35, bounce: 0, onComplete: safeToRemove });
+    const exit = animate(width, 0, { ...motionTokens.spring.smooth, onComplete: safeToRemove });
     return () => exit.stop();
   }, [isPresent, safeToRemove, width, reduced]);
 

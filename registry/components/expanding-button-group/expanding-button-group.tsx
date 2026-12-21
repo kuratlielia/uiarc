@@ -57,7 +57,7 @@ const standard = [...motionTokens.ease.standard] as [number, number, number, num
 
 /** The label slides out from behind the icon as the width opens, and tucks back a little faster than it came. */
 const labelVariants: Variants = {
-  shown: { opacity: 1, x: 0, filter: "blur(0px)", transition: { duration: motionTokens.duration.standard, ease: enter, delay: .04 } },
+  shown: { opacity: 1, x: 0, filter: "blur(0px)", transition: { duration: motionTokens.duration.standard, ease: enter, delay: motionTokens.stagger.word } },
   hidden: { opacity: 0, x: -6, filter: `blur(${motionTokens.blur.subtle}px)`, transition: { duration: motionTokens.duration.instant, ease: standard } },
 };
 const reducedLabelVariants: Variants = {
@@ -79,7 +79,7 @@ const instant: Transition = { duration: motionTokens.duration.instant };
 /** The confirmation tick draws itself from its short stroke. */
 function DrawnCheck({ reduced }: { reduced: boolean }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-    <motion.path d="M4 12.5l5 5L20 6.5" initial={reduced ? false : { pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ pathLength: { duration: motionTokens.duration.standard, ease: enter, delay: .06 }, opacity: { duration: .05, delay: .06 } }} />
+    <motion.path d="M4 12.5l5 5L20 6.5" initial={reduced ? false : { pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 1 }} transition={{ pathLength: { duration: motionTokens.duration.standard, ease: enter, delay: motionTokens.stagger.word }, opacity: { duration: motionTokens.duration.instant, delay: motionTokens.stagger.word } }} />
   </svg>;
 }
 

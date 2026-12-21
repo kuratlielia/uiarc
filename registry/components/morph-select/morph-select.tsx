@@ -71,11 +71,13 @@ const physical = (visualDuration: number, bounce: number): Transition => {
   const root = 2 * Math.PI / (visualDuration * 1.2);
   return { type: "spring", stiffness: root * root, damping: 2 * (1 - bounce) * root, mass: 1 };
 };
-const GROW = physical(.4, 0), SHRINK = physical(.34, 0), GLIDE = physical(.28, 0), WIDTH = physical(.42, 0);
+/* motion: these springs were hand-tuned around the shared tokens (all bounce-free, under 300ms) and stay as they are. */
+/** Opening lands in under 300ms and folding back is quicker; the highlight and chevron answer fastest of all. None of them overshoot. */
+const GROW = physical(.28, 0), SHRINK = physical(.24, 0), GLIDE = physical(.18, 0), WIDTH = physical(.26, 0);
 /** Width that narrows never overshoots: dipping even half a pixel under the closed width ellipsizes the label and nudges the chevron. */
-const NARROW = physical(.42, 0);
+const NARROW = physical(.26, 0);
 /** The lifted label travels a touch faster than the surface folds, so the closing edge never catches it. */
-const FLY = physical(.3, 0);
+const FLY = physical(.22, 0);
 const OPEN_RADIUS = 22;
 const TYPEAHEAD_RESET = 600, PAGE = 8;
 
@@ -105,11 +107,11 @@ function matches(option: MorphSelectOption, needle: string) {
 
 /** Lid values roll with the list: a later option rises from below, an earlier one drops from above. */
 const valueVariants: Variants = {
-  enter: (change: Change) => change.fly ? { opacity: 1, x: change.fly.x, y: change.fly.y, filter: "blur(0px)" } : { opacity: 0, x: 0, y: `${change.dir * .5}em`, filter: `blur(${blur.soft}px)` },
+  enter: (change: Change) => change.fly ? { opacity: 1, x: change.fly.x, y: change.fly.y, filter: "blur(0px)" } : { opacity: 0, x: 0, y: `${change.dir * .4}em`, filter: `blur(${blur.subtle}px)` },
   rest: { opacity: 1, x: 0, y: 0, filter: "blur(0px)" },
-  exit: (change: Change) => ({ opacity: 0, x: 0, y: change.fly ? "-0.3em" : `${change.dir * -.45}em`, filter: `blur(${blur.subtle}px)`, transition: { duration: .12, ease: standard } }),
+  exit: (change: Change) => ({ opacity: 0, x: 0, y: change.fly ? "-0.3em" : `${change.dir * -.45}em`, filter: `blur(${blur.subtle}px)`, transition: { duration: motionTokens.duration.instant, ease: standard } }),
 };
-const valueFade: Variants = { enter: { opacity: 0 }, rest: { opacity: 1, x: 0, y: 0, filter: "blur(0px)" }, exit: { opacity: 0, transition: { duration: .1 } } };
+const valueFade: Variants = { enter: { opacity: 0 }, rest: { opacity: 1, x: 0, y: 0, filter: "blur(0px)" }, exit: { opacity: 0, transition: { duration: motionTokens.duration.instant } } };
 
 /** The closed trigger's width, rounded up. offsetWidth rounds to the nearest pixel, and half a pixel short is enough to ellipsize the label. */
 const triggerWidth = (node: HTMLElement) => {
@@ -218,13 +220,17 @@ export function MorphSelect({ label, hideLabel = false, items, value, defaultVal
   /* The highlight glides between options on its own spring and fades when nothing is active. */
   const hy = useMotionValue(0), hh = useMotionValue(0), ho = useMotionValue(0);
   const scrollIntent = useRef(false);
+  /** Keyboard moves are frequent and repeat fast, so the highlight lands at once; only a pointer gets the glide. */
+  const jumpHighlight = useRef(false);
   useLayoutEffect(() => {
     const node = open && current !== null ? optionRefs.current.get(current) : undefined;
-    if (!node) { animate(ho, 0, { duration: reduced || !open ? 0 : .12, ease: standard }); return; }
+    if (!node) { animate(ho, 0, { duration: reduced || !open ? 0 : motionTokens.duration.instant, ease: standard }); return; }
     const top = node.offsetTop, height = node.offsetHeight;
-    if (ho.get() < .05 || reduced) { hy.jump(top); hh.jump(height); }
+    const jump = jumpHighlight.current;
+    jumpHighlight.current = false;
+    if (ho.get() < .05 || reduced || jump) { hy.jump(top); hh.jump(height); }
     else { animate(hy, top, GLIDE); animate(hh, height, GLIDE); }
-    animate(ho, 1, { duration: reduced ? 0 : .12, ease: enter });
+    animate(ho, 1, { duration: reduced ? 0 : motionTokens.duration.instant, ease: enter });
     const scroller = scrollRef.current;
     if (scroller && scrollIntent.current) {
       scrollIntent.current = false;
@@ -300,6 +306,7 @@ export function MorphSelect({ label, hideLabel = false, items, value, defaultVal
   const move = (to: string | null | undefined) => {
     if (to === undefined || to === null) return;
     scrollIntent.current = true;
+    if (to !== current) jumpHighlight.current = true;
     setActive(to);
   };
 
@@ -355,6 +362,8 @@ export function MorphSelect({ label, hideLabel = false, items, value, defaultVal
 
   const onQuery = (next: string) => {
     setQuery(next);
+    // Filtering reshuffles the rows, so the highlight lands on the first match instead of travelling there.
+    jumpHighlight.current = true;
     setActive(null);
     scrollIntent.current = true;
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
@@ -389,7 +398,7 @@ export function MorphSelect({ label, hideLabel = false, items, value, defaultVal
             <span ref={slotRef} className={styles.slot} data-hidden={showSearch || undefined}>
               <AnimatePresence initial={false} custom={changeForLayer}>
                 <motion.span key={layerKey} className={styles.layer} custom={changeForLayer} variants={reduced ? valueFade : valueVariants} initial="enter" animate="rest" exit="exit"
-                  transition={reduced ? { duration: .12 } : changeForLayer.fly ? { x: FLY, y: FLY, opacity: { duration: 0 } } : { y: GLIDE, opacity: { duration: .2, ease: enter }, filter: { duration: .22, ease: enter } }}>
+                  transition={reduced ? { duration: motionTokens.duration.instant } : changeForLayer.fly ? { x: FLY, y: FLY, opacity: { duration: 0 } } : { y: GLIDE, opacity: { duration: motionTokens.duration.fast, ease: enter }, filter: { duration: motionTokens.duration.fast, ease: enter } }}>
                   {renderValue(selectedOption)}
                 </motion.span>
               </AnimatePresence>
@@ -398,7 +407,7 @@ export function MorphSelect({ label, hideLabel = false, items, value, defaultVal
 
           {canSearch && <motion.div className={styles.searchRow} inert={!showSearch || undefined} initial={false}
             animate={showSearch ? { opacity: 1, filter: "blur(0px)" } : { opacity: 0, filter: reduced ? "blur(0px)" : `blur(${blur.subtle}px)` }}
-            transition={showSearch ? { duration: .18, ease: enter, delay: reduced ? 0 : .04 } : { duration: .1, ease: standard }}>
+            transition={showSearch ? { duration: motionTokens.duration.fast, ease: enter, delay: reduced ? 0 : .02 } : { duration: motionTokens.duration.instant, ease: standard }}>
             <Search className={styles.searchIcon} size={16} strokeWidth={1.75} aria-hidden="true" />
             <input ref={inputRef} className={styles.input} type="text" role="combobox" aria-label={`Search ${label.toLowerCase()}`} aria-expanded={open} aria-controls={listId} aria-autocomplete="list"
               aria-activedescendant={open && current !== null ? optionId(indexOf.get(current) ?? 0) : undefined}
@@ -407,7 +416,7 @@ export function MorphSelect({ label, hideLabel = false, items, value, defaultVal
             <AnimatePresence initial={false}>
               {query && <motion.button key="clear" type="button" className={styles.clear} aria-label="Clear search" onPointerDown={event => event.preventDefault()}
                 onClick={() => { onQuery(""); inputRef.current?.focus(); }}
-                initial={{ opacity: 0, scale: .6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .6, transition: { duration: .1 } }} transition={reduced ? { duration: 0 } : GLIDE}>
+                initial={{ opacity: 0, scale: .7 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .7, transition: { duration: motionTokens.duration.instant } }} transition={reduced ? { duration: 0 } : GLIDE}>
                 <X size={14} strokeWidth={1.75} aria-hidden="true" />
               </motion.button>}
             </AnimatePresence>
@@ -421,8 +430,8 @@ export function MorphSelect({ label, hideLabel = false, items, value, defaultVal
 
         <motion.div ref={listFaceRef} className={styles.listFace}
           inert={!open || undefined} aria-hidden={!open || undefined} initial={false}
-          animate={open ? { opacity: 1, y: 0, filter: "blur(0px)" } : { opacity: 0, y: reduced ? 0 : -6, filter: reduced ? "blur(0px)" : `blur(${blur.subtle}px)` }}
-          transition={open ? { y: GROW, opacity: { duration: .2, ease: enter, delay: reduced ? 0 : .04 }, filter: { duration: .22, ease: enter, delay: .04 } } : { duration: .1, ease: standard }}>
+          animate={open ? { opacity: 1, y: 0, filter: "blur(0px)" } : { opacity: 0, y: reduced ? 0 : -4, filter: reduced ? "blur(0px)" : `blur(${blur.subtle}px)` }}
+          transition={open ? { y: GROW, opacity: { duration: motionTokens.duration.fast, ease: enter, delay: reduced ? 0 : .03 }, filter: { duration: motionTokens.duration.fast, ease: enter, delay: reduced ? 0 : .03 } } : { duration: motionTokens.duration.instant, ease: standard }}>
           <div ref={scrollRef} className={styles.scroll}>
             <div id={listId} className={styles.options} role="listbox" aria-labelledby={labelId}>
               <motion.span className={styles.highlight} style={{ y: hy, height: hh, opacity: ho }} aria-hidden="true" />

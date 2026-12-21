@@ -1,6 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "arc",
+  "name": "arc-v1",
   "homepage": "https://uiarc.dev",
   "items": [
     {
@@ -13,7 +13,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -57,7 +57,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -71,11 +71,11 @@
           "target": "@components/arc/button/button.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/button",
+      "docs": "Docs and live preview: https://uiarc.dev/components/button?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/button",
+        "docs": "https://uiarc.dev/components/button?version=1",
         "markdown": "https://uiarc.dev/components/button/markdown",
         "tags": [
           "action",
@@ -96,7 +96,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -110,11 +110,11 @@
           "target": "@components/arc/action-swap/action-swap.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/action-swap",
+      "docs": "Docs and live preview: https://uiarc.dev/components/action-swap?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/action-swap",
+        "docs": "https://uiarc.dev/components/action-swap?version=1",
         "markdown": "https://uiarc.dev/components/action-swap/markdown",
         "tags": [
           "action",
@@ -135,7 +135,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -149,11 +149,11 @@
           "target": "@components/arc/action-button/action-button.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/action-button",
+      "docs": "Docs and live preview: https://uiarc.dev/components/action-button?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/action-button",
+        "docs": "https://uiarc.dev/components/action-button?version=1",
         "markdown": "https://uiarc.dev/components/action-button/markdown",
         "tags": [
           "action",
@@ -175,7 +175,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -189,11 +189,11 @@
           "target": "@components/arc/split-button/split-button.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/split-button",
+      "docs": "Docs and live preview: https://uiarc.dev/components/split-button?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/split-button",
+        "docs": "https://uiarc.dev/components/split-button?version=1",
         "markdown": "https://uiarc.dev/components/split-button/markdown",
         "tags": [
           "action",
@@ -215,7 +215,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -229,11 +229,11 @@
           "target": "@components/arc/button-group/button-group.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/button-group",
+      "docs": "Docs and live preview: https://uiarc.dev/components/button-group?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/button-group",
+        "docs": "https://uiarc.dev/components/button-group?version=1",
         "markdown": "https://uiarc.dev/components/button-group/markdown",
         "tags": [
           "action",
@@ -256,8 +256,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/tooltip.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/tooltip.json"
       ],
       "files": [
         {
@@ -281,11 +281,11 @@
           "target": "@components/arc/tooltip/tooltip.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/floating-button-group",
+      "docs": "Docs and live preview: https://uiarc.dev/components/floating-button-group?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/floating-button-group",
+        "docs": "https://uiarc.dev/components/floating-button-group?version=1",
         "markdown": "https://uiarc.dev/components/floating-button-group/markdown",
         "tags": [
           "action",
@@ -307,7 +307,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -321,11 +321,11 @@
           "target": "@components/arc/expanding-button-group/expanding-button-group.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/expanding-button-group",
+      "docs": "Docs and live preview: https://uiarc.dev/components/expanding-button-group?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/expanding-button-group",
+        "docs": "https://uiarc.dev/components/expanding-button-group?version=1",
         "markdown": "https://uiarc.dev/components/expanding-button-group/markdown",
         "tags": [
           "action",
@@ -349,7 +349,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -363,11 +363,11 @@
           "target": "@components/arc/dropdown-menu/dropdown-menu.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/dropdown-menu",
+      "docs": "Docs and live preview: https://uiarc.dev/components/dropdown-menu?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/dropdown-menu",
+        "docs": "https://uiarc.dev/components/dropdown-menu?version=1",
         "markdown": "https://uiarc.dev/components/dropdown-menu/markdown",
         "tags": [
           "menu",
@@ -388,7 +388,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -402,11 +402,11 @@
           "target": "@components/arc/context-menu/context-menu.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/context-menu",
+      "docs": "Docs and live preview: https://uiarc.dev/components/context-menu?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/context-menu",
+        "docs": "https://uiarc.dev/components/context-menu?version=1",
         "markdown": "https://uiarc.dev/components/context-menu/markdown",
         "tags": [
           "menu",
@@ -423,11 +423,10 @@
         "actions"
       ],
       "dependencies": [
-        "lucide-react",
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -446,11 +445,11 @@
           "target": "@components/arc/lib/use-copy-feedback.ts"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/copy-button",
+      "docs": "Docs and live preview: https://uiarc.dev/components/copy-button?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/copy-button",
+        "docs": "https://uiarc.dev/components/copy-button?version=1",
         "markdown": "https://uiarc.dev/components/copy-button/markdown",
         "tags": [
           "action",
@@ -472,7 +471,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -486,11 +485,11 @@
           "target": "@components/arc/drawer/drawer.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/drawer",
+      "docs": "Docs and live preview: https://uiarc.dev/components/drawer?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/drawer",
+        "docs": "https://uiarc.dev/components/drawer?version=1",
         "markdown": "https://uiarc.dev/components/drawer/markdown",
         "tags": [
           "overlay",
@@ -511,8 +510,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/button.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/button.json"
       ],
       "files": [
         {
@@ -536,11 +535,11 @@
           "target": "@components/arc/button/button.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/theme-switch",
+      "docs": "Docs and live preview: https://uiarc.dev/components/theme-switch?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/theme-switch",
+        "docs": "https://uiarc.dev/components/theme-switch?version=1",
         "markdown": "https://uiarc.dev/components/theme-switch/markdown",
         "tags": [
           "theme",
@@ -562,8 +561,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/button.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/button.json"
       ],
       "files": [
         {
@@ -587,11 +586,11 @@
           "target": "@components/arc/button/button.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/theme-switch-eclipse",
+      "docs": "Docs and live preview: https://uiarc.dev/components/theme-switch-eclipse?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/theme-switch-eclipse",
+        "docs": "https://uiarc.dev/components/theme-switch-eclipse?version=1",
         "markdown": "https://uiarc.dev/components/theme-switch-eclipse/markdown",
         "tags": [
           "theme",
@@ -613,8 +612,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/button.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/button.json"
       ],
       "files": [
         {
@@ -638,11 +637,11 @@
           "target": "@components/arc/button/button.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/theme-switch-split",
+      "docs": "Docs and live preview: https://uiarc.dev/components/theme-switch-split?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/theme-switch-split",
+        "docs": "https://uiarc.dev/components/theme-switch-split?version=1",
         "markdown": "https://uiarc.dev/components/theme-switch-split/markdown",
         "tags": [
           "theme",
@@ -664,8 +663,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/button.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/button.json"
       ],
       "files": [
         {
@@ -689,11 +688,11 @@
           "target": "@components/arc/button/button.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/theme-switch-rise",
+      "docs": "Docs and live preview: https://uiarc.dev/components/theme-switch-rise?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/theme-switch-rise",
+        "docs": "https://uiarc.dev/components/theme-switch-rise?version=1",
         "markdown": "https://uiarc.dev/components/theme-switch-rise/markdown",
         "tags": [
           "theme",
@@ -714,7 +713,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -733,11 +732,11 @@
           "target": "@components/arc/lib/arc-provider.tsx"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/avatar",
+      "docs": "Docs and live preview: https://uiarc.dev/components/avatar?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/avatar",
+        "docs": "https://uiarc.dev/components/avatar?version=1",
         "markdown": "https://uiarc.dev/components/avatar/markdown",
         "tags": [
           "identity",
@@ -757,8 +756,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/avatar.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/avatar.json"
       ],
       "files": [
         {
@@ -787,11 +786,11 @@
           "target": "@components/arc/lib/arc-provider.tsx"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/avatar-group",
+      "docs": "Docs and live preview: https://uiarc.dev/components/avatar-group?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/avatar-group",
+        "docs": "https://uiarc.dev/components/avatar-group?version=1",
         "markdown": "https://uiarc.dev/components/avatar-group/markdown",
         "tags": [
           "identity",
@@ -811,7 +810,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -825,11 +824,11 @@
           "target": "@components/arc/input/input.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/input",
+      "docs": "Docs and live preview: https://uiarc.dev/components/input?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/input",
+        "docs": "https://uiarc.dev/components/input?version=1",
         "markdown": "https://uiarc.dev/components/input/markdown",
         "tags": [
           "field",
@@ -849,7 +848,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -863,11 +862,11 @@
           "target": "@components/arc/textarea/textarea.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/textarea",
+      "docs": "Docs and live preview: https://uiarc.dev/components/textarea?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/textarea",
+        "docs": "https://uiarc.dev/components/textarea?version=1",
         "markdown": "https://uiarc.dev/components/textarea/markdown",
         "tags": [
           "field",
@@ -889,7 +888,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -903,11 +902,11 @@
           "target": "@components/arc/select/select.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/select",
+      "docs": "Docs and live preview: https://uiarc.dev/components/select?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/select",
+        "docs": "https://uiarc.dev/components/select?version=1",
         "markdown": "https://uiarc.dev/components/select/markdown",
         "tags": [
           "field",
@@ -928,7 +927,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -942,11 +941,11 @@
           "target": "@components/arc/combobox/combobox.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/combobox",
+      "docs": "Docs and live preview: https://uiarc.dev/components/combobox?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/combobox",
+        "docs": "https://uiarc.dev/components/combobox?version=1",
         "markdown": "https://uiarc.dev/components/combobox/markdown",
         "tags": [
           "field",
@@ -967,7 +966,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -981,11 +980,11 @@
           "target": "@components/arc/checkbox/checkbox.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/checkbox",
+      "docs": "Docs and live preview: https://uiarc.dev/components/checkbox?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/checkbox",
+        "docs": "https://uiarc.dev/components/checkbox?version=1",
         "markdown": "https://uiarc.dev/components/checkbox/markdown",
         "tags": [
           "field",
@@ -1006,7 +1005,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1020,11 +1019,11 @@
           "target": "@components/arc/switch/switch.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/switch",
+      "docs": "Docs and live preview: https://uiarc.dev/components/switch?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/switch",
+        "docs": "https://uiarc.dev/components/switch?version=1",
         "markdown": "https://uiarc.dev/components/switch/markdown",
         "tags": [
           "toggle",
@@ -1045,7 +1044,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1059,11 +1058,11 @@
           "target": "@components/arc/multi-select/multi-select.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/multi-select",
+      "docs": "Docs and live preview: https://uiarc.dev/components/multi-select?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/multi-select",
+        "docs": "https://uiarc.dev/components/multi-select?version=1",
         "markdown": "https://uiarc.dev/components/multi-select/markdown",
         "tags": [
           "field",
@@ -1084,7 +1083,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1098,11 +1097,11 @@
           "target": "@components/arc/number-field/number-field.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/number-field",
+      "docs": "Docs and live preview: https://uiarc.dev/components/number-field?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/number-field",
+        "docs": "https://uiarc.dev/components/number-field?version=1",
         "markdown": "https://uiarc.dev/components/number-field/markdown",
         "tags": [
           "field",
@@ -1122,7 +1121,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1136,11 +1135,11 @@
           "target": "@components/arc/password-field/password-field.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/password-field",
+      "docs": "Docs and live preview: https://uiarc.dev/components/password-field?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/password-field",
+        "docs": "https://uiarc.dev/components/password-field?version=1",
         "markdown": "https://uiarc.dev/components/password-field/markdown",
         "tags": [
           "field",
@@ -1161,7 +1160,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1175,11 +1174,11 @@
           "target": "@components/arc/search-field/search-field.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/search-field",
+      "docs": "Docs and live preview: https://uiarc.dev/components/search-field?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/search-field",
+        "docs": "https://uiarc.dev/components/search-field?version=1",
         "markdown": "https://uiarc.dev/components/search-field/markdown",
         "tags": [
           "field",
@@ -1200,7 +1199,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1214,11 +1213,11 @@
           "target": "@components/arc/tag-input/tag-input.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/tag-input",
+      "docs": "Docs and live preview: https://uiarc.dev/components/tag-input?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/tag-input",
+        "docs": "https://uiarc.dev/components/tag-input?version=1",
         "markdown": "https://uiarc.dev/components/tag-input/markdown",
         "tags": [
           "field",
@@ -1239,7 +1238,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1253,11 +1252,11 @@
           "target": "@components/arc/file-dropzone/file-dropzone.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/file-dropzone",
+      "docs": "Docs and live preview: https://uiarc.dev/components/file-dropzone?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/file-dropzone",
+        "docs": "https://uiarc.dev/components/file-dropzone?version=1",
         "markdown": "https://uiarc.dev/components/file-dropzone/markdown",
         "tags": [
           "field",
@@ -1277,7 +1276,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1291,11 +1290,11 @@
           "target": "@components/arc/radio-group/radio-group.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/radio-group",
+      "docs": "Docs and live preview: https://uiarc.dev/components/radio-group?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/radio-group",
+        "docs": "https://uiarc.dev/components/radio-group?version=1",
         "markdown": "https://uiarc.dev/components/radio-group/markdown",
         "tags": [
           "field",
@@ -1315,7 +1314,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1329,11 +1328,11 @@
           "target": "@components/arc/segmented-control/segmented-control.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/segmented-control",
+      "docs": "Docs and live preview: https://uiarc.dev/components/segmented-control?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/segmented-control",
+        "docs": "https://uiarc.dev/components/segmented-control?version=1",
         "markdown": "https://uiarc.dev/components/segmented-control/markdown",
         "tags": [
           "control",
@@ -1354,7 +1353,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1373,11 +1372,11 @@
           "target": "@components/arc/calendar/calendar.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/calendar",
+      "docs": "Docs and live preview: https://uiarc.dev/components/calendar?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/calendar",
+        "docs": "https://uiarc.dev/components/calendar?version=1",
         "markdown": "https://uiarc.dev/components/calendar/markdown",
         "tags": [
           "date",
@@ -1398,8 +1397,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/calendar.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/calendar.json"
       ],
       "files": [
         {
@@ -1428,11 +1427,11 @@
           "target": "@components/arc/calendar/calendar.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/date-picker",
+      "docs": "Docs and live preview: https://uiarc.dev/components/date-picker?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/date-picker",
+        "docs": "https://uiarc.dev/components/date-picker?version=1",
         "markdown": "https://uiarc.dev/components/date-picker/markdown",
         "tags": [
           "date",
@@ -1453,7 +1452,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1467,11 +1466,11 @@
           "target": "@components/arc/time-picker/time-picker.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/time-picker",
+      "docs": "Docs and live preview: https://uiarc.dev/components/time-picker?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/time-picker",
+        "docs": "https://uiarc.dev/components/time-picker?version=1",
         "markdown": "https://uiarc.dev/components/time-picker/markdown",
         "tags": [
           "time",
@@ -1493,7 +1492,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1507,11 +1506,11 @@
           "target": "@components/arc/accordion/accordion.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/accordion",
+      "docs": "Docs and live preview: https://uiarc.dev/components/accordion?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/accordion",
+        "docs": "https://uiarc.dev/components/accordion?version=1",
         "markdown": "https://uiarc.dev/components/accordion/markdown",
         "tags": [
           "disclosure",
@@ -1533,7 +1532,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1547,11 +1546,11 @@
           "target": "@components/arc/dialog/dialog.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/dialog",
+      "docs": "Docs and live preview: https://uiarc.dev/components/dialog?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/dialog",
+        "docs": "https://uiarc.dev/components/dialog?version=1",
         "markdown": "https://uiarc.dev/components/dialog/markdown",
         "tags": [
           "modal",
@@ -1583,11 +1582,11 @@
           "target": "@components/arc/popover/popover.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/popover",
+      "docs": "Docs and live preview: https://uiarc.dev/components/popover?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/popover",
+        "docs": "https://uiarc.dev/components/popover?version=1",
         "markdown": "https://uiarc.dev/components/popover/markdown",
         "tags": [
           "overlay",
@@ -1608,7 +1607,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1622,11 +1621,11 @@
           "target": "@components/arc/tooltip/tooltip.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/tooltip",
+      "docs": "Docs and live preview: https://uiarc.dev/components/tooltip?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/tooltip",
+        "docs": "https://uiarc.dev/components/tooltip?version=1",
         "markdown": "https://uiarc.dev/components/tooltip/markdown",
         "tags": [
           "hint",
@@ -1648,7 +1647,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1662,11 +1661,11 @@
           "target": "@components/arc/tabs/tabs.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/tabs",
+      "docs": "Docs and live preview: https://uiarc.dev/components/tabs?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/tabs",
+        "docs": "https://uiarc.dev/components/tabs?version=1",
         "markdown": "https://uiarc.dev/components/tabs/markdown",
         "tags": [
           "navigation",
@@ -1687,7 +1686,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1701,11 +1700,11 @@
           "target": "@components/arc/expandable-card/expandable-card.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/expandable-card",
+      "docs": "Docs and live preview: https://uiarc.dev/components/expandable-card?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/expandable-card",
+        "docs": "https://uiarc.dev/components/expandable-card?version=1",
         "markdown": "https://uiarc.dev/components/expandable-card/markdown",
         "tags": [
           "disclosure",
@@ -1726,7 +1725,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1745,11 +1744,11 @@
           "target": "@components/arc/lib/arc-provider.tsx"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/breadcrumb",
+      "docs": "Docs and live preview: https://uiarc.dev/components/breadcrumb?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/breadcrumb",
+        "docs": "https://uiarc.dev/components/breadcrumb?version=1",
         "markdown": "https://uiarc.dev/components/breadcrumb/markdown",
         "tags": [
           "navigation",
@@ -1770,7 +1769,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1784,11 +1783,11 @@
           "target": "@components/arc/alert/alert.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/alert",
+      "docs": "Docs and live preview: https://uiarc.dev/components/alert?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/alert",
+        "docs": "https://uiarc.dev/components/alert?version=1",
         "markdown": "https://uiarc.dev/components/alert/markdown",
         "tags": [
           "status",
@@ -1809,7 +1808,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1823,11 +1822,11 @@
           "target": "@components/arc/toast/toast.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/toast",
+      "docs": "Docs and live preview: https://uiarc.dev/components/toast?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/toast",
+        "docs": "https://uiarc.dev/components/toast?version=1",
         "markdown": "https://uiarc.dev/components/toast/markdown",
         "tags": [
           "status",
@@ -1848,7 +1847,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1862,11 +1861,11 @@
           "target": "@components/arc/rating/rating.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/rating",
+      "docs": "Docs and live preview: https://uiarc.dev/components/rating?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/rating",
+        "docs": "https://uiarc.dev/components/rating?version=1",
         "markdown": "https://uiarc.dev/components/rating/markdown",
         "tags": [
           "input",
@@ -1887,7 +1886,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1901,11 +1900,11 @@
           "target": "@components/arc/progress/progress.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/progress",
+      "docs": "Docs and live preview: https://uiarc.dev/components/progress?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/progress",
+        "docs": "https://uiarc.dev/components/progress?version=1",
         "markdown": "https://uiarc.dev/components/progress/markdown",
         "tags": [
           "status",
@@ -1925,7 +1924,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1939,11 +1938,11 @@
           "target": "@components/arc/skeleton/skeleton.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/skeleton",
+      "docs": "Docs and live preview: https://uiarc.dev/components/skeleton?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/skeleton",
+        "docs": "https://uiarc.dev/components/skeleton?version=1",
         "markdown": "https://uiarc.dev/components/skeleton/markdown",
         "tags": [
           "loading",
@@ -1963,7 +1962,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -1977,11 +1976,11 @@
           "target": "@components/arc/badge/badge.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/badge",
+      "docs": "Docs and live preview: https://uiarc.dev/components/badge?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/badge",
+        "docs": "https://uiarc.dev/components/badge?version=1",
         "markdown": "https://uiarc.dev/components/badge/markdown",
         "tags": [
           "label",
@@ -2003,7 +2002,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2017,11 +2016,11 @@
           "target": "@components/arc/card/card.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/card",
+      "docs": "Docs and live preview: https://uiarc.dev/components/card?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/card",
+        "docs": "https://uiarc.dev/components/card?version=1",
         "markdown": "https://uiarc.dev/components/card/markdown",
         "tags": [
           "surface",
@@ -2041,8 +2040,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/animated-counter.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/animated-counter.json"
       ],
       "files": [
         {
@@ -2066,11 +2065,11 @@
           "target": "@components/arc/animated-counter/animated-counter.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/metric-card",
+      "docs": "Docs and live preview: https://uiarc.dev/components/metric-card?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/metric-card",
+        "docs": "https://uiarc.dev/components/metric-card?version=1",
         "markdown": "https://uiarc.dev/components/metric-card/markdown",
         "tags": [
           "data",
@@ -2091,7 +2090,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2105,11 +2104,11 @@
           "target": "@components/arc/empty-state/empty-state.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/empty-state",
+      "docs": "Docs and live preview: https://uiarc.dev/components/empty-state?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/empty-state",
+        "docs": "https://uiarc.dev/components/empty-state?version=1",
         "markdown": "https://uiarc.dev/components/empty-state/markdown",
         "tags": [
           "data",
@@ -2130,7 +2129,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2144,11 +2143,11 @@
           "target": "@components/arc/tree-view/tree-view.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/tree-view",
+      "docs": "Docs and live preview: https://uiarc.dev/components/tree-view?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/tree-view",
+        "docs": "https://uiarc.dev/components/tree-view?version=1",
         "markdown": "https://uiarc.dev/components/tree-view/markdown",
         "tags": [
           "data",
@@ -2169,7 +2168,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2183,11 +2182,11 @@
           "target": "@components/arc/pagination/pagination.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/pagination",
+      "docs": "Docs and live preview: https://uiarc.dev/components/pagination?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/pagination",
+        "docs": "https://uiarc.dev/components/pagination?version=1",
         "markdown": "https://uiarc.dev/components/pagination/markdown",
         "tags": [
           "data",
@@ -2208,7 +2207,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2222,11 +2221,11 @@
           "target": "@components/arc/filter-toolbar/filter-toolbar.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/filter-toolbar",
+      "docs": "Docs and live preview: https://uiarc.dev/components/filter-toolbar?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/filter-toolbar",
+        "docs": "https://uiarc.dev/components/filter-toolbar?version=1",
         "markdown": "https://uiarc.dev/components/filter-toolbar/markdown",
         "tags": [
           "data",
@@ -2247,7 +2246,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2261,11 +2260,11 @@
           "target": "@components/arc/sortable-data-table/sortable-data-table.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/sortable-data-table",
+      "docs": "Docs and live preview: https://uiarc.dev/components/sortable-data-table?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/sortable-data-table",
+        "docs": "https://uiarc.dev/components/sortable-data-table?version=1",
         "markdown": "https://uiarc.dev/components/sortable-data-table/markdown",
         "tags": [
           "data",
@@ -2285,7 +2284,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2299,11 +2298,11 @@
           "target": "@components/arc/sparkline/sparkline.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/sparkline",
+      "docs": "Docs and live preview: https://uiarc.dev/components/sparkline?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/sparkline",
+        "docs": "https://uiarc.dev/components/sparkline?version=1",
         "markdown": "https://uiarc.dev/components/sparkline/markdown",
         "tags": [
           "data",
@@ -2323,7 +2322,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2337,11 +2336,11 @@
           "target": "@components/arc/gauge/gauge.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/gauge",
+      "docs": "Docs and live preview: https://uiarc.dev/components/gauge?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/gauge",
+        "docs": "https://uiarc.dev/components/gauge?version=1",
         "markdown": "https://uiarc.dev/components/gauge/markdown",
         "tags": [
           "data",
@@ -2361,7 +2360,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2375,11 +2374,11 @@
           "target": "@components/arc/animated-counter/animated-counter.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/animated-counter",
+      "docs": "Docs and live preview: https://uiarc.dev/components/animated-counter?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/animated-counter",
+        "docs": "https://uiarc.dev/components/animated-counter?version=1",
         "markdown": "https://uiarc.dev/components/animated-counter/markdown",
         "tags": [
           "data",
@@ -2400,8 +2399,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/copy-button.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/copy-button.json"
       ],
       "files": [
         {
@@ -2430,11 +2429,11 @@
           "target": "@components/arc/lib/use-copy-feedback.ts"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/code-block",
+      "docs": "Docs and live preview: https://uiarc.dev/components/code-block?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/code-block",
+        "docs": "https://uiarc.dev/components/code-block?version=1",
         "markdown": "https://uiarc.dev/components/code-block/markdown",
         "tags": [
           "content",
@@ -2455,7 +2454,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2469,11 +2468,11 @@
           "target": "@components/arc/reorderable-list/reorderable-list.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/reorderable-list",
+      "docs": "Docs and live preview: https://uiarc.dev/components/reorderable-list?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/reorderable-list",
+        "docs": "https://uiarc.dev/components/reorderable-list?version=1",
         "markdown": "https://uiarc.dev/components/reorderable-list/markdown",
         "tags": [
           "data",
@@ -2491,7 +2490,7 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2505,11 +2504,11 @@
           "target": "@components/arc/text-reveal/text-reveal.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/text-reveal",
+      "docs": "Docs and live preview: https://uiarc.dev/components/text-reveal?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/text-reveal",
+        "docs": "https://uiarc.dev/components/text-reveal?version=1",
         "markdown": "https://uiarc.dev/components/text-reveal/markdown",
         "tags": [
           "text",
@@ -2530,7 +2529,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2544,11 +2543,11 @@
           "target": "@components/arc/in-view-title/in-view-title.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/in-view-title",
+      "docs": "Docs and live preview: https://uiarc.dev/components/in-view-title?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/in-view-title",
+        "docs": "https://uiarc.dev/components/in-view-title?version=1",
         "markdown": "https://uiarc.dev/components/in-view-title/markdown",
         "tags": [
           "text",
@@ -2569,7 +2568,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2583,11 +2582,11 @@
           "target": "@components/arc/text-morph/text-morph.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/text-morph",
+      "docs": "Docs and live preview: https://uiarc.dev/components/text-morph?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/text-morph",
+        "docs": "https://uiarc.dev/components/text-morph?version=1",
         "markdown": "https://uiarc.dev/components/text-morph/markdown",
         "tags": [
           "text",
@@ -2608,7 +2607,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2622,11 +2621,11 @@
           "target": "@components/arc/text-shimmer/text-shimmer.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/text-shimmer",
+      "docs": "Docs and live preview: https://uiarc.dev/components/text-shimmer?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/text-shimmer",
+        "docs": "https://uiarc.dev/components/text-shimmer?version=1",
         "markdown": "https://uiarc.dev/components/text-shimmer/markdown",
         "tags": [
           "text",
@@ -2648,7 +2647,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2662,11 +2661,11 @@
           "target": "@components/arc/hold-to-confirm/hold-to-confirm.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/hold-to-confirm",
+      "docs": "Docs and live preview: https://uiarc.dev/components/hold-to-confirm?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/hold-to-confirm",
+        "docs": "https://uiarc.dev/components/hold-to-confirm?version=1",
         "markdown": "https://uiarc.dev/components/hold-to-confirm/markdown",
         "tags": [
           "hold",
@@ -2689,7 +2688,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2703,11 +2702,11 @@
           "target": "@components/arc/swipe-actions/swipe-actions.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/swipe-actions",
+      "docs": "Docs and live preview: https://uiarc.dev/components/swipe-actions?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/swipe-actions",
+        "docs": "https://uiarc.dev/components/swipe-actions?version=1",
         "markdown": "https://uiarc.dev/components/swipe-actions/markdown",
         "tags": [
           "swipe",
@@ -2730,7 +2729,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2744,11 +2743,11 @@
           "target": "@components/arc/reactions/reactions.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/reactions",
+      "docs": "Docs and live preview: https://uiarc.dev/components/reactions?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/reactions",
+        "docs": "https://uiarc.dev/components/reactions?version=1",
         "markdown": "https://uiarc.dev/components/reactions/markdown",
         "tags": [
           "reactions",
@@ -2769,7 +2768,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2783,11 +2782,11 @@
           "target": "@components/arc/slider/slider.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/slider",
+      "docs": "Docs and live preview: https://uiarc.dev/components/slider?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/slider",
+        "docs": "https://uiarc.dev/components/slider?version=1",
         "markdown": "https://uiarc.dev/components/slider/markdown",
         "tags": [
           "slider",
@@ -2808,7 +2807,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2822,11 +2821,11 @@
           "target": "@components/arc/elastic-slider/elastic-slider.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/elastic-slider",
+      "docs": "Docs and live preview: https://uiarc.dev/components/elastic-slider?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/elastic-slider",
+        "docs": "https://uiarc.dev/components/elastic-slider?version=1",
         "markdown": "https://uiarc.dev/components/elastic-slider/markdown",
         "tags": [
           "inputs",
@@ -2846,7 +2845,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2860,11 +2859,11 @@
           "target": "@components/arc/range-histogram-slider/range-histogram-slider.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/range-histogram-slider",
+      "docs": "Docs and live preview: https://uiarc.dev/components/range-histogram-slider?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/range-histogram-slider",
+        "docs": "https://uiarc.dev/components/range-histogram-slider?version=1",
         "markdown": "https://uiarc.dev/components/range-histogram-slider/markdown",
         "tags": [
           "inputs",
@@ -2884,7 +2883,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2898,11 +2897,11 @@
           "target": "@components/arc/ruler-slider/ruler-slider.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/ruler-slider",
+      "docs": "Docs and live preview: https://uiarc.dev/components/ruler-slider?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/ruler-slider",
+        "docs": "https://uiarc.dev/components/ruler-slider?version=1",
         "markdown": "https://uiarc.dev/components/ruler-slider/markdown",
         "tags": [
           "inputs",
@@ -2923,7 +2922,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2937,11 +2936,11 @@
           "target": "@components/arc/inline-edit/inline-edit.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/inline-edit",
+      "docs": "Docs and live preview: https://uiarc.dev/components/inline-edit?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/inline-edit",
+        "docs": "https://uiarc.dev/components/inline-edit?version=1",
         "markdown": "https://uiarc.dev/components/inline-edit/markdown",
         "tags": [
           "inline edit",
@@ -2963,7 +2962,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -2977,11 +2976,11 @@
           "target": "@components/arc/expanding-search/expanding-search.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/expanding-search",
+      "docs": "Docs and live preview: https://uiarc.dev/components/expanding-search?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/expanding-search",
+        "docs": "https://uiarc.dev/components/expanding-search?version=1",
         "markdown": "https://uiarc.dev/components/expanding-search/markdown",
         "tags": [
           "search",
@@ -3002,7 +3001,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3016,11 +3015,11 @@
           "target": "@components/arc/chip-group/chip-group.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/chip-group",
+      "docs": "Docs and live preview: https://uiarc.dev/components/chip-group?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/chip-group",
+        "docs": "https://uiarc.dev/components/chip-group?version=1",
         "markdown": "https://uiarc.dev/components/chip-group/markdown",
         "tags": [
           "chips",
@@ -3041,7 +3040,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3055,11 +3054,11 @@
           "target": "@components/arc/password-strength/password-strength.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/password-strength",
+      "docs": "Docs and live preview: https://uiarc.dev/components/password-strength?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/password-strength",
+        "docs": "https://uiarc.dev/components/password-strength?version=1",
         "markdown": "https://uiarc.dev/components/password-strength/markdown",
         "tags": [
           "password",
@@ -3082,7 +3081,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3096,11 +3095,11 @@
           "target": "@components/arc/bottom-sheet/bottom-sheet.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/bottom-sheet",
+      "docs": "Docs and live preview: https://uiarc.dev/components/bottom-sheet?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/bottom-sheet",
+        "docs": "https://uiarc.dev/components/bottom-sheet?version=1",
         "markdown": "https://uiarc.dev/components/bottom-sheet/markdown",
         "tags": [
           "overlay",
@@ -3122,7 +3121,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3136,11 +3135,11 @@
           "target": "@components/arc/hover-card/hover-card.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/hover-card",
+      "docs": "Docs and live preview: https://uiarc.dev/components/hover-card?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/hover-card",
+        "docs": "https://uiarc.dev/components/hover-card?version=1",
         "markdown": "https://uiarc.dev/components/hover-card/markdown",
         "tags": [
           "preview",
@@ -3162,7 +3161,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3176,11 +3175,11 @@
           "target": "@components/arc/resizable-panels/resizable-panels.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/resizable-panels",
+      "docs": "Docs and live preview: https://uiarc.dev/components/resizable-panels?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/resizable-panels",
+        "docs": "https://uiarc.dev/components/resizable-panels?version=1",
         "markdown": "https://uiarc.dev/components/resizable-panels/markdown",
         "tags": [
           "split view",
@@ -3202,7 +3201,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3216,11 +3215,11 @@
           "target": "@components/arc/toast-stack/toast-stack.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/toast-stack",
+      "docs": "Docs and live preview: https://uiarc.dev/components/toast-stack?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/toast-stack",
+        "docs": "https://uiarc.dev/components/toast-stack?version=1",
         "markdown": "https://uiarc.dev/components/toast-stack/markdown",
         "tags": [
           "toast",
@@ -3242,7 +3241,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3256,11 +3255,11 @@
           "target": "@components/arc/usage-meter/usage-meter.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/usage-meter",
+      "docs": "Docs and live preview: https://uiarc.dev/components/usage-meter?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/usage-meter",
+        "docs": "https://uiarc.dev/components/usage-meter?version=1",
         "markdown": "https://uiarc.dev/components/usage-meter/markdown",
         "tags": [
           "meter",
@@ -3282,7 +3281,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3296,11 +3295,11 @@
           "target": "@components/arc/onboarding-checklist/onboarding-checklist.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/onboarding-checklist",
+      "docs": "Docs and live preview: https://uiarc.dev/components/onboarding-checklist?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/onboarding-checklist",
+        "docs": "https://uiarc.dev/components/onboarding-checklist?version=1",
         "markdown": "https://uiarc.dev/components/onboarding-checklist/markdown",
         "tags": [
           "onboarding",
@@ -3322,7 +3321,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3336,11 +3335,11 @@
           "target": "@components/arc/image-compare/image-compare.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/image-compare",
+      "docs": "Docs and live preview: https://uiarc.dev/components/image-compare?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/image-compare",
+        "docs": "https://uiarc.dev/components/image-compare?version=1",
         "markdown": "https://uiarc.dev/components/image-compare/markdown",
         "tags": [
           "before after",
@@ -3362,7 +3361,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3376,11 +3375,11 @@
           "target": "@components/arc/carousel/carousel.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/carousel",
+      "docs": "Docs and live preview: https://uiarc.dev/components/carousel?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/carousel",
+        "docs": "https://uiarc.dev/components/carousel?version=1",
         "markdown": "https://uiarc.dev/components/carousel/markdown",
         "tags": [
           "carousel",
@@ -3402,7 +3401,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3416,11 +3415,11 @@
           "target": "@components/arc/card-stack/card-stack.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/card-stack",
+      "docs": "Docs and live preview: https://uiarc.dev/components/card-stack?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/card-stack",
+        "docs": "https://uiarc.dev/components/card-stack?version=1",
         "markdown": "https://uiarc.dev/components/card-stack/markdown",
         "tags": [
           "gesture",
@@ -3441,7 +3440,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3455,11 +3454,11 @@
           "target": "@components/arc/bar-chart/bar-chart.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/bar-chart",
+      "docs": "Docs and live preview: https://uiarc.dev/components/bar-chart?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/bar-chart",
+        "docs": "https://uiarc.dev/components/bar-chart?version=1",
         "markdown": "https://uiarc.dev/components/bar-chart/markdown",
         "tags": [
           "chart",
@@ -3480,7 +3479,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3494,11 +3493,11 @@
           "target": "@components/arc/activity-heatmap/activity-heatmap.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/activity-heatmap",
+      "docs": "Docs and live preview: https://uiarc.dev/components/activity-heatmap?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/activity-heatmap",
+        "docs": "https://uiarc.dev/components/activity-heatmap?version=1",
         "markdown": "https://uiarc.dev/components/activity-heatmap/markdown",
         "tags": [
           "data",
@@ -3520,7 +3519,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3534,11 +3533,11 @@
           "target": "@components/arc/timeline/timeline.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/timeline",
+      "docs": "Docs and live preview: https://uiarc.dev/components/timeline?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/timeline",
+        "docs": "https://uiarc.dev/components/timeline?version=1",
         "markdown": "https://uiarc.dev/components/timeline/markdown",
         "tags": [
           "data",
@@ -3560,7 +3559,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3574,11 +3573,11 @@
           "target": "@components/arc/user-menu/user-menu.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/user-menu",
+      "docs": "Docs and live preview: https://uiarc.dev/components/user-menu?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/user-menu",
+        "docs": "https://uiarc.dev/components/user-menu?version=1",
         "markdown": "https://uiarc.dev/components/user-menu/markdown",
         "tags": [
           "motion",
@@ -3598,7 +3597,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3612,11 +3611,11 @@
           "target": "@components/arc/stepper/stepper.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/stepper",
+      "docs": "Docs and live preview: https://uiarc.dev/components/stepper?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/stepper",
+        "docs": "https://uiarc.dev/components/stepper?version=1",
         "markdown": "https://uiarc.dev/components/stepper/markdown",
         "tags": [
           "motion",
@@ -3637,7 +3636,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3651,11 +3650,11 @@
           "target": "@components/arc/signature-pad/signature-pad.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/signature-pad",
+      "docs": "Docs and live preview: https://uiarc.dev/components/signature-pad?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/signature-pad",
+        "docs": "https://uiarc.dev/components/signature-pad?version=1",
         "markdown": "https://uiarc.dev/components/signature-pad/markdown",
         "tags": [
           "inputs",
@@ -3675,7 +3674,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3689,11 +3688,11 @@
           "target": "@components/arc/icon-morph/icon-morph.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/icon-morph",
+      "docs": "Docs and live preview: https://uiarc.dev/components/icon-morph?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/icon-morph",
+        "docs": "https://uiarc.dev/components/icon-morph?version=1",
         "markdown": "https://uiarc.dev/components/icon-morph/markdown",
         "tags": [
           "actions",
@@ -3714,7 +3713,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3733,11 +3732,11 @@
           "target": "@components/arc/date-range-picker/date-range-picker.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/date-range-picker",
+      "docs": "Docs and live preview: https://uiarc.dev/components/date-range-picker?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/date-range-picker",
+        "docs": "https://uiarc.dev/components/date-range-picker?version=1",
         "markdown": "https://uiarc.dev/components/date-range-picker/markdown",
         "tags": [
           "inputs",
@@ -3758,8 +3757,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/text-morph.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/text-morph.json"
       ],
       "files": [
         {
@@ -3783,11 +3782,11 @@
           "target": "@components/arc/text-morph/text-morph.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/color-picker",
+      "docs": "Docs and live preview: https://uiarc.dev/components/color-picker?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/color-picker",
+        "docs": "https://uiarc.dev/components/color-picker?version=1",
         "markdown": "https://uiarc.dev/components/color-picker/markdown",
         "tags": [
           "inputs",
@@ -3808,7 +3807,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3822,11 +3821,11 @@
           "target": "@components/arc/morph-select/morph-select.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/morph-select",
+      "docs": "Docs and live preview: https://uiarc.dev/components/morph-select?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/morph-select",
+        "docs": "https://uiarc.dev/components/morph-select?version=1",
         "markdown": "https://uiarc.dev/components/morph-select/markdown",
         "tags": [
           "inputs",
@@ -3846,7 +3845,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3860,11 +3859,11 @@
           "target": "@components/arc/line-chart/line-chart.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/line-chart",
+      "docs": "Docs and live preview: https://uiarc.dev/components/line-chart?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/line-chart",
+        "docs": "https://uiarc.dev/components/line-chart?version=1",
         "markdown": "https://uiarc.dev/components/line-chart/markdown",
         "tags": [
           "data",
@@ -3884,7 +3883,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3898,11 +3897,11 @@
           "target": "@components/arc/donut-chart/donut-chart.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/donut-chart",
+      "docs": "Docs and live preview: https://uiarc.dev/components/donut-chart?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/donut-chart",
+        "docs": "https://uiarc.dev/components/donut-chart?version=1",
         "markdown": "https://uiarc.dev/components/donut-chart/markdown",
         "tags": [
           "data",
@@ -3922,7 +3921,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3936,11 +3935,11 @@
           "target": "@components/arc/streamgraph/streamgraph.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/streamgraph",
+      "docs": "Docs and live preview: https://uiarc.dev/components/streamgraph?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/streamgraph",
+        "docs": "https://uiarc.dev/components/streamgraph?version=1",
         "markdown": "https://uiarc.dev/components/streamgraph/markdown",
         "tags": [
           "data",
@@ -3961,7 +3960,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -3975,11 +3974,11 @@
           "target": "@components/arc/brush-chart/brush-chart.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/brush-chart",
+      "docs": "Docs and live preview: https://uiarc.dev/components/brush-chart?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/brush-chart",
+        "docs": "https://uiarc.dev/components/brush-chart?version=1",
         "markdown": "https://uiarc.dev/components/brush-chart/markdown",
         "tags": [
           "data",
@@ -4000,7 +3999,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -4014,11 +4013,11 @@
           "target": "@components/arc/ridgeline/ridgeline.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/ridgeline",
+      "docs": "Docs and live preview: https://uiarc.dev/components/ridgeline?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/ridgeline",
+        "docs": "https://uiarc.dev/components/ridgeline?version=1",
         "markdown": "https://uiarc.dev/components/ridgeline/markdown",
         "tags": [
           "data",
@@ -4039,7 +4038,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -4053,11 +4052,11 @@
           "target": "@components/arc/treemap/treemap.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/treemap",
+      "docs": "Docs and live preview: https://uiarc.dev/components/treemap?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/treemap",
+        "docs": "https://uiarc.dev/components/treemap?version=1",
         "markdown": "https://uiarc.dev/components/treemap/markdown",
         "tags": [
           "data",
@@ -4078,7 +4077,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -4092,11 +4091,11 @@
           "target": "@components/arc/waffle-chart/waffle-chart.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/waffle-chart",
+      "docs": "Docs and live preview: https://uiarc.dev/components/waffle-chart?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/waffle-chart",
+        "docs": "https://uiarc.dev/components/waffle-chart?version=1",
         "markdown": "https://uiarc.dev/components/waffle-chart/markdown",
         "tags": [
           "data",
@@ -4117,7 +4116,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -4131,11 +4130,11 @@
           "target": "@components/arc/slope-chart/slope-chart.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/slope-chart",
+      "docs": "Docs and live preview: https://uiarc.dev/components/slope-chart?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/slope-chart",
+        "docs": "https://uiarc.dev/components/slope-chart?version=1",
         "markdown": "https://uiarc.dev/components/slope-chart/markdown",
         "tags": [
           "data",
@@ -4156,7 +4155,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -4170,11 +4169,11 @@
           "target": "@components/arc/countdown/countdown.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/countdown",
+      "docs": "Docs and live preview: https://uiarc.dev/components/countdown?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/countdown",
+        "docs": "https://uiarc.dev/components/countdown?version=1",
         "markdown": "https://uiarc.dev/components/countdown/markdown",
         "tags": [
           "feedback",
@@ -4196,9 +4195,9 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/button.json",
-        "https://uiarc.dev/r/switch.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/button.json",
+        "https://uiarc.dev/r/v1/switch.json"
       ],
       "files": [
         {
@@ -4232,11 +4231,11 @@
           "target": "@components/arc/button/button.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/cookie-consent",
+      "docs": "Docs and live preview: https://uiarc.dev/components/cookie-consent?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/cookie-consent",
+        "docs": "https://uiarc.dev/components/cookie-consent?version=1",
         "markdown": "https://uiarc.dev/components/cookie-consent/markdown",
         "tags": [
           "feedback",
@@ -4257,7 +4256,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -4271,11 +4270,11 @@
           "target": "@components/arc/announcement-bar/announcement-bar.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/announcement-bar",
+      "docs": "Docs and live preview: https://uiarc.dev/components/announcement-bar?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/announcement-bar",
+        "docs": "https://uiarc.dev/components/announcement-bar?version=1",
         "markdown": "https://uiarc.dev/components/announcement-bar/markdown",
         "tags": [
           "feedback",
@@ -4296,7 +4295,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -4308,13 +4307,18 @@
           "path": "registry/components/json-viewer/json-viewer.module.css",
           "type": "registry:component",
           "target": "@components/arc/json-viewer/json-viewer.module.css"
+        },
+        {
+          "path": "lib/use-copy-feedback.ts",
+          "type": "registry:lib",
+          "target": "@components/arc/lib/use-copy-feedback.ts"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/json-viewer",
+      "docs": "Docs and live preview: https://uiarc.dev/components/json-viewer?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/json-viewer",
+        "docs": "https://uiarc.dev/components/json-viewer?version=1",
         "markdown": "https://uiarc.dev/components/json-viewer/markdown",
         "tags": [
           "data",
@@ -4334,7 +4338,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -4348,11 +4352,11 @@
           "target": "@components/arc/scrub-input/scrub-input.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/scrub-input",
+      "docs": "Docs and live preview: https://uiarc.dev/components/scrub-input?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/scrub-input",
+        "docs": "https://uiarc.dev/components/scrub-input?version=1",
         "markdown": "https://uiarc.dev/components/scrub-input/markdown",
         "tags": [
           "inputs",
@@ -4374,8 +4378,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/checkbox.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/checkbox.json"
       ],
       "files": [
         {
@@ -4399,11 +4403,11 @@
           "target": "@components/arc/checkbox/checkbox.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/tree-table",
+      "docs": "Docs and live preview: https://uiarc.dev/components/tree-table?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/tree-table",
+        "docs": "https://uiarc.dev/components/tree-table?version=1",
         "markdown": "https://uiarc.dev/components/tree-table/markdown",
         "tags": [
           "data",
@@ -4424,7 +4428,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -4438,11 +4442,11 @@
           "target": "@components/arc/phone-input/phone-input.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/phone-input",
+      "docs": "Docs and live preview: https://uiarc.dev/components/phone-input?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/phone-input",
+        "docs": "https://uiarc.dev/components/phone-input?version=1",
         "markdown": "https://uiarc.dev/components/phone-input/markdown",
         "tags": [
           "inputs",
@@ -4463,7 +4467,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -4477,11 +4481,11 @@
           "target": "@components/arc/money-input/money-input.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/money-input",
+      "docs": "Docs and live preview: https://uiarc.dev/components/money-input?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/money-input",
+        "docs": "https://uiarc.dev/components/money-input?version=1",
         "markdown": "https://uiarc.dev/components/money-input/markdown",
         "tags": [
           "inputs",
@@ -4502,7 +4506,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -4516,11 +4520,11 @@
           "target": "@components/arc/shortcut-recorder/shortcut-recorder.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/shortcut-recorder",
+      "docs": "Docs and live preview: https://uiarc.dev/components/shortcut-recorder?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/shortcut-recorder",
+        "docs": "https://uiarc.dev/components/shortcut-recorder?version=1",
         "markdown": "https://uiarc.dev/components/shortcut-recorder/markdown",
         "tags": [
           "inputs",
@@ -4541,7 +4545,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -4555,11 +4559,11 @@
           "target": "@components/arc/confirm-morph/confirm-morph.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/confirm-morph",
+      "docs": "Docs and live preview: https://uiarc.dev/components/confirm-morph?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/confirm-morph",
+        "docs": "https://uiarc.dev/components/confirm-morph?version=1",
         "markdown": "https://uiarc.dev/components/confirm-morph/markdown",
         "tags": [
           "actions",
@@ -4580,7 +4584,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -4594,11 +4598,11 @@
           "target": "@components/arc/mention-input/mention-input.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/mention-input",
+      "docs": "Docs and live preview: https://uiarc.dev/components/mention-input?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/mention-input",
+        "docs": "https://uiarc.dev/components/mention-input?version=1",
         "markdown": "https://uiarc.dev/components/mention-input/markdown",
         "tags": [
           "inputs",
@@ -4619,7 +4623,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -4633,11 +4637,11 @@
           "target": "@components/arc/chat-thread/chat-thread.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/chat-thread",
+      "docs": "Docs and live preview: https://uiarc.dev/components/chat-thread?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/chat-thread",
+        "docs": "https://uiarc.dev/components/chat-thread?version=1",
         "markdown": "https://uiarc.dev/components/chat-thread/markdown",
         "tags": [
           "data",
@@ -4658,7 +4662,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -4672,11 +4676,11 @@
           "target": "@components/arc/rich-text-editor/rich-text-editor.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/rich-text-editor",
+      "docs": "Docs and live preview: https://uiarc.dev/components/rich-text-editor?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/rich-text-editor",
+        "docs": "https://uiarc.dev/components/rich-text-editor?version=1",
         "markdown": "https://uiarc.dev/components/rich-text-editor/markdown",
         "tags": [
           "inputs",
@@ -4696,8 +4700,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/animated-counter.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/animated-counter.json"
       ],
       "files": [
         {
@@ -4721,11 +4725,11 @@
           "target": "@components/arc/animated-counter/animated-counter.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/billing-toggle",
+      "docs": "Docs and live preview: https://uiarc.dev/components/billing-toggle?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/billing-toggle",
+        "docs": "https://uiarc.dev/components/billing-toggle?version=1",
         "markdown": "https://uiarc.dev/components/billing-toggle/markdown",
         "tags": [
           "inputs",
@@ -4755,11 +4759,11 @@
           "target": "@components/arc/scroll-area/scroll-area.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/scroll-area",
+      "docs": "Docs and live preview: https://uiarc.dev/components/scroll-area?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/scroll-area",
+        "docs": "https://uiarc.dev/components/scroll-area?version=1",
         "markdown": "https://uiarc.dev/components/scroll-area/markdown",
         "tags": [
           "disclosure",
@@ -4779,7 +4783,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -4793,11 +4797,11 @@
           "target": "@components/arc/radio-cards/radio-cards.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/radio-cards",
+      "docs": "Docs and live preview: https://uiarc.dev/components/radio-cards?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/radio-cards",
+        "docs": "https://uiarc.dev/components/radio-cards?version=1",
         "markdown": "https://uiarc.dev/components/radio-cards/markdown",
         "tags": [
           "inputs",
@@ -4818,7 +4822,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -4832,11 +4836,11 @@
           "target": "@components/arc/comment-thread/comment-thread.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/comment-thread",
+      "docs": "Docs and live preview: https://uiarc.dev/components/comment-thread?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/comment-thread",
+        "docs": "https://uiarc.dev/components/comment-thread?version=1",
         "markdown": "https://uiarc.dev/components/comment-thread/markdown",
         "tags": [
           "data",
@@ -4855,7 +4859,9 @@
       "dependencies": [
         "motion"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
+      ],
       "files": [
         {
           "path": "registry/components/slot-text/slot-text.tsx",
@@ -4868,16 +4874,89 @@
           "target": "@components/arc/slot-text/slot-text.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/slot-text",
+      "docs": "Docs and live preview: https://uiarc.dev/components/slot-text?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/slot-text",
+        "docs": "https://uiarc.dev/components/slot-text?version=1",
         "markdown": "https://uiarc.dev/components/slot-text/markdown",
         "tags": [
           "special",
           "text",
           "numbers",
+          "new"
+        ]
+      }
+    },
+    {
+      "name": "wave-text",
+      "type": "registry:ui",
+      "title": "Wave text",
+      "description": "Letters ride a springy travelling wave on hover or in view, with wave, bounce, and scatter variants.",
+      "categories": [
+        "text"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/components/wave-text/wave-text.tsx",
+          "type": "registry:component",
+          "target": "@components/arc/wave-text/wave-text.tsx"
+        },
+        {
+          "path": "registry/components/wave-text/wave-text.module.css",
+          "type": "registry:component",
+          "target": "@components/arc/wave-text/wave-text.module.css"
+        }
+      ],
+      "docs": "Docs and live preview: https://uiarc.dev/components/wave-text?version=1",
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "docs": "https://uiarc.dev/components/wave-text?version=1",
+        "markdown": "https://uiarc.dev/components/wave-text/markdown",
+        "tags": [
+          "text",
+          "motion",
+          "new"
+        ]
+      }
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Keyboard keys and shortcuts drawn as crisp key caps, \\u2318 or Ctrl by platform, that press down in sync when the shortcut is used.",
+      "categories": [
+        "data"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/components/kbd/kbd.tsx",
+          "type": "registry:component",
+          "target": "@components/arc/kbd/kbd.tsx"
+        },
+        {
+          "path": "registry/components/kbd/kbd.module.css",
+          "type": "registry:component",
+          "target": "@components/arc/kbd/kbd.module.css"
+        }
+      ],
+      "docs": "Docs and live preview: https://uiarc.dev/components/kbd?version=1",
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "docs": "https://uiarc.dev/components/kbd?version=1",
+        "markdown": "https://uiarc.dev/components/kbd/markdown",
+        "tags": [
+          "data",
+          "keyboard",
+          "shortcut",
           "new"
         ]
       }
@@ -4894,7 +4973,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -4908,16 +4987,97 @@
           "target": "@components/arc/toggle-group/toggle-group.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/toggle-group",
+      "docs": "Docs and live preview: https://uiarc.dev/components/toggle-group?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/toggle-group",
+        "docs": "https://uiarc.dev/components/toggle-group?version=1",
         "markdown": "https://uiarc.dev/components/toggle-group/markdown",
         "tags": [
           "input",
           "toggle",
           "toolbar",
+          "new"
+        ]
+      }
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:ui",
+      "title": "Status dot",
+      "description": "A small status mark for online, busy, away, degraded or offline, each with its own shape, a calm pulse while live and a label that morphs without a width jump.",
+      "categories": [
+        "data"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/status-dot/status-dot.tsx",
+          "type": "registry:component",
+          "target": "@components/arc/status-dot/status-dot.tsx"
+        },
+        {
+          "path": "registry/components/status-dot/status-dot.module.css",
+          "type": "registry:component",
+          "target": "@components/arc/status-dot/status-dot.module.css"
+        }
+      ],
+      "docs": "Docs and live preview: https://uiarc.dev/components/status-dot?version=1",
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "docs": "https://uiarc.dev/components/status-dot?version=1",
+        "markdown": "https://uiarc.dev/components/status-dot/markdown",
+        "tags": [
+          "data",
+          "status",
+          "realtime",
+          "new"
+        ]
+      }
+    },
+    {
+      "name": "form-field",
+      "type": "registry:ui",
+      "title": "Form field",
+      "description": "Wraps any control with a label, a required or optional marker, a hint and a character count. Errors swap in on a reserved line, so the form never shifts.",
+      "categories": [
+        "inputs"
+      ],
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/form-field/form-field.tsx",
+          "type": "registry:component",
+          "target": "@components/arc/form-field/form-field.tsx"
+        },
+        {
+          "path": "registry/components/form-field/form-field.module.css",
+          "type": "registry:component",
+          "target": "@components/arc/form-field/form-field.module.css"
+        }
+      ],
+      "docs": "Docs and live preview: https://uiarc.dev/components/form-field?version=1",
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "docs": "https://uiarc.dev/components/form-field?version=1",
+        "markdown": "https://uiarc.dev/components/form-field/markdown",
+        "tags": [
+          "input",
+          "form",
+          "validation",
           "new"
         ]
       }
@@ -4934,7 +5094,9 @@
         "lucide-react",
         "motion"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
+      ],
       "files": [
         {
           "path": "registry/components/expandable-text/expandable-text.tsx",
@@ -4947,11 +5109,11 @@
           "target": "@components/arc/expandable-text/expandable-text.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/expandable-text",
+      "docs": "Docs and live preview: https://uiarc.dev/components/expandable-text?version=1",
       "meta": {
         "tier": "free",
         "kind": "component",
-        "docs": "https://uiarc.dev/components/expandable-text",
+        "docs": "https://uiarc.dev/components/expandable-text?version=1",
         "markdown": "https://uiarc.dev/components/expandable-text/markdown",
         "tags": [
           "disclosure",
@@ -4974,11 +5136,11 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/button.json",
-        "https://uiarc.dev/r/checkbox.json",
-        "https://uiarc.dev/r/input.json",
-        "https://uiarc.dev/r/password-field.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/button.json",
+        "https://uiarc.dev/r/v1/checkbox.json",
+        "https://uiarc.dev/r/v1/input.json",
+        "https://uiarc.dev/r/v1/password-field.json"
       ],
       "files": [
         {
@@ -5032,11 +5194,11 @@
           "target": "@components/arc/button/button.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/signup-form",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/signup-form?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/signup-form",
+        "docs": "https://uiarc.dev/components/blocks/signup-form?version=1",
         "markdown": "https://uiarc.dev/components/blocks/signup-form/markdown"
       }
     },
@@ -5053,8 +5215,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/button.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/button.json"
       ],
       "files": [
         {
@@ -5078,11 +5240,11 @@
           "target": "@components/arc/button/button.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/logo-marquee",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/logo-marquee?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/logo-marquee",
+        "docs": "https://uiarc.dev/components/blocks/logo-marquee?version=1",
         "markdown": "https://uiarc.dev/components/blocks/logo-marquee/markdown"
       }
     },
@@ -5100,10 +5262,10 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/button.json",
-        "https://uiarc.dev/r/segmented-control.json",
-        "https://uiarc.dev/r/switch.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/button.json",
+        "https://uiarc.dev/r/v1/segmented-control.json",
+        "https://uiarc.dev/r/v1/switch.json"
       ],
       "files": [
         {
@@ -5147,11 +5309,11 @@
           "target": "@components/arc/button/button.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/plan-comparison",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/plan-comparison?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/plan-comparison",
+        "docs": "https://uiarc.dev/components/blocks/plan-comparison?version=1",
         "markdown": "https://uiarc.dev/components/blocks/plan-comparison/markdown"
       }
     },
@@ -5168,7 +5330,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -5182,11 +5344,11 @@
           "target": "@components/arc/command-palette/command-palette.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/command-palette",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/command-palette?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/command-palette",
+        "docs": "https://uiarc.dev/components/blocks/command-palette?version=1",
         "markdown": "https://uiarc.dev/components/blocks/command-palette/markdown"
       }
     },
@@ -5204,8 +5366,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/avatar.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/avatar.json"
       ],
       "files": [
         {
@@ -5234,11 +5396,11 @@
           "target": "@components/arc/lib/arc-provider.tsx"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/notification-center",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/notification-center?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/notification-center",
+        "docs": "https://uiarc.dev/components/blocks/notification-center?version=1",
         "markdown": "https://uiarc.dev/components/blocks/notification-center/markdown"
       }
     },
@@ -5255,7 +5417,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -5269,11 +5431,11 @@
           "target": "@components/arc/file-upload/file-upload.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/file-upload",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/file-upload?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/file-upload",
+        "docs": "https://uiarc.dev/components/blocks/file-upload?version=1",
         "markdown": "https://uiarc.dev/components/blocks/file-upload/markdown"
       }
     },
@@ -5289,7 +5451,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -5303,11 +5465,11 @@
           "target": "@components/arc/otp-input/otp-input.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/otp-input",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/otp-input?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/otp-input",
+        "docs": "https://uiarc.dev/components/blocks/otp-input?version=1",
         "markdown": "https://uiarc.dev/components/blocks/otp-input/markdown"
       }
     },
@@ -5324,8 +5486,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/copy-button.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/copy-button.json"
       ],
       "files": [
         {
@@ -5359,11 +5521,11 @@
           "target": "@components/arc/lib/use-copy-feedback.ts"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/changelog-feed",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/changelog-feed?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/changelog-feed",
+        "docs": "https://uiarc.dev/components/blocks/changelog-feed?version=1",
         "markdown": "https://uiarc.dev/components/blocks/changelog-feed/markdown"
       }
     },
@@ -5380,11 +5542,11 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/avatar.json",
-        "https://uiarc.dev/r/button.json",
-        "https://uiarc.dev/r/input.json",
-        "https://uiarc.dev/r/otp-input.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/avatar.json",
+        "https://uiarc.dev/r/v1/button.json",
+        "https://uiarc.dev/r/v1/input.json",
+        "https://uiarc.dev/r/v1/otp-input.json"
       ],
       "files": [
         {
@@ -5448,11 +5610,11 @@
           "target": "@components/arc/lib/arc-provider.tsx"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/sign-in",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/sign-in?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/sign-in",
+        "docs": "https://uiarc.dev/components/blocks/sign-in?version=1",
         "markdown": "https://uiarc.dev/components/blocks/sign-in/markdown"
       }
     },
@@ -5471,13 +5633,13 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/animated-counter.json",
-        "https://uiarc.dev/r/avatar.json",
-        "https://uiarc.dev/r/avatar-group.json",
-        "https://uiarc.dev/r/badge.json",
-        "https://uiarc.dev/r/button.json",
-        "https://uiarc.dev/r/progress.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/animated-counter.json",
+        "https://uiarc.dev/r/v1/avatar.json",
+        "https://uiarc.dev/r/v1/avatar-group.json",
+        "https://uiarc.dev/r/v1/badge.json",
+        "https://uiarc.dev/r/v1/button.json",
+        "https://uiarc.dev/r/v1/progress.json"
       ],
       "files": [
         {
@@ -5561,11 +5723,11 @@
           "target": "@components/arc/animated-counter/animated-counter.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/page-header",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/page-header?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/page-header",
+        "docs": "https://uiarc.dev/components/blocks/page-header?version=1",
         "markdown": "https://uiarc.dev/components/blocks/page-header/markdown"
       }
     },
@@ -5581,8 +5743,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/button.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/button.json"
       ],
       "files": [
         {
@@ -5611,11 +5773,11 @@
           "target": "@components/arc/button/button.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/empty-states",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/empty-states?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/empty-states",
+        "docs": "https://uiarc.dev/components/blocks/empty-states?version=1",
         "markdown": "https://uiarc.dev/components/blocks/empty-states/markdown"
       }
     },
@@ -5632,10 +5794,10 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/button.json",
-        "https://uiarc.dev/r/input.json",
-        "https://uiarc.dev/r/otp-input.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/button.json",
+        "https://uiarc.dev/r/v1/input.json",
+        "https://uiarc.dev/r/v1/otp-input.json"
       ],
       "files": [
         {
@@ -5679,11 +5841,11 @@
           "target": "@components/arc/button/button.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/login-centered",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/login-centered?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/login-centered",
+        "docs": "https://uiarc.dev/components/blocks/login-centered?version=1",
         "markdown": "https://uiarc.dev/components/blocks/login-centered/markdown"
       }
     },
@@ -5700,8 +5862,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/segmented-control.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/segmented-control.json"
       ],
       "files": [
         {
@@ -5730,11 +5892,11 @@
           "target": "@components/arc/segmented-control/segmented-control.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/site-header",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/site-header?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/site-header",
+        "docs": "https://uiarc.dev/components/blocks/site-header?version=1",
         "markdown": "https://uiarc.dev/components/blocks/site-header/markdown"
       }
     },
@@ -5751,9 +5913,9 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/button.json",
-        "https://uiarc.dev/r/segmented-control.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/button.json",
+        "https://uiarc.dev/r/v1/segmented-control.json"
       ],
       "files": [
         {
@@ -5787,11 +5949,11 @@
           "target": "@components/arc/button/button.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/site-footer",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/site-footer?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/site-footer",
+        "docs": "https://uiarc.dev/components/blocks/site-footer?version=1",
         "markdown": "https://uiarc.dev/components/blocks/site-footer/markdown"
       }
     },
@@ -5808,13 +5970,13 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/avatar.json",
-        "https://uiarc.dev/r/button.json",
-        "https://uiarc.dev/r/copy-button.json",
-        "https://uiarc.dev/r/line-chart.json",
-        "https://uiarc.dev/r/segmented-control.json",
-        "https://uiarc.dev/r/sparkline.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/avatar.json",
+        "https://uiarc.dev/r/v1/button.json",
+        "https://uiarc.dev/r/v1/copy-button.json",
+        "https://uiarc.dev/r/v1/line-chart.json",
+        "https://uiarc.dev/r/v1/segmented-control.json",
+        "https://uiarc.dev/r/v1/sparkline.json"
       ],
       "files": [
         {
@@ -5963,11 +6125,11 @@
           "target": "@components/arc/sparkline/sparkline.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/hero-section",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/hero-section?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/hero-section",
+        "docs": "https://uiarc.dev/components/blocks/hero-section?version=1",
         "markdown": "https://uiarc.dev/components/blocks/hero-section/markdown"
       }
     },
@@ -5984,9 +6146,9 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/search-field.json",
-        "https://uiarc.dev/r/segmented-control.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/search-field.json",
+        "https://uiarc.dev/r/v1/segmented-control.json"
       ],
       "files": [
         {
@@ -6020,11 +6182,11 @@
           "target": "@components/arc/search-field/search-field.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/faq-section",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/faq-section?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/faq-section",
+        "docs": "https://uiarc.dev/components/blocks/faq-section?version=1",
         "markdown": "https://uiarc.dev/components/blocks/faq-section/markdown"
       }
     },
@@ -6041,13 +6203,13 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/avatar.json",
-        "https://uiarc.dev/r/button.json",
-        "https://uiarc.dev/r/copy-button.json",
-        "https://uiarc.dev/r/input.json",
-        "https://uiarc.dev/r/segmented-control.json",
-        "https://uiarc.dev/r/textarea.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/avatar.json",
+        "https://uiarc.dev/r/v1/button.json",
+        "https://uiarc.dev/r/v1/copy-button.json",
+        "https://uiarc.dev/r/v1/input.json",
+        "https://uiarc.dev/r/v1/segmented-control.json",
+        "https://uiarc.dev/r/v1/textarea.json"
       ],
       "files": [
         {
@@ -6136,11 +6298,11 @@
           "target": "@components/arc/lib/arc-provider.tsx"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/contact-section",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/contact-section?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/contact-section",
+        "docs": "https://uiarc.dev/components/blocks/contact-section?version=1",
         "markdown": "https://uiarc.dev/components/blocks/contact-section/markdown"
       }
     },
@@ -6157,7 +6319,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -6176,11 +6338,11 @@
           "target": "@components/arc/blocks/blog-grid/blog-grid.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/blog-grid",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/blog-grid?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/blog-grid",
+        "docs": "https://uiarc.dev/components/blocks/blog-grid?version=1",
         "markdown": "https://uiarc.dev/components/blocks/blog-grid/markdown"
       }
     },
@@ -6197,7 +6359,7 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json"
       ],
       "files": [
         {
@@ -6216,11 +6378,11 @@
           "target": "@components/arc/blocks/comparison-table/comparison-table.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/comparison-table",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/comparison-table?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/comparison-table",
+        "docs": "https://uiarc.dev/components/blocks/comparison-table?version=1",
         "markdown": "https://uiarc.dev/components/blocks/comparison-table/markdown"
       }
     },
@@ -6236,8 +6398,8 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/segmented-control.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/segmented-control.json"
       ],
       "files": [
         {
@@ -6271,11 +6433,11 @@
           "target": "@components/arc/segmented-control/segmented-control.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/stats-band",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/stats-band?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/stats-band",
+        "docs": "https://uiarc.dev/components/blocks/stats-band?version=1",
         "markdown": "https://uiarc.dev/components/blocks/stats-band/markdown"
       }
     },
@@ -6292,9 +6454,9 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/button.json",
-        "https://uiarc.dev/r/segmented-control.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/button.json",
+        "https://uiarc.dev/r/v1/segmented-control.json"
       ],
       "files": [
         {
@@ -6338,11 +6500,11 @@
           "target": "@components/arc/button/button.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/cta-section",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/cta-section?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/cta-section",
+        "docs": "https://uiarc.dev/components/blocks/cta-section?version=1",
         "markdown": "https://uiarc.dev/components/blocks/cta-section/markdown"
       }
     },
@@ -6360,10 +6522,10 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://uiarc.dev/r/arc-motion-tokens.json",
-        "https://uiarc.dev/r/animated-counter.json",
-        "https://uiarc.dev/r/segmented-control.json",
-        "https://uiarc.dev/r/switch.json"
+        "https://uiarc.dev/r/v1/arc-motion-tokens.json",
+        "https://uiarc.dev/r/v1/animated-counter.json",
+        "https://uiarc.dev/r/v1/segmented-control.json",
+        "https://uiarc.dev/r/v1/switch.json"
       ],
       "files": [
         {
@@ -6417,11 +6579,11 @@
           "target": "@components/arc/animated-counter/animated-counter.module.css"
         }
       ],
-      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/newsletter-signup",
+      "docs": "Docs and live preview: https://uiarc.dev/components/blocks/newsletter-signup?version=1",
       "meta": {
         "tier": "free",
         "kind": "block",
-        "docs": "https://uiarc.dev/components/blocks/newsletter-signup",
+        "docs": "https://uiarc.dev/components/blocks/newsletter-signup?version=1",
         "markdown": "https://uiarc.dev/components/blocks/newsletter-signup/markdown"
       }
     }

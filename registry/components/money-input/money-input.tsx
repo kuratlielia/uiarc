@@ -62,8 +62,9 @@ const physical = (visualDuration: number, bounce: number): Transition => {
   const root = (2 * Math.PI) / (visualDuration * 1.2);
   return { type: "spring", stiffness: root * root, damping: 2 * (1 - bounce) * root, mass: 1 };
 };
-const GLIDE = physical(.28, 0);
-/** A sideways kick when a limit refuses the change: the amount strains toward the press and springs home. */
+const GLIDE = physical(spring.morph.visualDuration, 0);
+/** A sideways kick when a limit refuses the change: the amount strains toward the press and springs home.
+ *  motion: a physical refusal cue, a little slower than interface springs so the strain reads. */
 const KICK = physical(.42, 0);
 const MAX_INTEGER_DIGITS = 12;
 
@@ -422,10 +423,12 @@ export const MoneyInput = forwardRef<HTMLInputElement, MoneyInputProps>(function
   }, [closeMenu, menuOpen]);
 
   const hy = useMotionValue(0), hh = useMotionValue(0), ho = useMotionValue(0);
+  /** Keyboard moves and type-ahead land the highlight instantly; only the pointer glides it. */
+  const keyNav = useRef(false);
   useLayoutEffect(() => {
     const node = menuOpen ? optionRefs.current.get(activeCode) : undefined;
     if (!node) { ho.jump(0); return; }
-    if (ho.get() < .05 || reduced) { hy.jump(node.offsetTop); hh.jump(node.offsetHeight); } else { animate(hy, node.offsetTop, GLIDE); animate(hh, node.offsetHeight, GLIDE); }
+    if (ho.get() < .05 || reduced || keyNav.current) { hy.jump(node.offsetTop); hh.jump(node.offsetHeight); } else { animate(hy, node.offsetTop, GLIDE); animate(hh, node.offsetHeight, GLIDE); }
     ho.jump(1);
     node.scrollIntoView?.({ block: "nearest" });
   }, [activeCode, hh, ho, hy, menuOpen, reduced]);
@@ -446,6 +449,7 @@ export const MoneyInput = forwardRef<HTMLInputElement, MoneyInputProps>(function
 
   const typeahead = useRef({ buffer: "", at: 0 });
   function onMenuKeyDown(event: ReactKeyboardEvent<HTMLDivElement>) {
+    keyNav.current = true;
     const at = options.findIndex(option => option.code === activeCode);
     const go = (index: number) => { event.preventDefault(); setActiveCode(options[Math.max(0, Math.min(options.length - 1, index))]!.code); };
     switch (event.key) {
@@ -516,7 +520,7 @@ export const MoneyInput = forwardRef<HTMLInputElement, MoneyInputProps>(function
               <motion.span className={styles.highlight} style={{ y: hy, height: hh, opacity: ho }} aria-hidden="true" />
               {options.map(option => <div key={option.code} id={`${uid}-cur-${option.code}`} role="option" aria-selected={option.code === code} className={styles.option}
                 data-active={option.code === activeCode || undefined} ref={node => { if (node) optionRefs.current.set(option.code, node); else optionRefs.current.delete(option.code); }}
-                onPointerMove={event => { if (event.pointerType === "mouse" && option.code !== activeCode) setActiveCode(option.code); }}
+                onPointerMove={event => { keyNav.current = false; if (event.pointerType === "mouse" && option.code !== activeCode) setActiveCode(option.code); }}
                 onPointerDown={event => event.preventDefault()} onClick={() => chooseCurrency(option)}>
                 <span className={styles.optionSymbol} aria-hidden="true">{option.symbol}</span>
                 <span className={styles.optionCode}>{option.code}</span>

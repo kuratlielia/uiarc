@@ -86,6 +86,7 @@ function RollingTime({ seconds, reduce }: { seconds: number; reduce: boolean }) 
 /** Two rings leave the fingerprint while the device is asked, then stop on their own. */
 function PasskeyPulse({ reduce }: { reduce: boolean }) {
   return <span className={styles.pulse}>
+    {/* motion: pulse rings are ambient, so they keep their own slower timing. */}
     {!reduce && [0, 1].map(index => <motion.span key={index} className={styles.pulseRing} initial={{ scale: .7, opacity: 0 }} animate={{ scale: [.7, 2.1], opacity: [.6, 0] }} transition={{ duration: 1.2, ease: [...motionTokens.ease.standard], delay: index * .6 }} />)}
     <FingerprintPattern size={16} strokeWidth={1.75} aria-hidden="true" />
   </span>;
@@ -130,6 +131,7 @@ function useViewHeight(view: string, reduce: boolean) {
 function useDrift(reduce: boolean) {
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
+  // motion: ambient backdrop drift trails the pointer slowly on purpose; it is not interface feedback.
   const x = useSpring(pointerX, { visualDuration: .9, bounce: 0 });
   const y = useSpring(pointerY, { visualDuration: .9, bounce: 0 });
   const dx = useTransform(x, value => `${value.toFixed(2)}px`);

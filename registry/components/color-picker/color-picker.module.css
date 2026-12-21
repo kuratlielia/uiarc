@@ -36,7 +36,7 @@
   display: grid; width: 32px; height: 32px; place-items: center; padding: 0; border: 0; border-radius: 12px; background: transparent; color: var(--text-secondary); cursor: pointer;
   transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
 }
-.iconButton:active { transform: scale(.94); }
+.iconButton:active { transform: scale(.96); }
 /* One column locked to the panel: a wider grade label ("AA large") must never widen the area and sliders mid drag. */
 .body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 8px 14px 0; }
 
@@ -90,7 +90,7 @@
   display: grid; width: 30px; height: 30px; flex: none; place-items: center; padding: 0; border: 1px dashed var(--border-strong); border-radius: 50%; background: transparent; color: var(--text-secondary); cursor: pointer;
   transition: color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
 }
-.add:active { transform: scale(.92); }
+.add:active { transform: scale(.96); }
 .swatchList { display: flex; min-width: 0; flex: 1; gap: 6px; }
 .swatchSlot { position: relative; flex: none; touch-action: pan-y; }
 .swatch { display: grid; width: 30px; height: 30px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }

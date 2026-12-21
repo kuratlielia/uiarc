@@ -40,16 +40,16 @@ const exitFast: Transition = { duration: motionTokens.duration.fast, ease: [...m
 const instant: Transition = { duration: 0 };
 const fade: Transition = { duration: motionTokens.duration.instant };
 /** Exits are shorter than entries: the same critically damped spring, settled sooner. */
-const collapse: Transition = { ...motionTokens.spring.smooth, visualDuration: .3 };
+const collapse: Transition = { ...motionTokens.spring.smooth };
 const textIn: TargetAndTransition = { opacity: 0, y: "0.3em", filter: `blur(${motionTokens.blur.soft}px)` };
 const textOut: TargetAndTransition = { opacity: 0, y: "-0.3em", filter: `blur(${motionTokens.blur.subtle}px)`, transition: exitFast };
 const shown: TargetAndTransition = { opacity: 1, y: "0em", filter: "blur(0px)" };
 const clamp = (value: number) => Math.min(Math.max(value, 0), 100);
 /** A short, decaying side-to-side shake: the refusal reads as "no" without moving anything else. */
 const SHAKE = { x: [0, -7, 6, -4, 3, -1.5, 0] };
-const shakeTransition: Transition = { duration: .42, ease: "easeOut" };
+const shakeTransition: Transition = { duration: .42, ease: "easeOut" }; // motion: shake keyframes are a physical cue
 /** New rows drop out of the target into the list, with a touch of life as they land. */
-const land: Transition = { type: "spring", visualDuration: .42, bounce: 0 };
+const land: Transition = { ...motionTokens.spring.smooth };
 
 export function formatFileSize(bytes: number) {
   if (bytes < 1024) return `${bytes} B`;
@@ -102,14 +102,14 @@ function ErrorRow({ text }: { text: string }) {
     return () => observer.disconnect();
   }, []);
   return <motion.div className={styles.messageSlot} initial={{ height: 0, opacity: 0 }} animate={{ height, opacity: 1 }} exit={{ height: 0, opacity: 0, transition: reduced ? { duration: 0 } : { height: motionTokens.spring.smooth, opacity: { duration: motionTokens.duration.instant } } }} transition={reduced ? { duration: 0 } : { height: motionTokens.spring.smooth, opacity: { duration: motionTokens.duration.fast } }}>
-    <motion.div ref={copyRef} className={styles.error} role="alert" initial={reduced ? false : { y: "0.35em", filter: `blur(${motionTokens.blur.soft}px)` }} animate={{ y: 0, filter: "blur(0px)" }} transition={{ duration: reduced ? 0 : motionTokens.duration.standard, ease: [...motionTokens.ease.enter] }}><CircleAlert className={styles.errorIcon} size={14} strokeWidth={2.25} aria-hidden="true" /><span className={styles.errorCopy}><MotionText text={text} /></span></motion.div>
+    <motion.div ref={copyRef} className={styles.error} role="alert" initial={reduced ? false : { y: "0.35em", filter: `blur(${motionTokens.blur.subtle}px)` }} animate={{ y: 0, filter: "blur(0px)" }} transition={{ duration: reduced ? 0 : motionTokens.duration.standard, ease: [...motionTokens.ease.enter] }}><CircleAlert className={styles.errorIcon} size={14} strokeWidth={2.25} aria-hidden="true" /><span className={styles.errorCopy}><MotionText text={text} /></span></motion.div>
   </motion.div>;
 }
 
 /** The circle closes, then the tick draws through it. */
 function DrawnCheck({ reduce }: { reduce: boolean }) {
   return <svg className={styles.stateIcon} width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.25} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <motion.path d="M12 2.5a9.5 9.5 0 1 1 0 19a9.5 9.5 0 1 1 0-19" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: motionTokens.duration.considered * .7, ease: [...motionTokens.ease.enter] }} />
+    <motion.path d="M12 2.5a9.5 9.5 0 1 1 0 19a9.5 9.5 0 1 1 0-19" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: motionTokens.duration.standard, ease: [...motionTokens.ease.enter] }} />
     <motion.path d="m8.2 12.4 2.6 2.6 5-5.2" initial={reduce ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ ...enter, delay: .16 }} />
   </svg>;
 }
@@ -234,6 +234,7 @@ export function FileDropzone({ accept, multiple = true, maxFiles = 5, onFilesCha
 
   /* The drag glow: a soft light on the edge and a faint wash that follow the pointer on a spring, so the outline leans toward the file. */
   const pointerX = useMotionValue(50), pointerY = useMotionValue(50);
+  // motion: the glow tracks the pointer on a physics spring; it follows input, not interface state.
   const glowSpring = { stiffness: 260, damping: 32, mass: .8 };
   const glowX = useSpring(pointerX, glowSpring), glowY = useSpring(pointerY, glowSpring);
   const edgeLight = useMotionTemplate`radial-gradient(180px circle at ${glowX}% ${glowY}%, var(--accent), transparent 70%)`;

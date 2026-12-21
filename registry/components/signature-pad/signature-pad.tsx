@@ -370,6 +370,7 @@ export function SignaturePad({ signer, hint = "Sign here", defaultColor = "black
     if (!node || reduced) { finish(); return; }
     setWiping(true);
     // The ink is cut away behind a squeegee edge that sweeps across the pad; the edge itself is drawn by the sweep element.
+    // motion: the wipe is a physical squeegee sweep across the whole pad, paced so it reads; the sweep element below shares its .56s.
     const controls = animate(node, { clipPath: ["inset(0% 0% 0% 0%)", "inset(0% 0% 0% 100%)"] }, { duration: .56, ease: [...ease.inOut] });
     wipeAnimation.current = { stop: () => controls.stop(), complete: () => { controls.complete(); } };
     controls.then(finish);

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Lets an app swap the link and image elements Arc components render (kuratlielia/arc-library#13).
+ * Lets an app swap the link and image elements Arc components render (kuratlielia/uiarc#13).
  *
  * Without a provider, Arc renders a plain `<a>` and `<img>`, so components work in any React app (Vite, Remix, Astro,
  * plain React). Wrap the app once to use your framework's or your own components instead:

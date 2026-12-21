@@ -28,6 +28,7 @@ export interface StatsBandProps {
 
 type Bezier = [number, number, number, number];
 const enter = [...motionTokens.ease.enter] as Bezier;
+// motion: count-up stagger, mirrored by the 90ms steps in the CSS draw-in.
 const STAGGER = .09;
 
 const REDUCE = "(prefers-reduced-motion: reduce)";

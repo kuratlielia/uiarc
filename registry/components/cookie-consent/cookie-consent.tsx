@@ -136,7 +136,8 @@ const physical = (visualDuration: number, bounce: number): Transition => {
   const root = 2 * Math.PI / (visualDuration * 1.2);
   return { type: "spring", stiffness: root * root, damping: 2 * (1 - bounce) * root, mass: 1 };
 };
-const GROW = physical(.46, 0), SHRINK = physical(.38, 0);
+const { spring } = motionTokens;
+const GROW = physical(spring.morph.visualDuration, 0), SHRINK = physical(spring.snappy.visualDuration, 0), SETTLE = physical(spring.smooth.visualDuration, 0);
 const BAR_MAX = 660, PANEL_MAX = 420, CHIP = 44, STACK_BELOW = 560;
 
 const subscribe = () => () => {};
@@ -144,10 +145,10 @@ function useHydrated() { return useSyncExternalStore(subscribe, () => true, () =
 
 const faceVariants: Variants = {
   hidden: { opacity: 0, y: 10, filter: `blur(${motionTokens.blur.soft}px)` },
-  shown: { opacity: 1, y: 0, filter: "blur(0px)", transition: { y: physical(.42, 0), opacity: { duration: .22, ease: enter, delay: .04 }, filter: { duration: .26, ease: enter, delay: .04 } } },
-  gone: { opacity: 0, y: 4, filter: `blur(${motionTokens.blur.soft}px)`, transition: { duration: .12, ease: standard } },
+  shown: { opacity: 1, y: 0, filter: "blur(0px)", transition: { y: SETTLE, opacity: { duration: motionTokens.duration.standard, ease: enter, delay: .04 }, filter: { duration: motionTokens.duration.standard, ease: enter, delay: .04 } } },
+  gone: { opacity: 0, y: 4, filter: `blur(${motionTokens.blur.soft}px)`, transition: { duration: motionTokens.duration.instant, ease: standard } },
 };
-const fadeVariants: Variants = { hidden: { opacity: 0 }, shown: { opacity: 1, transition: { duration: .16 } }, gone: { opacity: 0, transition: { duration: .1 } } };
+const fadeVariants: Variants = { hidden: { opacity: 0 }, shown: { opacity: 1, transition: { duration: motionTokens.duration.fast } }, gone: { opacity: 0, transition: { duration: motionTokens.duration.instant } } };
 
 /** A face reports its natural height while it is current, then goes inert as it leaves. It is pinned to the side the surface is placed on, so a
  *  centered bar and panel cross-fade in place instead of the incoming face sliding in from the surface's left edge. */
@@ -305,8 +306,8 @@ export const CookieConsent = forwardRef<CookieConsentHandle, CookieConsentProps>
     <AnimatePresence>
       {mode ? <motion.div key="surface" className={styles.surface} style={{ x, width, height, borderRadius: radius }}
         initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24, scale: .98 }}
-        animate={{ opacity: 1, y: 0, scale: 1, transition: reduced ? { duration: .16 } : { y: physical(.5, 0), scale: physical(.5, 0), opacity: { duration: .24, ease: enter } } }}
-        exit={reduced ? { opacity: 0, transition: { duration: .12 } } : { opacity: 0, y: 12, scale: .96, transition: { duration: .18, ease: standard } }}>
+        animate={{ opacity: 1, y: 0, scale: 1, transition: reduced ? { duration: motionTokens.duration.fast } : { y: SETTLE, scale: SETTLE, opacity: { duration: motionTokens.duration.standard, ease: enter } } }}
+        exit={reduced ? { opacity: 0, transition: { duration: motionTokens.duration.instant } } : { opacity: 0, y: 12, scale: .96, transition: { duration: motionTokens.duration.exit, ease: standard } }}>
         <AnimatePresence initial={false}>
           {mode === "bar" ? <Face key="bar" id="bar" width={widths.bar} side={align} reduced={reduced} onSize={onSize} focusOnMount={focusTarget === "bar"}
             className={styles.bar} role="dialog" aria-modal={false} aria-label={labels.preferencesTitle} aria-describedby={messageId}>

@@ -48,8 +48,8 @@ const STRETCH = 120;
 const LOW_DIM = .78;
 
 const settle = motionTokens.spring.smooth;
-/** Leaving is shorter than arriving; a flick keeps its velocity through the same spring. */
-const leave = { ...motionTokens.spring.smooth, visualDuration: .3 };
+/** Leaving runs on the same panel spring, so a flick keeps its velocity through it. */
+const leave = motionTokens.spring.smooth;
 const fade = { duration: motionTokens.duration.fast, ease: [...motionTokens.ease.standard] as [number, number, number, number] };
 
 /** iOS-style resistance: follows the finger at first, then approaches STRETCH. */

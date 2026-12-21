@@ -91,7 +91,7 @@ const physical = (visualDuration: number, bounce: number): Transition => {
   const root = 2 * Math.PI / (visualDuration * 1.2);
   return { type: "spring", stiffness: root * root, damping: 2 * (1 - bounce) * root, mass: 1 };
 };
-const GLIDE = physical(.3, 0), GROW = physical(spring.smooth.visualDuration, 0);
+const GLIDE = physical(spring.morph.visualDuration, 0), GROW = physical(spring.smooth.visualDuration, 0);
 /** First placements. A jump made in the commit that mounts its element never reaches the DOM; an instant animation lands on the first frame. */
 const INSTANT: Transition = { duration: 0 };
 
@@ -182,6 +182,8 @@ export const MentionInput = forwardRef<MentionInputHandle, MentionInputProps>(fu
   const backdropRef = useRef<HTMLDivElement>(null);
   const lastCaret = useRef(0);
   const pending = useRef<Mention | null>(null);
+  /** True after a key press, false after a pointer move: keyboard highlight moves land instantly. */
+  const keyNav = useRef(false);
 
   const [caret, setCaret] = useState<number | null>(null);
   const [focused, setFocused] = useState(false);
@@ -284,6 +286,8 @@ export const MentionInput = forwardRef<MentionInputHandle, MentionInputProps>(fu
   };
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLTextAreaElement>) => {
+    // Arrows and typing (which filters the list) move the highlight instantly; only the pointer glides it.
+    keyNav.current = true;
     const area = event.currentTarget;
     lastCaret.current = area.selectionStart;
     if (open) {
@@ -398,7 +402,7 @@ export const MentionInput = forwardRef<MentionInputHandle, MentionInputProps>(fu
   useLayoutEffect(() => {
     const row = listRef.current?.querySelector<HTMLElement>(`[data-index="${activeIndex}"]`);
     if (!row) return;
-    if (reduced || !placed.current) { animate(hy, row.offsetTop, INSTANT); animate(hh, row.offsetHeight, INSTANT); placed.current = true; return; }
+    if (reduced || !placed.current || keyNav.current) { animate(hy, row.offsetTop, INSTANT); animate(hh, row.offsetHeight, INSTANT); placed.current = true; return; }
     animate(hy, row.offsetTop, GLIDE);
     animate(hh, row.offsetHeight, GLIDE);
   }, [activeIndex, hh, hy, reduced, shown, suggestions]);
@@ -495,7 +499,7 @@ export const MentionInput = forwardRef<MentionInputHandle, MentionInputProps>(fu
               aria-selected={index === activeIndex}
               data-index={index}
               className={styles.option}
-              onPointerMove={() => { if (index !== activeIndex) setActive(index); }}
+              onPointerMove={() => { keyNav.current = false; if (index !== activeIndex) setActive(index); }}
               onClick={() => choose(suggestion)}
             >
               {suggestion.kind === "person"

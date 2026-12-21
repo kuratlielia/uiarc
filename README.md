@@ -10,9 +10,9 @@
 
 <p align="center">
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111111?style=flat-square"></a>
-  <a href="https://uiarc.dev/docs/installation"><img alt="shadcn registry: @uiarc" src="https://img.shields.io/badge/shadcn%20registry-%40uiarc-111111?style=flat-square"></a>
-  <a href="https://github.com/kuratlielia/arc-library/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/kuratlielia/arc-library/ci.yml?branch=main&style=flat-square&label=CI"></a>
-  <img alt="121 components" src="https://img.shields.io/badge/components-121-7747ff?style=flat-square">
+  <a href="https://uiarc.dev/docs/installation"><img alt="shadcn registry: @uiarc-v1" src="https://img.shields.io/badge/shadcn%20registry-%40uiarc--v1-111111?style=flat-square"></a>
+  <a href="https://github.com/kuratlielia/uiarc/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/kuratlielia/uiarc/ci.yml?branch=v1&style=flat-square&label=CI"></a>
+  <img alt="125 components" src="https://img.shields.io/badge/components-125-7747ff?style=flat-square">
   <img alt="22 blocks" src="https://img.shields.io/badge/blocks-22-7747ff?style=flat-square">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-111111?style=flat-square">
 </p>
@@ -29,7 +29,12 @@
   <a href="https://uiarc.dev/pro"><b>Pro</b></a>
 </p>
 
-Arc is a library of React components and blocks with motion built in. Every item is plain source you own: CSS modules on a small set of design tokens, [Motion](https://motion.dev) for animation, keyboard support, and a reduced motion path for every animation. Install anything with the shadcn CLI or copy the files by hand. It works in Next.js and Vite, with or without Tailwind. This repository holds the free, open source part: **121 components and 22 blocks**, plus the design and motion tokens they share. Every one of them has a live preview at [uiarc.dev](https://uiarc.dev).
+<p align="center">
+  <b>v1</b> · frozen, last updated December 21, 2026 · 125 components · 22 blocks<br>
+  New work ships on <a href="https://github.com/kuratlielia/uiarc/tree/main"><code>main</code></a>, starting with v2.
+</p>
+
+Arc is a library of React components and blocks with motion built in. Every item is plain source you own: CSS modules on a small set of design tokens, [Motion](https://motion.dev) for animation, keyboard support, and a reduced motion path for every animation. Install anything with the shadcn CLI or copy the files by hand. It works in Next.js and Vite, with or without Tailwind. This repository holds the free, open source part: **125 components and 22 blocks**, plus the design and motion tokens they share. Every one of them has a live preview at [uiarc.dev](https://uiarc.dev).
 
 ## Showcase
 
@@ -131,6 +136,10 @@ A few favorites, recorded live from [uiarc.dev](https://uiarc.dev). Items marked
 
 ## Install
 
+> [!NOTE]
+> This branch is Arc v1, kept for projects that stay on it. It installs from its own namespace, `@uiarc-v1`, so a v2 release never changes what you get.
+> `@uiarc-v1` goes live together with v2. Until then `@uiarc` still serves v1: use the same commands with `@uiarc` and `https://uiarc.dev/r/{name}.json`.
+
 ### Requirements
 
 - **React 19** with TypeScript. The source compiles under `strict`, `noUncheckedIndexedAccess` and `verbatimModuleSyntax`, and needs `lib` ES2023 or newer (a few items use `findLast`)
@@ -142,12 +151,12 @@ No Tailwind is required. Arc styles are CSS modules that read CSS variables.
 
 ### With the shadcn CLI
 
-Register the `@uiarc` namespace once in `components.json`:
+Register the `@uiarc-v1` namespace once in `components.json`:
 
 ```json
 {
   "registries": {
-    "@uiarc": "https://uiarc.dev/r/{name}.json"
+    "@uiarc-v1": "https://uiarc.dev/r/v1/{name}.json"
   }
 }
 ```
@@ -155,16 +164,16 @@ Register the `@uiarc` namespace once in `components.json`:
 Then add items by name. Local dependencies, such as the components inside a block, come along automatically:
 
 ```bash
-npx shadcn@latest add @uiarc/button @uiarc/dialog
+npx shadcn@latest add @uiarc-v1/button @uiarc-v1/dialog
 ```
 
 Every item also installs from its full URL, without touching `components.json`:
 
 ```bash
-npx shadcn@latest add https://uiarc.dev/r/button.json
+npx shadcn@latest add https://uiarc.dev/r/v1/button.json
 ```
 
-Install the design tokens once per app with `npx shadcn@latest add @uiarc/arc-foundation`, then import them at the root of your app. Components only pull in the motion presets (`arc-motion-tokens`) and never reinstall `foundation.css`, so you can also keep the tokens in your own theme package.
+Install the design tokens once per app with `npx shadcn@latest add @uiarc-v1/arc-foundation`, then import them at the root of your app. Components only pull in the motion presets (`arc-motion-tokens`) and never reinstall `foundation.css`, so you can also keep the tokens in your own theme package.
 
 ```tsx
 // app/layout.tsx (Next.js) or src/main.tsx (Vite)
@@ -256,16 +265,16 @@ Components read semantic tokens, never raw colors. Change a token in `foundation
 | `--font-display`, `--font-body` | Geist for headings, Inter for everything else |
 
 - **Dark mode:** set `data-theme="dark"` on `<html>`. Dark values are tuned separately, not inverted.
-- **Accent:** set `data-accent` on `<html>` to `neutral`, `violet`, `blue`, `green`, `amber`, `orange`, `coral` or `rose`.
+- **Accent:** blue by default. Set `data-accent` on `<html>` to `neutral`, `violet`, `green`, `amber`, `orange`, `coral` or `rose`.
 - **Motion:** springs and durations live in `lib/motion-tokens.ts` (`components/arc/lib/motion-tokens.ts` after a CLI install). Every animation respects `prefers-reduced-motion`.
 
 More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](https://uiarc.dev/docs/motion).
 
 ## Components
 
-121 free components, grouped as on the site. Click a name for the live preview and docs.
+125 free components, grouped as on the site. Click a name for the live preview and docs.
 
-[Actions](#actions) (20) · [Inputs](#inputs) (39) · [Disclosure](#disclosure) (14) · [Feedback](#feedback) (11) · [Data](#data) (32) · [Text](#text) (4) · [Special](#special) (1)
+[Actions](#actions) (20) · [Inputs](#inputs) (40) · [Disclosure](#disclosure) (14) · [Feedback](#feedback) (11) · [Data](#data) (34) · [Text](#text) (5) · [Special](#special) (1)
 
 ### Actions
 
@@ -273,41 +282,41 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Button](https://uiarc.dev/components/button) | A clear, responsive action with quiet secondary states. | `npx shadcn@latest add @uiarc/button` |
-| [Action button](https://uiarc.dev/components/action-button) | A compact button for frequent toolbar actions. | `npx shadcn@latest add @uiarc/action-button` |
-| [Split button](https://uiarc.dev/components/split-button) | A primary action with a menu of nearby alternatives. | `npx shadcn@latest add @uiarc/split-button` |
-| [Button group](https://uiarc.dev/components/button-group) | Related actions joined into one surface with hairline dividers: a hover highlight glides between segments, the pressed one answers in place, and an attached menu can close the row. | `npx shadcn@latest add @uiarc/button-group` |
-| [Floating button group](https://uiarc.dev/components/floating-button-group) | Separate soft buttons in a quiet tray, with one shared highlight that morphs from button to button as you move, and a pressed state that settles in place. | `npx shadcn@latest add @uiarc/floating-button-group` |
-| [Expanding button group](https://uiarc.dev/components/expanding-button-group) | Icon buttons in a compact group: the one you point at or focus grows to reveal its label while its neighbours slide aside, and an action confirms in place. | `npx shadcn@latest add @uiarc/expanding-button-group` |
-| [Copy button](https://uiarc.dev/components/copy-button) | Copy a value with immediate confirmation. | `npx shadcn@latest add @uiarc/copy-button` |
-| [Action swap](https://uiarc.dev/components/action-swap) | Swap an action label while preserving its place and intent. | `npx shadcn@latest add @uiarc/action-swap` |
-| [Icon morph](https://uiarc.dev/components/icon-morph) | Icons that morph between states: menu to close, play to pause, copy to check, and more. | `npx shadcn@latest add @uiarc/icon-morph` |
-| [Confirm morph](https://uiarc.dev/components/confirm-morph) | A destructive button that morphs into an inline confirmation, a spinner, and a result with undo. | `npx shadcn@latest add @uiarc/confirm-morph` |
+| [Button](https://uiarc.dev/components/button?version=1) | A clear, responsive action with quiet secondary states. | `npx shadcn@latest add @uiarc-v1/button` |
+| [Action button](https://uiarc.dev/components/action-button?version=1) | A compact button for frequent toolbar actions. | `npx shadcn@latest add @uiarc-v1/action-button` |
+| [Split button](https://uiarc.dev/components/split-button?version=1) | A primary action with a menu of nearby alternatives. | `npx shadcn@latest add @uiarc-v1/split-button` |
+| [Button group](https://uiarc.dev/components/button-group?version=1) | Related actions joined into one surface with hairline dividers: a hover highlight glides between segments, the pressed one answers in place, and an attached menu can close the row. | `npx shadcn@latest add @uiarc-v1/button-group` |
+| [Floating button group](https://uiarc.dev/components/floating-button-group?version=1) | Separate soft buttons in a quiet tray, with one shared highlight that morphs from button to button as you move, and a pressed state that settles in place. | `npx shadcn@latest add @uiarc-v1/floating-button-group` |
+| [Expanding button group](https://uiarc.dev/components/expanding-button-group?version=1) | Icon buttons in a compact group: the one you point at or focus grows to reveal its label while its neighbours slide aside, and an action confirms in place. | `npx shadcn@latest add @uiarc-v1/expanding-button-group` |
+| [Copy button](https://uiarc.dev/components/copy-button?version=1) | Copy a value with immediate confirmation. | `npx shadcn@latest add @uiarc-v1/copy-button` |
+| [Action swap](https://uiarc.dev/components/action-swap?version=1) | Swap an action label while preserving its place and intent. | `npx shadcn@latest add @uiarc-v1/action-swap` |
+| [Icon morph](https://uiarc.dev/components/icon-morph?version=1) | Icons that morph between states: menu to close, play to pause, copy to check, and more. | `npx shadcn@latest add @uiarc-v1/icon-morph` |
+| [Confirm morph](https://uiarc.dev/components/confirm-morph?version=1) | A destructive button that morphs into an inline confirmation, a spinner, and a result with undo. | `npx shadcn@latest add @uiarc-v1/confirm-morph` |
 
 **Gestures**
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Hold to confirm](https://uiarc.dev/components/hold-to-confirm) | Confirm a destructive action by holding, not tapping. | `npx shadcn@latest add @uiarc/hold-to-confirm` |
-| [Swipe actions](https://uiarc.dev/components/swipe-actions) | Reveal row actions with a swipe, or from the same actions in a menu. | `npx shadcn@latest add @uiarc/swipe-actions` |
-| [Reactions](https://uiarc.dev/components/reactions) | Acknowledge a post in one tap, with counts that roll. | `npx shadcn@latest add @uiarc/reactions` |
+| [Hold to confirm](https://uiarc.dev/components/hold-to-confirm?version=1) | Confirm a destructive action by holding, not tapping. | `npx shadcn@latest add @uiarc-v1/hold-to-confirm` |
+| [Swipe actions](https://uiarc.dev/components/swipe-actions?version=1) | Reveal row actions with a swipe, or from the same actions in a menu. | `npx shadcn@latest add @uiarc-v1/swipe-actions` |
+| [Reactions](https://uiarc.dev/components/reactions?version=1) | Acknowledge a post in one tap, with counts that roll. | `npx shadcn@latest add @uiarc-v1/reactions` |
 
 **Menus**
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Dropdown menu](https://uiarc.dev/components/dropdown-menu) | A focused list of actions anchored to a trigger. | `npx shadcn@latest add @uiarc/dropdown-menu` |
-| [Context menu](https://uiarc.dev/components/context-menu) | Secondary actions kept close to the selected object. | `npx shadcn@latest add @uiarc/context-menu` |
-| [User menu](https://uiarc.dev/components/user-menu) | Your account, settings, theme, and sign out behind the avatar. Opens as a bottom sheet on phones. | `npx shadcn@latest add @uiarc/user-menu` |
+| [Dropdown menu](https://uiarc.dev/components/dropdown-menu?version=1) | A focused list of actions anchored to a trigger. | `npx shadcn@latest add @uiarc-v1/dropdown-menu` |
+| [Context menu](https://uiarc.dev/components/context-menu?version=1) | Secondary actions kept close to the selected object. | `npx shadcn@latest add @uiarc-v1/context-menu` |
+| [User menu](https://uiarc.dev/components/user-menu?version=1) | Your account, settings, theme, and sign out behind the avatar. Opens as a bottom sheet on phones. | `npx shadcn@latest add @uiarc-v1/user-menu` |
 
 **Theme**
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Theme switcher](https://uiarc.dev/components/theme-switch) | Four smooth ways to move between light and dark appearance. | `npx shadcn@latest add @uiarc/theme-switch` |
-| [Eclipse](https://uiarc.dev/components/theme-switch-eclipse) | The next appearance crosses the page like an eclipse. | `npx shadcn@latest add @uiarc/theme-switch-eclipse` |
-| [Split](https://uiarc.dev/components/theme-switch-split) | The next appearance opens from a slim center seam. | `npx shadcn@latest add @uiarc/theme-switch-split` |
-| [Rise](https://uiarc.dev/components/theme-switch-rise) | The next appearance rises into place. | `npx shadcn@latest add @uiarc/theme-switch-rise` |
+| [Theme switcher](https://uiarc.dev/components/theme-switch?version=1) | Four smooth ways to move between light and dark appearance. | `npx shadcn@latest add @uiarc-v1/theme-switch` |
+| [Eclipse](https://uiarc.dev/components/theme-switch-eclipse?version=1) | The next appearance crosses the page like an eclipse. | `npx shadcn@latest add @uiarc-v1/theme-switch-eclipse` |
+| [Split](https://uiarc.dev/components/theme-switch-split?version=1) | The next appearance opens from a slim center seam. | `npx shadcn@latest add @uiarc-v1/theme-switch-split` |
+| [Rise](https://uiarc.dev/components/theme-switch-rise?version=1) | The next appearance rises into place. | `npx shadcn@latest add @uiarc-v1/theme-switch-rise` |
 
 ### Inputs
 
@@ -315,75 +324,76 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Input](https://uiarc.dev/components/input) | A single line field with clear labels and useful states. | `npx shadcn@latest add @uiarc/input` |
-| [Textarea](https://uiarc.dev/components/textarea) | A multiline field for notes, descriptions, and longer text. | `npx shadcn@latest add @uiarc/textarea` |
-| [Password field](https://uiarc.dev/components/password-field) | Capture sensitive text with a visible reveal control. | `npx shadcn@latest add @uiarc/password-field` |
-| [Password strength](https://uiarc.dev/components/password-strength) | Show how strong a new password is while it is typed. | `npx shadcn@latest add @uiarc/password-strength` |
-| [Search field](https://uiarc.dev/components/search-field) | A recognizable search entry point with clear affordances. | `npx shadcn@latest add @uiarc/search-field` |
-| [Expanding search](https://uiarc.dev/components/expanding-search) | An icon that morphs into a search field with results beneath it. | `npx shadcn@latest add @uiarc/expanding-search` |
-| [Inline edit](https://uiarc.dev/components/inline-edit) | Rename in place: the text becomes a field without moving. | `npx shadcn@latest add @uiarc/inline-edit` |
+| [Input](https://uiarc.dev/components/input?version=1) | A single line field with clear labels and useful states. | `npx shadcn@latest add @uiarc-v1/input` |
+| [Textarea](https://uiarc.dev/components/textarea?version=1) | A multiline field for notes, descriptions, and longer text. | `npx shadcn@latest add @uiarc-v1/textarea` |
+| [Password field](https://uiarc.dev/components/password-field?version=1) | Capture sensitive text with a visible reveal control. | `npx shadcn@latest add @uiarc-v1/password-field` |
+| [Password strength](https://uiarc.dev/components/password-strength?version=1) | Show how strong a new password is while it is typed. | `npx shadcn@latest add @uiarc-v1/password-strength` |
+| [Search field](https://uiarc.dev/components/search-field?version=1) | A recognizable search entry point with clear affordances. | `npx shadcn@latest add @uiarc-v1/search-field` |
+| [Expanding search](https://uiarc.dev/components/expanding-search?version=1) | An icon that morphs into a search field with results beneath it. | `npx shadcn@latest add @uiarc-v1/expanding-search` |
+| [Inline edit](https://uiarc.dev/components/inline-edit?version=1) | Rename in place: the text becomes a field without moving. | `npx shadcn@latest add @uiarc-v1/inline-edit` |
+| [Form field](https://uiarc.dev/components/form-field?version=1) | Wraps any control with a label, a required or optional marker, a hint and a character count. Errors swap in on a reserved line, so the form never shifts. | `npx shadcn@latest add @uiarc-v1/form-field` |
 
 **Special inputs**
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Number field](https://uiarc.dev/components/number-field) | Enter a bounded number with clear increment controls. | `npx shadcn@latest add @uiarc/number-field` |
-| [Money input](https://uiarc.dev/components/money-input) | A currency field with live grouping, stable width, rolling digits, and minor-unit output. | `npx shadcn@latest add @uiarc/money-input` |
-| [Phone input](https://uiarc.dev/components/phone-input) | A phone field with a country picker, formatting as you type, and E.164 output. | `npx shadcn@latest add @uiarc/phone-input` |
-| [Scrub input](https://uiarc.dev/components/scrub-input) | A Figma-style number field: drag the label to scrub, or type values, units, and arithmetic. | `npx shadcn@latest add @uiarc/scrub-input` |
-| [Tag input](https://uiarc.dev/components/tag-input) | Turn short text values into removable tags. | `npx shadcn@latest add @uiarc/tag-input` |
-| [Mention input](https://uiarc.dev/components/mention-input) | A textarea with @people and #channel mentions that act as single tokens, with suggestions at the caret. | `npx shadcn@latest add @uiarc/mention-input` |
-| [Shortcut recorder](https://uiarc.dev/components/shortcut-recorder) | Record key combinations into key caps, with conflict warnings, Kbd, and a searchable cheatsheet. | `npx shadcn@latest add @uiarc/shortcut-recorder` |
+| [Number field](https://uiarc.dev/components/number-field?version=1) | Enter a bounded number with clear increment controls. | `npx shadcn@latest add @uiarc-v1/number-field` |
+| [Money input](https://uiarc.dev/components/money-input?version=1) | A currency field with live grouping, stable width, rolling digits, and minor-unit output. | `npx shadcn@latest add @uiarc-v1/money-input` |
+| [Phone input](https://uiarc.dev/components/phone-input?version=1) | A phone field with a country picker, formatting as you type, and E.164 output. | `npx shadcn@latest add @uiarc-v1/phone-input` |
+| [Scrub input](https://uiarc.dev/components/scrub-input?version=1) | A Figma-style number field: drag the label to scrub, or type values, units, and arithmetic. | `npx shadcn@latest add @uiarc-v1/scrub-input` |
+| [Tag input](https://uiarc.dev/components/tag-input?version=1) | Turn short text values into removable tags. | `npx shadcn@latest add @uiarc-v1/tag-input` |
+| [Mention input](https://uiarc.dev/components/mention-input?version=1) | A textarea with @people and #channel mentions that act as single tokens, with suggestions at the caret. | `npx shadcn@latest add @uiarc-v1/mention-input` |
+| [Shortcut recorder](https://uiarc.dev/components/shortcut-recorder?version=1) | Record key combinations into key caps, with conflict warnings, Kbd, and a searchable cheatsheet. | `npx shadcn@latest add @uiarc-v1/shortcut-recorder` |
 
 **Selects**
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Select](https://uiarc.dev/components/select) | A compact choice field with a keyboard friendly menu. | `npx shadcn@latest add @uiarc/select` |
-| [Combobox](https://uiarc.dev/components/combobox) | Search and select from a list without leaving the field. | `npx shadcn@latest add @uiarc/combobox` |
-| [Multi-select](https://uiarc.dev/components/multi-select) | Select several values while keeping the field readable. | `npx shadcn@latest add @uiarc/multi-select` |
-| [Morph select](https://uiarc.dev/components/morph-select) | A select whose trigger grows into the list, with a gliding highlight and type-ahead. | `npx shadcn@latest add @uiarc/morph-select` |
-| [Chip group](https://uiarc.dev/components/chip-group) | Filter by a few facets with chips that morph as you pick them. | `npx shadcn@latest add @uiarc/chip-group` |
+| [Select](https://uiarc.dev/components/select?version=1) | A compact choice field with a keyboard friendly menu. | `npx shadcn@latest add @uiarc-v1/select` |
+| [Combobox](https://uiarc.dev/components/combobox?version=1) | Search and select from a list without leaving the field. | `npx shadcn@latest add @uiarc-v1/combobox` |
+| [Multi-select](https://uiarc.dev/components/multi-select?version=1) | Select several values while keeping the field readable. | `npx shadcn@latest add @uiarc-v1/multi-select` |
+| [Morph select](https://uiarc.dev/components/morph-select?version=1) | A select whose trigger grows into the list, with a gliding highlight and type-ahead. | `npx shadcn@latest add @uiarc-v1/morph-select` |
+| [Chip group](https://uiarc.dev/components/chip-group?version=1) | Filter by a few facets with chips that morph as you pick them. | `npx shadcn@latest add @uiarc-v1/chip-group` |
 
 **Toggles**
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Radio cards](https://uiarc.dev/components/radio-cards) | Selectable option cards with a sliding selection ring, price and description slots, and radio keyboard behavior. | `npx shadcn@latest add @uiarc/radio-cards` |
-| [Billing toggle](https://uiarc.dev/components/billing-toggle) | A monthly and yearly switch with a savings badge and prices that roll to the new amount. | `npx shadcn@latest add @uiarc/billing-toggle` |
-| [Checkbox](https://uiarc.dev/components/checkbox) | A binary choice with a precise, legible state. | `npx shadcn@latest add @uiarc/checkbox` |
-| [Radio group](https://uiarc.dev/components/radio-group) | Choose one option from a visible set. | `npx shadcn@latest add @uiarc/radio-group` |
-| [Switch](https://uiarc.dev/components/switch) | A tactile toggle for settings that take effect immediately. | `npx shadcn@latest add @uiarc/switch` |
-| [Segmented control](https://uiarc.dev/components/segmented-control) | Switch between a small set of related views. | `npx shadcn@latest add @uiarc/segmented-control` |
-| [Rating](https://uiarc.dev/components/rating) | A simple, accessible way to capture a numeric opinion. | `npx shadcn@latest add @uiarc/rating` |
-| [Toggle group](https://uiarc.dev/components/toggle-group) | A row of icon or text toggles, single or multiple: one pressed fill glides between options, or each fades in on its own and neighbours join, as in a formatting toolbar. | `npx shadcn@latest add @uiarc/toggle-group` |
+| [Radio cards](https://uiarc.dev/components/radio-cards?version=1) | Selectable option cards with a sliding selection ring, price and description slots, and radio keyboard behavior. | `npx shadcn@latest add @uiarc-v1/radio-cards` |
+| [Billing toggle](https://uiarc.dev/components/billing-toggle?version=1) | A monthly and yearly switch with a savings badge and prices that roll to the new amount. | `npx shadcn@latest add @uiarc-v1/billing-toggle` |
+| [Checkbox](https://uiarc.dev/components/checkbox?version=1) | A binary choice with a precise, legible state. | `npx shadcn@latest add @uiarc-v1/checkbox` |
+| [Radio group](https://uiarc.dev/components/radio-group?version=1) | Choose one option from a visible set. | `npx shadcn@latest add @uiarc-v1/radio-group` |
+| [Switch](https://uiarc.dev/components/switch?version=1) | A tactile toggle for settings that take effect immediately. | `npx shadcn@latest add @uiarc-v1/switch` |
+| [Segmented control](https://uiarc.dev/components/segmented-control?version=1) | Switch between a small set of related views. | `npx shadcn@latest add @uiarc-v1/segmented-control` |
+| [Rating](https://uiarc.dev/components/rating?version=1) | A simple, accessible way to capture a numeric opinion. | `npx shadcn@latest add @uiarc-v1/rating` |
+| [Toggle group](https://uiarc.dev/components/toggle-group?version=1) | A row of icon or text toggles, single or multiple: one pressed fill glides between options, or each fades in on its own and neighbours join, as in a formatting toolbar. | `npx shadcn@latest add @uiarc-v1/toggle-group` |
 
 **Sliders**
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Slider](https://uiarc.dev/components/slider) | Pick a value or a range on a track that follows your finger. | `npx shadcn@latest add @uiarc/slider` |
-| [Elastic slider](https://uiarc.dev/components/elastic-slider) | A slider that stretches like rubber past its ends, with a swaying value tag and detents the thumb clicks into. | `npx shadcn@latest add @uiarc/elastic-slider` |
-| [Range histogram slider](https://uiarc.dev/components/range-histogram-slider) | A price range over a live histogram of the data, lighting the bars inside the range and settling on bar edges. | `npx shadcn@latest add @uiarc/range-histogram-slider` |
-| [Ruler slider](https://uiarc.dev/components/ruler-slider) | A tape of ticks that slides under a fixed needle, with momentum, snapping, and a rolling readout. | `npx shadcn@latest add @uiarc/ruler-slider` |
+| [Slider](https://uiarc.dev/components/slider?version=1) | Pick a value or a range on a track that follows your finger. | `npx shadcn@latest add @uiarc-v1/slider` |
+| [Elastic slider](https://uiarc.dev/components/elastic-slider?version=1) | A slider that stretches like rubber past its ends, with a swaying value tag and detents the thumb clicks into. | `npx shadcn@latest add @uiarc-v1/elastic-slider` |
+| [Range histogram slider](https://uiarc.dev/components/range-histogram-slider?version=1) | A price range over a live histogram of the data, lighting the bars inside the range and settling on bar edges. | `npx shadcn@latest add @uiarc-v1/range-histogram-slider` |
+| [Ruler slider](https://uiarc.dev/components/ruler-slider?version=1) | A tape of ticks that slides under a fixed needle, with momentum, snapping, and a rolling readout. | `npx shadcn@latest add @uiarc-v1/ruler-slider` |
 
 **Pickers**
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Calendar](https://uiarc.dev/components/calendar) | Browse dates in a clear, compact month view. | `npx shadcn@latest add @uiarc/calendar` |
-| [Date picker](https://uiarc.dev/components/date-picker) | Choose a date without losing context. | `npx shadcn@latest add @uiarc/date-picker` |
-| [Date range picker](https://uiarc.dev/components/date-range-picker) | A range picker that grows from its trigger into two months with presets and a stretching range highlight. | `npx shadcn@latest add @uiarc/date-range-picker` |
-| [Time picker](https://uiarc.dev/components/time-picker) | Choose a time with sensible keyboard behavior. | `npx shadcn@latest add @uiarc/time-picker` |
-| [Color picker](https://uiarc.dev/components/color-picker) | A swatch that grows into a picker with format morphing, eyedropper, saved swatches, and contrast readout. | `npx shadcn@latest add @uiarc/color-picker` |
+| [Calendar](https://uiarc.dev/components/calendar?version=1) | Browse dates in a clear, compact month view. | `npx shadcn@latest add @uiarc-v1/calendar` |
+| [Date picker](https://uiarc.dev/components/date-picker?version=1) | Choose a date without losing context. | `npx shadcn@latest add @uiarc-v1/date-picker` |
+| [Date range picker](https://uiarc.dev/components/date-range-picker?version=1) | A range picker that grows from its trigger into two months with presets and a stretching range highlight. | `npx shadcn@latest add @uiarc-v1/date-range-picker` |
+| [Time picker](https://uiarc.dev/components/time-picker?version=1) | Choose a time with sensible keyboard behavior. | `npx shadcn@latest add @uiarc-v1/time-picker` |
+| [Color picker](https://uiarc.dev/components/color-picker?version=1) | A swatch that grows into a picker with format morphing, eyedropper, saved swatches, and contrast readout. | `npx shadcn@latest add @uiarc-v1/color-picker` |
 
 **Editors**
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Rich text editor](https://uiarc.dev/components/rich-text-editor) | A lightweight editor with markdown shortcuts, a floating toolbar, a slash menu, and HTML and markdown output. | `npx shadcn@latest add @uiarc/rich-text-editor` |
-| [Signature pad](https://uiarc.dev/components/signature-pad) | Smooth ink that thins with speed, with undo, replay, and PNG or SVG export. | `npx shadcn@latest add @uiarc/signature-pad` |
-| [File dropzone](https://uiarc.dev/components/file-dropzone) | A generous target for dropping one or more files. | `npx shadcn@latest add @uiarc/file-dropzone` |
+| [Rich text editor](https://uiarc.dev/components/rich-text-editor?version=1) | A lightweight editor with markdown shortcuts, a floating toolbar, a slash menu, and HTML and markdown output. | `npx shadcn@latest add @uiarc-v1/rich-text-editor` |
+| [Signature pad](https://uiarc.dev/components/signature-pad?version=1) | Smooth ink that thins with speed, with undo, replay, and PNG or SVG export. | `npx shadcn@latest add @uiarc-v1/signature-pad` |
+| [File dropzone](https://uiarc.dev/components/file-dropzone?version=1) | A generous target for dropping one or more files. | `npx shadcn@latest add @uiarc-v1/file-dropzone` |
 
 ### Disclosure
 
@@ -391,30 +401,30 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Tabs](https://uiarc.dev/components/tabs) | Switch between related content in the same context. | `npx shadcn@latest add @uiarc/tabs` |
-| [Breadcrumb](https://uiarc.dev/components/breadcrumb) | Show where a page sits in a hierarchy. | `npx shadcn@latest add @uiarc/breadcrumb` |
-| [Pagination](https://uiarc.dev/components/pagination) | Move through a long collection with clear bounds. | `npx shadcn@latest add @uiarc/pagination` |
+| [Tabs](https://uiarc.dev/components/tabs?version=1) | Switch between related content in the same context. | `npx shadcn@latest add @uiarc-v1/tabs` |
+| [Breadcrumb](https://uiarc.dev/components/breadcrumb?version=1) | Show where a page sits in a hierarchy. | `npx shadcn@latest add @uiarc-v1/breadcrumb` |
+| [Pagination](https://uiarc.dev/components/pagination?version=1) | Move through a long collection with clear bounds. | `npx shadcn@latest add @uiarc-v1/pagination` |
 
 **Expand**
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Scroll area](https://uiarc.dev/components/scroll-area) | A native scroll container with thin overlay scrollbars and edge fades that appear only when content overflows. | `npx shadcn@latest add @uiarc/scroll-area` |
-| [Accordion](https://uiarc.dev/components/accordion) | Progressively reveal supporting information in place. | `npx shadcn@latest add @uiarc/accordion` |
-| [Expandable card](https://uiarc.dev/components/expandable-card) | Give a dense card more room when requested. | `npx shadcn@latest add @uiarc/expandable-card` |
-| [Resizable panels](https://uiarc.dev/components/resizable-panels) | Trade space between panes by dragging the divider between them. | `npx shadcn@latest add @uiarc/resizable-panels` |
-| [Expandable text](https://uiarc.dev/components/expandable-text) | Long text clamped to a few lines with a soft fade that glides open with Read more and closes with Show less, shown only when the text overflows. | `npx shadcn@latest add @uiarc/expandable-text` |
+| [Scroll area](https://uiarc.dev/components/scroll-area?version=1) | A native scroll container with thin overlay scrollbars and edge fades that appear only when content overflows. | `npx shadcn@latest add @uiarc-v1/scroll-area` |
+| [Accordion](https://uiarc.dev/components/accordion?version=1) | Progressively reveal supporting information in place. | `npx shadcn@latest add @uiarc-v1/accordion` |
+| [Expandable card](https://uiarc.dev/components/expandable-card?version=1) | Give a dense card more room when requested. | `npx shadcn@latest add @uiarc-v1/expandable-card` |
+| [Resizable panels](https://uiarc.dev/components/resizable-panels?version=1) | Trade space between panes by dragging the divider between them. | `npx shadcn@latest add @uiarc-v1/resizable-panels` |
+| [Expandable text](https://uiarc.dev/components/expandable-text?version=1) | Long text clamped to a few lines with a soft fade that glides open with Read more and closes with Show less, shown only when the text overflows. | `npx shadcn@latest add @uiarc-v1/expandable-text` |
 
 **Overlays**
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Dialog](https://uiarc.dev/components/dialog) | A focused surface for decisions that need attention. | `npx shadcn@latest add @uiarc/dialog` |
-| [Drawer](https://uiarc.dev/components/drawer) | A temporary side surface for focused work. | `npx shadcn@latest add @uiarc/drawer` |
-| [Bottom sheet](https://uiarc.dev/components/bottom-sheet) | A sheet that rests at a peek or full height and follows your finger. | `npx shadcn@latest add @uiarc/bottom-sheet` |
-| [Popover](https://uiarc.dev/components/popover) | A small anchored surface for contextual information. | `npx shadcn@latest add @uiarc/popover` |
-| [Hover card](https://uiarc.dev/components/hover-card) | Preview a person or link on hover or focus without leaving the page. | `npx shadcn@latest add @uiarc/hover-card` |
-| [Tooltip](https://uiarc.dev/components/tooltip) | Short supporting text for unfamiliar controls. | `npx shadcn@latest add @uiarc/tooltip` |
+| [Dialog](https://uiarc.dev/components/dialog?version=1) | A focused surface for decisions that need attention. | `npx shadcn@latest add @uiarc-v1/dialog` |
+| [Drawer](https://uiarc.dev/components/drawer?version=1) | A temporary side surface for focused work. | `npx shadcn@latest add @uiarc-v1/drawer` |
+| [Bottom sheet](https://uiarc.dev/components/bottom-sheet?version=1) | A sheet that rests at a peek or full height and follows your finger. | `npx shadcn@latest add @uiarc-v1/bottom-sheet` |
+| [Popover](https://uiarc.dev/components/popover?version=1) | A small anchored surface for contextual information. | `npx shadcn@latest add @uiarc-v1/popover` |
+| [Hover card](https://uiarc.dev/components/hover-card?version=1) | Preview a person or link on hover or focus without leaving the page. | `npx shadcn@latest add @uiarc-v1/hover-card` |
+| [Tooltip](https://uiarc.dev/components/tooltip?version=1) | Short supporting text for unfamiliar controls. | `npx shadcn@latest add @uiarc-v1/tooltip` |
 
 ### Feedback
 
@@ -422,22 +432,22 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Alert](https://uiarc.dev/components/alert) | A persistent message that helps people recover or continue. | `npx shadcn@latest add @uiarc/alert` |
-| [Toast](https://uiarc.dev/components/toast) | Brief confirmation for a completed background action. | `npx shadcn@latest add @uiarc/toast` |
-| [Toast stack](https://uiarc.dev/components/toast-stack) | Stack short results at the edge until you reach for them. | `npx shadcn@latest add @uiarc/toast-stack` |
-| [Announcement bar](https://uiarc.dev/components/announcement-bar) | A top banner that rotates messages, counts down, and collapses smoothly when dismissed. | `npx shadcn@latest add @uiarc/announcement-bar` |
-| [Cookie consent](https://uiarc.dev/components/cookie-consent) | A consent bar that morphs into preferences and folds into a reopen button. | `npx shadcn@latest add @uiarc/cookie-consent` |
+| [Alert](https://uiarc.dev/components/alert?version=1) | A persistent message that helps people recover or continue. | `npx shadcn@latest add @uiarc-v1/alert` |
+| [Toast](https://uiarc.dev/components/toast?version=1) | Brief confirmation for a completed background action. | `npx shadcn@latest add @uiarc-v1/toast` |
+| [Toast stack](https://uiarc.dev/components/toast-stack?version=1) | Stack short results at the edge until you reach for them. | `npx shadcn@latest add @uiarc-v1/toast-stack` |
+| [Announcement bar](https://uiarc.dev/components/announcement-bar?version=1) | A top banner that rotates messages, counts down, and collapses smoothly when dismissed. | `npx shadcn@latest add @uiarc-v1/announcement-bar` |
+| [Cookie consent](https://uiarc.dev/components/cookie-consent?version=1) | A consent bar that morphs into preferences and folds into a reopen button. | `npx shadcn@latest add @uiarc-v1/cookie-consent` |
 
 **Progress**
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Progress](https://uiarc.dev/components/progress) | Show how much of a known task is complete. | `npx shadcn@latest add @uiarc/progress` |
-| [Skeleton](https://uiarc.dev/components/skeleton) | Reserve space while content is still loading. | `npx shadcn@latest add @uiarc/skeleton` |
-| [Stepper](https://uiarc.dev/components/stepper) | Show where a person is in a multi-step flow and what is done. | `npx shadcn@latest add @uiarc/stepper` |
-| [Countdown](https://uiarc.dev/components/countdown) | A launch countdown with rolling digits that morphs into a live state at zero. | `npx shadcn@latest add @uiarc/countdown` |
-| [Usage meter](https://uiarc.dev/components/usage-meter) | Show what fills an allowance and how close it is to the limit. | `npx shadcn@latest add @uiarc/usage-meter` |
-| [Onboarding checklist](https://uiarc.dev/components/onboarding-checklist) | Guide a new workspace through setup, one step at a time. | `npx shadcn@latest add @uiarc/onboarding-checklist` |
+| [Progress](https://uiarc.dev/components/progress?version=1) | Show how much of a known task is complete. | `npx shadcn@latest add @uiarc-v1/progress` |
+| [Skeleton](https://uiarc.dev/components/skeleton?version=1) | Reserve space while content is still loading. | `npx shadcn@latest add @uiarc-v1/skeleton` |
+| [Stepper](https://uiarc.dev/components/stepper?version=1) | Show where a person is in a multi-step flow and what is done. | `npx shadcn@latest add @uiarc-v1/stepper` |
+| [Countdown](https://uiarc.dev/components/countdown?version=1) | A launch countdown with rolling digits that morphs into a live state at zero. | `npx shadcn@latest add @uiarc-v1/countdown` |
+| [Usage meter](https://uiarc.dev/components/usage-meter?version=1) | Show what fills an allowance and how close it is to the limit. | `npx shadcn@latest add @uiarc-v1/usage-meter` |
+| [Onboarding checklist](https://uiarc.dev/components/onboarding-checklist?version=1) | Guide a new workspace through setup, one step at a time. | `npx shadcn@latest add @uiarc-v1/onboarding-checklist` |
 
 ### Data
 
@@ -445,63 +455,65 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Avatar](https://uiarc.dev/components/avatar) | A compact identity marker for people and accounts. | `npx shadcn@latest add @uiarc/avatar` |
-| [Avatar group](https://uiarc.dev/components/avatar-group) | Show a team or set of contributors in a small space. | `npx shadcn@latest add @uiarc/avatar-group` |
-| [Badge](https://uiarc.dev/components/badge) | A small label for status, category, or metadata. | `npx shadcn@latest add @uiarc/badge` |
+| [Avatar](https://uiarc.dev/components/avatar?version=1) | A compact identity marker for people and accounts. | `npx shadcn@latest add @uiarc-v1/avatar` |
+| [Avatar group](https://uiarc.dev/components/avatar-group?version=1) | Show a team or set of contributors in a small space. | `npx shadcn@latest add @uiarc-v1/avatar-group` |
+| [Badge](https://uiarc.dev/components/badge?version=1) | A small label for status, category, or metadata. | `npx shadcn@latest add @uiarc-v1/badge` |
+| [Kbd](https://uiarc.dev/components/kbd?version=1) | Keyboard keys and shortcuts drawn as crisp key caps, \u2318 or Ctrl by platform, that press down in sync when the shortcut is used. | `npx shadcn@latest add @uiarc-v1/kbd` |
+| [Status dot](https://uiarc.dev/components/status-dot?version=1) | A small status mark for online, busy, away, degraded or offline, each with its own shape, a calm pulse while live and a label that morphs without a width jump. | `npx shadcn@latest add @uiarc-v1/status-dot` |
 
 **Cards**
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Card](https://uiarc.dev/components/card) | A contained group of related content and actions. | `npx shadcn@latest add @uiarc/card` |
-| [Metric card](https://uiarc.dev/components/metric-card) | A compact summary for a number that needs context. | `npx shadcn@latest add @uiarc/metric-card` |
-| [Empty state](https://uiarc.dev/components/empty-state) | A useful next step when there is nothing to show yet. | `npx shadcn@latest add @uiarc/empty-state` |
+| [Card](https://uiarc.dev/components/card?version=1) | A contained group of related content and actions. | `npx shadcn@latest add @uiarc-v1/card` |
+| [Metric card](https://uiarc.dev/components/metric-card?version=1) | A compact summary for a number that needs context. | `npx shadcn@latest add @uiarc-v1/metric-card` |
+| [Empty state](https://uiarc.dev/components/empty-state?version=1) | A useful next step when there is nothing to show yet. | `npx shadcn@latest add @uiarc-v1/empty-state` |
 
 **Charts**
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Line chart](https://uiarc.dev/components/line-chart) | A multi-series line chart with a gliding crosshair, legend toggles, and paths that morph between ranges. | `npx shadcn@latest add @uiarc/line-chart` |
-| [Bar chart](https://uiarc.dev/components/bar-chart) | Compare one measure across days and scrub any bar for its value. | `npx shadcn@latest add @uiarc/bar-chart` |
-| [Donut chart](https://uiarc.dev/components/donut-chart) | A donut whose arcs morph between datasets, with the active value rolling into the center. | `npx shadcn@latest add @uiarc/donut-chart` |
-| [Streamgraph](https://uiarc.dev/components/streamgraph) | Layered streams on a wiggle baseline that morph between ranges, with a layer you can isolate and read week by week. | `npx shadcn@latest add @uiarc/streamgraph` |
-| [Brush chart](https://uiarc.dev/components/brush-chart) | A dense time series with an overview strip: drag a window to zoom, resize it by its handles, and read events in place. | `npx shadcn@latest add @uiarc/brush-chart` |
-| [Waffle chart](https://uiarc.dev/components/waffle-chart) | A ten by ten unit chart where every cell is one percent, and cells fly to their new group when the data changes. | `npx shadcn@latest add @uiarc/waffle-chart` |
-| [Slope chart](https://uiarc.dev/components/slope-chart) | Before and after on two axes: lines draw in, rank moves sit beside each value, and switching datasets slides every line to its new slope. | `npx shadcn@latest add @uiarc/slope-chart` |
-| [Sparkline](https://uiarc.dev/components/sparkline) | Show a compact trend beside a value. | `npx shadcn@latest add @uiarc/sparkline` |
-| [Gauge](https://uiarc.dev/components/gauge) | Show a value against a known range. | `npx shadcn@latest add @uiarc/gauge` |
-| [Activity heatmap](https://uiarc.dev/components/activity-heatmap) | See a year of activity at a glance, one square per day. | `npx shadcn@latest add @uiarc/activity-heatmap` |
-| [Animated counter](https://uiarc.dev/components/animated-counter) | Give changing totals a clear sense of movement. | `npx shadcn@latest add @uiarc/animated-counter` |
-| [Ridgeline](https://uiarc.dev/components/ridgeline) | Overlapping distributions, one ridge per group: hover to lift a ridge and read its quartiles, switch datasets and every curve morphs. | `npx shadcn@latest add @uiarc/ridgeline` |
-| [Treemap](https://uiarc.dev/components/treemap) | A squarified treemap: click to drill and the tiles grow to fill the view, with a breadcrumb back and metrics that morph every tile. | `npx shadcn@latest add @uiarc/treemap` |
+| [Line chart](https://uiarc.dev/components/line-chart?version=1) | A multi-series line chart with a gliding crosshair, legend toggles, and paths that morph between ranges. | `npx shadcn@latest add @uiarc-v1/line-chart` |
+| [Bar chart](https://uiarc.dev/components/bar-chart?version=1) | Compare one measure across days and scrub any bar for its value. | `npx shadcn@latest add @uiarc-v1/bar-chart` |
+| [Donut chart](https://uiarc.dev/components/donut-chart?version=1) | A donut whose arcs morph between datasets, with the active value rolling into the center. | `npx shadcn@latest add @uiarc-v1/donut-chart` |
+| [Streamgraph](https://uiarc.dev/components/streamgraph?version=1) | Layered streams on a wiggle baseline that morph between ranges, with a layer you can isolate and read week by week. | `npx shadcn@latest add @uiarc-v1/streamgraph` |
+| [Brush chart](https://uiarc.dev/components/brush-chart?version=1) | A dense time series with an overview strip: drag a window to zoom, resize it by its handles, and read events in place. | `npx shadcn@latest add @uiarc-v1/brush-chart` |
+| [Waffle chart](https://uiarc.dev/components/waffle-chart?version=1) | A ten by ten unit chart where every cell is one percent, and cells fly to their new group when the data changes. | `npx shadcn@latest add @uiarc-v1/waffle-chart` |
+| [Slope chart](https://uiarc.dev/components/slope-chart?version=1) | Before and after on two axes: lines draw in, rank moves sit beside each value, and switching datasets slides every line to its new slope. | `npx shadcn@latest add @uiarc-v1/slope-chart` |
+| [Sparkline](https://uiarc.dev/components/sparkline?version=1) | Show a compact trend beside a value. | `npx shadcn@latest add @uiarc-v1/sparkline` |
+| [Gauge](https://uiarc.dev/components/gauge?version=1) | Show a value against a known range. | `npx shadcn@latest add @uiarc-v1/gauge` |
+| [Activity heatmap](https://uiarc.dev/components/activity-heatmap?version=1) | See a year of activity at a glance, one square per day. | `npx shadcn@latest add @uiarc-v1/activity-heatmap` |
+| [Animated counter](https://uiarc.dev/components/animated-counter?version=1) | Give changing totals a clear sense of movement. | `npx shadcn@latest add @uiarc-v1/animated-counter` |
+| [Ridgeline](https://uiarc.dev/components/ridgeline?version=1) | Overlapping distributions, one ridge per group: hover to lift a ridge and read its quartiles, switch datasets and every curve morphs. | `npx shadcn@latest add @uiarc-v1/ridgeline` |
+| [Treemap](https://uiarc.dev/components/treemap?version=1) | A squarified treemap: click to drill and the tiles grow to fill the view, with a breadcrumb back and metrics that morph every tile. | `npx shadcn@latest add @uiarc-v1/treemap` |
 
 **Tables**
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Sortable data table](https://uiarc.dev/components/sortable-data-table) | Compare structured records with sortable columns. | `npx shadcn@latest add @uiarc/sortable-data-table` |
-| [Tree table](https://uiarc.dev/components/tree-table) | A table with nested rows, tri-state selection, hierarchy-preserving sort, and lazy-loaded children. | `npx shadcn@latest add @uiarc/tree-table` |
-| [Tree view](https://uiarc.dev/components/tree-view) | Navigate nested folders and structured content. | `npx shadcn@latest add @uiarc/tree-view` |
-| [Reorderable list](https://uiarc.dev/components/reorderable-list) | Organize items with direct drag and drop. | `npx shadcn@latest add @uiarc/reorderable-list` |
-| [Filter toolbar](https://uiarc.dev/components/filter-toolbar) | Keep collection filters close and easy to reset. | `npx shadcn@latest add @uiarc/filter-toolbar` |
-| [Code block](https://uiarc.dev/components/code-block) | Present code with legible hierarchy and copy access. | `npx shadcn@latest add @uiarc/code-block` |
-| [JSON viewer](https://uiarc.dev/components/json-viewer) | A collapsible JSON tree with search, paging for long arrays, and copy value or path. | `npx shadcn@latest add @uiarc/json-viewer` |
+| [Sortable data table](https://uiarc.dev/components/sortable-data-table?version=1) | Compare structured records with sortable columns. | `npx shadcn@latest add @uiarc-v1/sortable-data-table` |
+| [Tree table](https://uiarc.dev/components/tree-table?version=1) | A table with nested rows, tri-state selection, hierarchy-preserving sort, and lazy-loaded children. | `npx shadcn@latest add @uiarc-v1/tree-table` |
+| [Tree view](https://uiarc.dev/components/tree-view?version=1) | Navigate nested folders and structured content. | `npx shadcn@latest add @uiarc-v1/tree-view` |
+| [Reorderable list](https://uiarc.dev/components/reorderable-list?version=1) | Organize items with direct drag and drop. | `npx shadcn@latest add @uiarc-v1/reorderable-list` |
+| [Filter toolbar](https://uiarc.dev/components/filter-toolbar?version=1) | Keep collection filters close and easy to reset. | `npx shadcn@latest add @uiarc-v1/filter-toolbar` |
+| [Code block](https://uiarc.dev/components/code-block?version=1) | Present code with legible hierarchy and copy access. | `npx shadcn@latest add @uiarc-v1/code-block` |
+| [JSON viewer](https://uiarc.dev/components/json-viewer?version=1) | A collapsible JSON tree with search, paging for long arrays, and copy value or path. | `npx shadcn@latest add @uiarc-v1/json-viewer` |
 
 **Activity**
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Timeline](https://uiarc.dev/components/timeline) | Follow what happened, newest first, grouped by day. | `npx shadcn@latest add @uiarc/timeline` |
-| [Comment thread](https://uiarc.dev/components/comment-thread) | Threaded comments with replies, reactions, mentions, inline edit, and resolve. | `npx shadcn@latest add @uiarc/comment-thread` |
-| [Chat thread](https://uiarc.dev/components/chat-thread) | A chat thread with grouped messages, reactions, read receipts, typing, and a composer with attachments. | `npx shadcn@latest add @uiarc/chat-thread` |
+| [Timeline](https://uiarc.dev/components/timeline?version=1) | Follow what happened, newest first, grouped by day. | `npx shadcn@latest add @uiarc-v1/timeline` |
+| [Comment thread](https://uiarc.dev/components/comment-thread?version=1) | Threaded comments with replies, reactions, mentions, inline edit, and resolve. | `npx shadcn@latest add @uiarc-v1/comment-thread` |
+| [Chat thread](https://uiarc.dev/components/chat-thread?version=1) | A chat thread with grouped messages, reactions, read receipts, typing, and a composer with attachments. | `npx shadcn@latest add @uiarc-v1/chat-thread` |
 
 **Media**
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Image compare](https://uiarc.dev/components/image-compare) | Drag a divider across two images to see what changed. | `npx shadcn@latest add @uiarc/image-compare` |
-| [Carousel](https://uiarc.dev/components/carousel) | Browse a row of slides by dragging, flicking, or arrowing through them. | `npx shadcn@latest add @uiarc/carousel` |
-| [Card stack](https://uiarc.dev/components/card-stack) | Review a deck one card at a time, with a throw and an undo. | `npx shadcn@latest add @uiarc/card-stack` |
+| [Image compare](https://uiarc.dev/components/image-compare?version=1) | Drag a divider across two images to see what changed. | `npx shadcn@latest add @uiarc-v1/image-compare` |
+| [Carousel](https://uiarc.dev/components/carousel?version=1) | Browse a row of slides by dragging, flicking, or arrowing through them. | `npx shadcn@latest add @uiarc-v1/carousel` |
+| [Card stack](https://uiarc.dev/components/card-stack?version=1) | Review a deck one card at a time, with a throw and an undo. | `npx shadcn@latest add @uiarc-v1/card-stack` |
 
 ### Text
 
@@ -509,10 +521,11 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Text reveal](https://uiarc.dev/components/text-reveal) | Reveal a short piece of content with restrained motion. | `npx shadcn@latest add @uiarc/text-reveal` |
-| [In-view title](https://uiarc.dev/components/in-view-title) | Bring a section title in as it scrolls into view. | `npx shadcn@latest add @uiarc/in-view-title` |
-| [Text morph](https://uiarc.dev/components/text-morph) | Morph a label into its next state, letter by letter. | `npx shadcn@latest add @uiarc/text-morph` |
-| [Text shimmer](https://uiarc.dev/components/text-shimmer) | Show ongoing work with a calm light across the words. | `npx shadcn@latest add @uiarc/text-shimmer` |
+| [Text reveal](https://uiarc.dev/components/text-reveal?version=1) | Reveal a short piece of content with restrained motion. | `npx shadcn@latest add @uiarc-v1/text-reveal` |
+| [In-view title](https://uiarc.dev/components/in-view-title?version=1) | Bring a section title in as it scrolls into view. | `npx shadcn@latest add @uiarc-v1/in-view-title` |
+| [Text morph](https://uiarc.dev/components/text-morph?version=1) | Morph a label into its next state, letter by letter. | `npx shadcn@latest add @uiarc-v1/text-morph` |
+| [Text shimmer](https://uiarc.dev/components/text-shimmer?version=1) | Show ongoing work with a calm light across the words. | `npx shadcn@latest add @uiarc-v1/text-shimmer` |
+| [Wave text](https://uiarc.dev/components/wave-text?version=1) | Letters ride a springy travelling wave on hover or in view, with wave, bounce, and scatter variants. | `npx shadcn@latest add @uiarc-v1/wave-text` |
 
 ### Special
 
@@ -520,7 +533,7 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 
 | Component | Description | Install |
 | --- | --- | --- |
-| [Slot text](https://uiarc.dev/components/slot-text) | Text and numbers that spin into their new value on staggered slot machine reels. | `npx shadcn@latest add @uiarc/slot-text` |
+| [Slot text](https://uiarc.dev/components/slot-text?version=1) | Text and numbers that spin into their new value on staggered slot machine reels. | `npx shadcn@latest add @uiarc-v1/slot-text` |
 
 ## Blocks
 
@@ -530,68 +543,68 @@ More in the [theming docs](https://uiarc.dev/docs/theming) and [motion docs](htt
 
 | Block | Description | Install |
 | --- | --- | --- |
-| [Page header](https://uiarc.dev/components/blocks/page-header) | A project page header that folds into a compact bar as you scroll, with tabs whose counts roll. | `npx shadcn@latest add @uiarc/page-header` |
-| [Command palette](https://uiarc.dev/components/blocks/command-palette) | A complete keyboard driven action surface with search, grouped results, and shortcuts. | `npx shadcn@latest add @uiarc/command-palette` |
-| [Notification center](https://uiarc.dev/components/blocks/notification-center) | A home for updates with read state, grouped information, and animated disclosure. | `npx shadcn@latest add @uiarc/notification-center` |
-| [Empty states](https://uiarc.dev/components/blocks/empty-states) | Four empty states in one illustration whose shapes morph between scenes as you switch tabs. | `npx shadcn@latest add @uiarc/empty-states` |
+| [Page header](https://uiarc.dev/components/blocks/page-header?version=1) | A project page header that folds into a compact bar as you scroll, with tabs whose counts roll. | `npx shadcn@latest add @uiarc-v1/page-header` |
+| [Command palette](https://uiarc.dev/components/blocks/command-palette?version=1) | A complete keyboard driven action surface with search, grouped results, and shortcuts. | `npx shadcn@latest add @uiarc-v1/command-palette` |
+| [Notification center](https://uiarc.dev/components/blocks/notification-center?version=1) | A home for updates with read state, grouped information, and animated disclosure. | `npx shadcn@latest add @uiarc-v1/notification-center` |
+| [Empty states](https://uiarc.dev/components/blocks/empty-states?version=1) | Four empty states in one illustration whose shapes morph between scenes as you switch tabs. | `npx shadcn@latest add @uiarc-v1/empty-states` |
 
 ### Auth
 
 | Block | Description | Install |
 | --- | --- | --- |
-| [Sign up form](https://uiarc.dev/components/blocks/signup-form) | An account creation flow with field validation, password strength, and a clear completion state. | `npx shadcn@latest add @uiarc/signup-form` |
-| [Sign in](https://uiarc.dev/components/blocks/sign-in) | A sign in card that morphs from email to a six digit code to your account. | `npx shadcn@latest add @uiarc/sign-in` |
-| [Centered login](https://uiarc.dev/components/blocks/login-centered) | A passkey-first login card on a quiet ring backdrop that morphs through email and code. | `npx shadcn@latest add @uiarc/login-centered` |
-| [OTP input](https://uiarc.dev/components/blocks/otp-input) | A six digit verification flow with paste support and keyboard navigation. | `npx shadcn@latest add @uiarc/otp-input` |
+| [Sign up form](https://uiarc.dev/components/blocks/signup-form?version=1) | An account creation flow with field validation, password strength, and a clear completion state. | `npx shadcn@latest add @uiarc-v1/signup-form` |
+| [Sign in](https://uiarc.dev/components/blocks/sign-in?version=1) | A sign in card that morphs from email to a six digit code to your account. | `npx shadcn@latest add @uiarc-v1/sign-in` |
+| [Centered login](https://uiarc.dev/components/blocks/login-centered?version=1) | A passkey-first login card on a quiet ring backdrop that morphs through email and code. | `npx shadcn@latest add @uiarc-v1/login-centered` |
+| [OTP input](https://uiarc.dev/components/blocks/otp-input?version=1) | A six digit verification flow with paste support and keyboard navigation. | `npx shadcn@latest add @uiarc-v1/otp-input` |
 
 ### Pricing
 
 | Block | Description | Install |
 | --- | --- | --- |
-| [Plan comparison](https://uiarc.dev/components/blocks/plan-comparison) | Compare meaningful differences between plans and billing periods. | `npx shadcn@latest add @uiarc/plan-comparison` |
+| [Plan comparison](https://uiarc.dev/components/blocks/plan-comparison?version=1) | Compare meaningful differences between plans and billing periods. | `npx shadcn@latest add @uiarc-v1/plan-comparison` |
 
 ### Media
 
 | Block | Description | Install |
 | --- | --- | --- |
-| [File upload](https://uiarc.dev/components/blocks/file-upload) | A complete file selection flow with constraints, progress, and error feedback. | `npx shadcn@latest add @uiarc/file-upload` |
+| [File upload](https://uiarc.dev/components/blocks/file-upload?version=1) | A complete file selection flow with constraints, progress, and error feedback. | `npx shadcn@latest add @uiarc-v1/file-upload` |
 
 ### Heroes
 
 | Block | Description | Install |
 | --- | --- | --- |
-| [Hero section](https://uiarc.dev/components/blocks/hero-section) | Three full screen SaaS heroes: a live dashboard rising from the bottom edge over a drifting mesh, a workflow graph that routes sample events node by node, and editorial type over a mesh gradient. | `npx shadcn@latest add @uiarc/hero-section` |
+| [Hero section](https://uiarc.dev/components/blocks/hero-section?version=1) | Three full screen SaaS heroes: a live dashboard rising from the bottom edge over a drifting mesh, a workflow graph that routes sample events node by node, and editorial type over a mesh gradient. | `npx shadcn@latest add @uiarc-v1/hero-section` |
 
 ### Features
 
 | Block | Description | Install |
 | --- | --- | --- |
-| [Comparison table](https://uiarc.dev/components/blocks/comparison-table) | An us versus them table with a sticky header, a highlighted column, and a stacked phone view. | `npx shadcn@latest add @uiarc/comparison-table` |
+| [Comparison table](https://uiarc.dev/components/blocks/comparison-table?version=1) | An us versus them table with a sticky header, a highlighted column, and a stacked phone view. | `npx shadcn@latest add @uiarc-v1/comparison-table` |
 
 ### Social proof
 
 | Block | Description | Install |
 | --- | --- | --- |
-| [Logo marquee](https://uiarc.dev/components/blocks/logo-marquee) | A quiet, continuously moving row of brand marks with a pause control. | `npx shadcn@latest add @uiarc/logo-marquee` |
-| [Stats band](https://uiarc.dev/components/blocks/stats-band) | Headline numbers that count up in view, each with a tiny visual that proves it and a context line on hover, plain or in a hairline grid. | `npx shadcn@latest add @uiarc/stats-band` |
+| [Logo marquee](https://uiarc.dev/components/blocks/logo-marquee?version=1) | A quiet, continuously moving row of brand marks with a pause control. | `npx shadcn@latest add @uiarc-v1/logo-marquee` |
+| [Stats band](https://uiarc.dev/components/blocks/stats-band?version=1) | Headline numbers that count up in view, each with a tiny visual that proves it and a context line on hover, plain or in a hairline grid. | `npx shadcn@latest add @uiarc-v1/stats-band` |
 
 ### Content
 
 | Block | Description | Install |
 | --- | --- | --- |
-| [Changelog feed](https://uiarc.dev/components/blocks/changelog-feed) | Release notes you can filter, open in place, and scroll through month by month. | `npx shadcn@latest add @uiarc/changelog-feed` |
-| [FAQ section](https://uiarc.dev/components/blocks/faq-section) | FAQs as an accordion, a topic rail, or a searchable list that highlights matches. | `npx shadcn@latest add @uiarc/faq-section` |
-| [Contact section](https://uiarc.dev/components/blocks/contact-section) | A validated contact form that morphs into a confirmation, support channels, and office cards with local times. | `npx shadcn@latest add @uiarc/contact-section` |
-| [Blog grid](https://uiarc.dev/components/blocks/blog-grid) | A blog index with a featured post, category filter, post cards, pagination and an in-place reader. | `npx shadcn@latest add @uiarc/blog-grid` |
+| [Changelog feed](https://uiarc.dev/components/blocks/changelog-feed?version=1) | Release notes you can filter, open in place, and scroll through month by month. | `npx shadcn@latest add @uiarc-v1/changelog-feed` |
+| [FAQ section](https://uiarc.dev/components/blocks/faq-section?version=1) | FAQs as an accordion, a topic rail, or a searchable list that highlights matches. | `npx shadcn@latest add @uiarc-v1/faq-section` |
+| [Contact section](https://uiarc.dev/components/blocks/contact-section?version=1) | A validated contact form that morphs into a confirmation, support channels, and office cards with local times. | `npx shadcn@latest add @uiarc-v1/contact-section` |
+| [Blog grid](https://uiarc.dev/components/blocks/blog-grid?version=1) | A blog index with a featured post, category filter, post cards, pagination and an in-place reader. | `npx shadcn@latest add @uiarc-v1/blog-grid` |
 
 ### Headers and footers
 
 | Block | Description | Install |
 | --- | --- | --- |
-| [Site header](https://uiarc.dev/components/blocks/site-header) | A sticky website header that turns solid on scroll, with a gliding active link, mega menu panels, and a mobile sheet. | `npx shadcn@latest add @uiarc/site-header` |
-| [Site footer](https://uiarc.dev/components/blocks/site-footer) | A website footer with link columns and newsletter, a minimal layout, and a large fading Arc mark. | `npx shadcn@latest add @uiarc/site-footer` |
-| [CTA section](https://uiarc.dev/components/blocks/cta-section) | A call to action as a centered closing section, a split beside a setup card that completes itself, or a dismissible banner. | `npx shadcn@latest add @uiarc/cta-section` |
-| [Newsletter signup](https://uiarc.dev/components/blocks/newsletter-signup) | An email signup framed by a stack of past issues; subscribing drops the next issue, addressed to you, onto the front. | `npx shadcn@latest add @uiarc/newsletter-signup` |
+| [Site header](https://uiarc.dev/components/blocks/site-header?version=1) | A sticky website header that turns solid on scroll, with a gliding active link, mega menu panels, and a mobile sheet. | `npx shadcn@latest add @uiarc-v1/site-header` |
+| [Site footer](https://uiarc.dev/components/blocks/site-footer?version=1) | A website footer with link columns and newsletter, a minimal layout, and a large fading Arc mark. | `npx shadcn@latest add @uiarc-v1/site-footer` |
+| [CTA section](https://uiarc.dev/components/blocks/cta-section?version=1) | A call to action as a centered closing section, a split beside a setup card that completes itself, or a dismissible banner. | `npx shadcn@latest add @uiarc-v1/cta-section` |
+| [Newsletter signup](https://uiarc.dev/components/blocks/newsletter-signup?version=1) | An email signup framed by a stack of past issues; subscribing drops the next issue, addressed to you, onto the front. | `npx shadcn@latest add @uiarc-v1/newsletter-signup` |
 
 ## AI tools
 
@@ -624,16 +637,16 @@ Arc files import each other through the `@/*` alias. Map it to your project root
 
 <br>
 
-Import the tokens once at the root: `import "@/registry/foundation.css";`. If the file is missing, run `npx shadcn@latest add @uiarc/arc-foundation`.
+Import the tokens once at the root: `import "@/registry/foundation.css";`. If the file is missing, run `npx shadcn@latest add @uiarc-v1/arc-foundation`.
 
 </details>
 
 <details>
-<summary><b>The CLI says <code>@uiarc</code> is an unknown registry</b></summary>
+<summary><b>The CLI says <code>@uiarc-v1</code> is an unknown registry</b></summary>
 
 <br>
 
-Add the `registries` entry to `components.json` (see [With the shadcn CLI](#with-the-shadcn-cli)), or install from the full URL: `npx shadcn@latest add https://uiarc.dev/r/<id>.json`.
+Add the `registries` entry to `components.json` (see [With the shadcn CLI](#with-the-shadcn-cli)), or install from the full URL: `npx shadcn@latest add https://uiarc.dev/r/v1/<id>.json`.
 
 </details>
 
@@ -666,7 +679,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 
 `link` receives `href` plus anchor attributes, and `image` receives `src`, `alt`, `width` and `height` or `fill`, `sizes` and `priority`, the same props next/image takes.
 
-A few blocks are Next.js page examples and still import `next/image` or `next/link` directly: [`changelog-feed`](https://uiarc.dev/components/blocks/changelog-feed), [`site-header`](https://uiarc.dev/components/blocks/site-header), [`newsletter-signup`](https://uiarc.dev/components/blocks/newsletter-signup). In another framework, replace `Image` with `<img>` (or `ArcImage` from `arc-provider`) and `Link` with `<a>`.
+A few blocks are Next.js page examples and still import `next/image` or `next/link` directly: [`changelog-feed`](https://uiarc.dev/components/blocks/changelog-feed?version=1), [`site-header`](https://uiarc.dev/components/blocks/site-header?version=1), [`newsletter-signup`](https://uiarc.dev/components/blocks/newsletter-signup?version=1). In another framework, replace `Image` with `<img>` (or `ArcImage` from `arc-provider`) and `Link` with `<a>`.
 
 </details>
 
@@ -684,13 +697,13 @@ Arc honors the reduced motion setting of your operating system and swaps movemen
 
 <br>
 
-Only `arc-foundation` writes `foundation.css`; components and blocks depend on `arc-motion-tokens` instead. If you re-run `add @uiarc/arc-foundation` after customizing your tokens, answer no to keep your file, or keep your overrides in a separate stylesheet loaded after it.
+Only `arc-foundation` writes `foundation.css`; components and blocks depend on `arc-motion-tokens` instead. If you re-run `add @uiarc-v1/arc-foundation` after customizing your tokens, answer no to keep your file, or keep your overrides in a separate stylesheet loaded after it.
 
 </details>
 
 ## How releases work
 
-New free components and blocks ship regularly, a few at a time. Each release updates this repository, the `@uiarc` registry and the [changelog](./CHANGELOG.md) together, so the code here always matches what the CLI installs. Watch or star the repository to hear about new items.
+v1 is frozen: no new components or blocks land on this branch. The [changelog](./CHANGELOG.md) lists everything v1 shipped. New items and v2 are on [`main`](https://github.com/kuratlielia/uiarc/tree/main).
 
 ## Repository layout
 
@@ -707,7 +720,7 @@ public/r/<id>.json           prebuilt registry items, one per component or block
 
 ## Arc Pro
 
-[Arc Pro](https://uiarc.dev/pro) adds 233 more components and blocks on top of this library: galleries like the Cover flow above, wallet and finance surfaces, richer charts, and complete product screens. They follow the same rules as everything here: plain source you own, both themes, keyboard support and a reduced motion path.
+[Arc Pro](https://uiarc.dev/pro) adds 279 more components and blocks on top of this library: galleries like the Cover flow above, wallet and finance surfaces, richer charts, and complete product screens. They follow the same rules as everything here: plain source you own, both themes, keyboard support and a reduced motion path.
 
 - Source for every Pro component and block, installed with the same shadcn CLI through a personal token, or through the MCP server
 - Every new Pro release, plus fixes and updates to the pieces you already have

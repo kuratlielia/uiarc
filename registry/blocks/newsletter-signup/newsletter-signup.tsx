@@ -201,7 +201,7 @@ export const NewsletterSignup = forwardRef<HTMLElement, NewsletterSignupProps>(f
 
   function shake() {
     if (reduced || !pill.current) return;
-    animatePill(pill.current, { x: [0, -6, 5, -3, 1, 0] }, { duration: .36, ease: "easeOut" });
+    animatePill(pill.current, { x: [0, -6, 5, -3, 1, 0] }, { duration: motionTokens.duration.considered, ease: "easeOut" });
   }
 
   async function submit(event: FormEvent) {

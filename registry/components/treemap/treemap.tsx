@@ -45,6 +45,7 @@ type Drawn = Rect & { o: number };
 
 const { spring, ease, blur, duration } = motionTokens;
 const physical = ({ visualDuration, bounce }: { visualDuration: number; bounce: number }, restDelta = .0005) => { const root = (2 * Math.PI) / (visualDuration * 1.2); return { type: "spring" as const, stiffness: root * root, damping: 2 * (1 - bounce) * root, restDelta, restSpeed: restDelta * 2 }; };
+// motion: the chart's zoom and first draw-in keep their own longer springs so the data change reads.
 const zoom = physical({ visualDuration: .62, bounce: .06 });
 const reveal = physical({ visualDuration: .9, bounce: 0 });
 const glide = physical(spring.snappy, .01);
@@ -292,7 +293,7 @@ export function Treemap({ data, label, formatValue = value => grouped.format(val
         </ol>
       </nav>
       <p className={styles.total}><AnimatePresence mode="popLayout" initial={false}>
-        <motion.span key={formatValue(center.value)} className={styles.totalValue} initial={{ opacity: 0, y: reduced ? 0 : 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : -6 }} transition={{ duration: duration.standard, ease: [...ease.enter] }}>{formatValue(center.value)}</motion.span>
+        <motion.span key={formatValue(center.value)} className={styles.totalValue} initial={{ opacity: 0, y: reduced ? 0 : 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : -4 }} transition={{ duration: duration.standard, ease: [...ease.enter] }}>{formatValue(center.value)}</motion.span>
       </AnimatePresence></p>
     </div>
     <div ref={stage} className={styles.stage} style={{ height }} data-active={activeNode ? true : undefined} role="group" tabIndex={empty ? -1 : 0} aria-roledescription="treemap"

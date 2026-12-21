@@ -203,7 +203,7 @@ function EyeMorph({ slashed, reduced }: { slashed: boolean; reduced: boolean }) 
 /** The tint grows under the tick while the tick draws from its short stroke; unchecking retracts it faster than it drew. */
 function RuleMark({ met, delay, reduced }: { met: boolean; delay: number; reduced: boolean }) {
   return <span className={styles.mark} aria-hidden="true">
-    <motion.span className={styles.markFill} initial={false} animate={{ scale: met ? 1 : .5, opacity: met ? 1 : 0 }} transition={reduced ? { duration: 0 } : { scale: { ...motionTokens.spring.snappy, delay }, opacity: { duration: met ? motionTokens.duration.fast : motionTokens.duration.instant, delay } }} />
+    <motion.span className={styles.markFill} initial={false} animate={{ scale: met ? 1 : .7, opacity: met ? 1 : 0 }} transition={reduced ? { duration: 0 } : { scale: { ...motionTokens.spring.snappy, delay }, opacity: { duration: met ? motionTokens.duration.fast : motionTokens.duration.instant, delay } }} />
     <svg className={styles.tick} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
       <motion.path d="M4.75 8.25 7 10.5l4.25-4.75" initial={false} animate={{ pathLength: met ? 1 : 0, opacity: met ? 1 : 0 }} transition={reduced ? { duration: 0 } : met ? { pathLength: { duration: motionTokens.duration.standard, ease: enter, delay: delay + .06 }, opacity: { duration: .05, delay: delay + .06 } } : { pathLength: { duration: motionTokens.duration.fast, ease: standard }, opacity: { duration: motionTokens.duration.fast, delay: .06 } }} />
     </svg>
@@ -265,6 +265,7 @@ export const PasswordStrength = forwardRef<HTMLInputElement, PasswordStrengthPro
     const previous = lastError.current;
     lastError.current = error;
     if (!error || error === previous || reduced) return;
+    // motion: error shake is physical; its ring-out is the message.
     // A spring released with sideways velocity rings out on its own, the way a refused field shakes on a phone.
     shaking.current?.stop();
     shaking.current = animate(shake, 0, { type: "spring", velocity: -240, stiffness: 900, damping: 57, restDelta: .1 });

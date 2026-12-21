@@ -24,7 +24,7 @@ export interface ExpandingSearchItem {
 /**
  * A search that waits as an icon button until it is needed. Use it in headers and toolbars where a full field would crowd the layout.
  * The button morphs into the field, results unfold beneath it, and Escape, choosing a result, or leaving the field empty folds it back into the icon.
- * Place it in the space the field may grow into; it fills that space's width and keeps the button on the `anchor` edge.
+ * Place it in the space the field may grow into; it fills that space's width and keeps the button on the `anchor` edge, or centered in it.
  */
 export interface ExpandingSearchProps {
   /** Names the button, the field, and the results, such as "Search projects and docs". */
@@ -39,8 +39,8 @@ export interface ExpandingSearchProps {
   /** The widest the field grows. It never grows past its container. */
   expandedWidth?: number;
   maxResults?: number;
-  /** The edge the button sits on; the field grows away from it. */
-  anchor?: "start" | "end";
+  /** Where the button sits: on the start or end edge, growing away from it, or in the middle, growing evenly to both sides. */
+  anchor?: "start" | "center" | "end";
   /** A short tip under the empty state. */
   emptyHint?: string;
   className?: string;
@@ -136,14 +136,14 @@ function Listbox({ id, label, groups, query, activeIndex, optionId, reduced, key
     last.current = { id: activeId, set: layoutKey, top };
     // Same row: its highlight is already in place, and any travel still in flight stays relative to it.
     if (previous?.id === activeId) return;
-    if (previous && previous.set === layoutKey && !reduced) {
+    if (previous && previous.set === layoutKey && !reduced && !keyboard.current) {
       const velocity = travel.getVelocity();
       travel.jump(previous.top + travel.get() - top);
       animate(travel, 0, { ...motionTokens.spring.snappy, velocity });
     } else {
-      // Nothing was highlighted, or new results arrived: it fades in on its row, without travel.
+      // Nothing was highlighted, new results arrived, or the move came from the keyboard: it lands on its row without travel.
       travel.jump(0);
-      if (reduced) fade.jump(1); else { fade.jump(0); animate(fade, 1, { duration: motionTokens.duration.instant, ease: enter }); }
+      if (reduced || (previous && previous.set === layoutKey)) fade.jump(1); else { fade.jump(0); animate(fade, 1, { duration: motionTokens.duration.instant, ease: enter }); }
     }
     if (keyboard.current) row.scrollIntoView({ block: "nearest" });
   }, [activeId, layoutKey, reduced, travel, fade, keyboard]);
@@ -154,7 +154,7 @@ function Listbox({ id, label, groups, query, activeIndex, optionId, reduced, key
         const headingId = `${id}-${group.name || "results"}`.replace(/\s+/g, "-");
         return <motion.div key={group.name} role="group" aria-labelledby={group.name ? headingId : undefined} className={styles.group}
           layout={reduced ? false : "position"} layoutDependency={layoutKey}
-          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: .08 } }}
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: motionTokens.duration.instant } }}
           transition={{ opacity: { duration: motionTokens.duration.fast, ease: enter }, layout: motionTokens.spring.smooth }}>
           {group.name && <div id={headingId} className={styles.groupLabel} role="presentation">{group.name}</div>}
           <AnimatePresence mode="popLayout" initial={false}>
@@ -163,7 +163,7 @@ function Listbox({ id, label, groups, query, activeIndex, optionId, reduced, key
               const active = position === activeIndex;
               return <motion.div key={item.id} id={optionId(item)} role="option" aria-selected={active} data-active={active || undefined} className={styles.option}
                 layout={reduced ? false : "position"} layoutDependency={layoutKey}
-                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: .08 } }}
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: motionTokens.duration.instant } }}
                 transition={{ opacity: { duration: motionTokens.duration.fast, ease: enter }, layout: motionTokens.spring.smooth }}
                 onPointerMove={() => { if (!active) { keyboard.current = false; onHover(position); } }}
                 onMouseDown={event => event.preventDefault()}
@@ -281,7 +281,7 @@ export function ExpandingSearch({ label, items, suggestions = [], suggestionsLab
     }
   }
 
-  const clearHidden = reduced ? { opacity: 0 } : { opacity: 0, scale: .6, filter: `blur(${motionTokens.blur.subtle}px)` };
+  const clearHidden = reduced ? { opacity: 0 } : { opacity: 0, scale: .7, filter: `blur(${motionTokens.blur.subtle}px)` };
 
   return <div ref={rootRef} className={[styles.root, className].filter(Boolean).join(" ")} data-anchor={anchor}>
     <motion.div ref={shellRef} className={styles.shell} data-expanded={expanded || undefined} style={{ width }}>
@@ -309,7 +309,7 @@ export function ExpandingSearch({ label, items, suggestions = [], suggestionsLab
           onClick={() => { setQuery(""); setActive(-1); inputRef.current?.focus({ preventScroll: true }); }}
           initial={clearHidden} animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
           exit={{ ...clearHidden, transition: { duration: reduced ? .1 : motionTokens.duration.instant, ease: standard } }}
-          transition={reduced ? { duration: .15 } : { ...motionTokens.spring.snappy, opacity: { duration: motionTokens.duration.fast }, filter: { duration: motionTokens.duration.fast } }}>
+          transition={reduced ? { duration: motionTokens.duration.fast } : { ...motionTokens.spring.snappy, opacity: { duration: motionTokens.duration.fast }, filter: { duration: motionTokens.duration.fast } }}>
           <X width={16} height={16} strokeWidth={1.75} aria-hidden="true" />
         </motion.button>}
       </AnimatePresence>
@@ -320,7 +320,7 @@ export function ExpandingSearch({ label, items, suggestions = [], suggestionsLab
             <motion.div key={mode} className={styles.view}
               initial={reduced ? { opacity: 0 } : { opacity: 0, filter: `blur(${motionTokens.blur.subtle}px)` }}
               animate={{ opacity: 1, filter: "blur(0px)" }}
-              exit={{ opacity: 0, transition: { duration: .1, ease: standard } }}
+              exit={{ opacity: 0, transition: { duration: motionTokens.duration.instant, ease: standard } }}
               transition={{ duration: reduced ? .15 : motionTokens.duration.fast, ease: enter }}>
               {mode === "empty"
                 ? <div className={styles.empty}><p className={styles.emptyTitle}>No results for “{trimmed}”</p><p className={styles.emptyHint}>{emptyHint}</p></div>

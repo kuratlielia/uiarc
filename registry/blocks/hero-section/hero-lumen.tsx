@@ -99,6 +99,7 @@ export function HeroLumen({ primaryAction = { label: "Start free trial", doneLab
       className={styles.stage}
       initial={animateIn ? { opacity: 0, y: 56 } : false}
       animate={{ opacity: 1, y: 0 }}
+      // motion: page-load hero stage reveal, a one-off entrance timeline.
       transition={calm ? { duration: motionTokens.duration.standard } : { duration: 1.1, ease: [...motionTokens.ease.enter], delay: .32 }}
     >
       <div className={styles.glow} aria-hidden="true" />
@@ -108,6 +109,7 @@ export function HeroLumen({ primaryAction = { label: "Start free trial", doneLab
           style={{ width: box.width * box.scale, height: height * box.scale }}
           initial={animateIn ? { rotateX: 22, scale: .94 } : false}
           animate={{ rotateX: 0, scale: 1 }}
+          // motion: the screen tilts flat as part of the hero entrance timeline.
           transition={{ duration: 1.5, ease: [...motionTokens.ease.enter], delay: .36 }}
         >
           {/* The scale is a Motion value rather than a CSS transform, so layout animations inside (the date range highlight)

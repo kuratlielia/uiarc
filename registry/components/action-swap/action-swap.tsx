@@ -52,13 +52,13 @@ const fadeOut: TargetAndTransition = { opacity: 0, transition: instant };
 const glyphIn: TargetAndTransition = { opacity: 0, y: 4, filter: soft };
 const glyphOut: TargetAndTransition = { opacity: 0, y: -3, filter: soft, transition: leave };
 /** Icons trade places through a blur: the old one shrinks away while the new one grows out of it on the spring. */
-const iconIn: TargetAndTransition = { opacity: 0, scale: .5, filter: soft };
+const iconIn: TargetAndTransition = { opacity: 0, scale: .7, filter: soft };
 const iconOut: TargetAndTransition = { ...iconIn, transition: leave };
 const iconEnter: Transition = { scale: motionTokens.spring.snappy, opacity: tween, filter: tween };
 /** Success lands with a little more give: the icon settles just past full size once while its stroke wipes in from the leading edge. */
 const successIn: TargetAndTransition = { ...iconIn, clipPath: "inset(0% 100% 0% 0%)" };
 const successRest: TargetAndTransition = { ...rest, clipPath: "inset(0% 0% 0% 0%)" };
-const successEnter: Transition = { scale: { type: "spring", visualDuration: .45, bounce: 0 }, opacity: tween, filter: tween, clipPath: { duration: .36, ease: [...motionTokens.ease.standard], delay: .02 } };
+const successEnter: Transition = { scale: motionTokens.spring.smooth, opacity: tween, filter: tween, clipPath: { duration: motionTokens.duration.considered, ease: [...motionTokens.ease.standard], delay: .02 } };
 
 /** Springs the wrapper to the border-box width of the incoming label when the text changes, down to zero when the pill folds.
  *  Other resizes (a late web font, a parent reflow) jump straight to the new width, so nothing wobbles on first paint. */

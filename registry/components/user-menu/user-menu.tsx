@@ -83,10 +83,10 @@ const panelMotion: Variants = {
 const sheetMotion: Variants = {
   closed: { y: "100%" },
   open: { y: 0, transition: { ...motionTokens.spring.smooth, visualDuration: .36, delayChildren: .06, staggerChildren: .02 } },
-  exit: { y: "100%", transition: { duration: .22, ease: exitEase } },
+  exit: { y: "100%", transition: { duration: motionTokens.duration.standard, ease: exitEase } },
 };
 const stillMotion: Variants = { closed: { opacity: 0 }, open: { opacity: 1, transition: { duration: motionTokens.duration.instant } }, exit: { opacity: 0, transition: { duration: motionTokens.duration.instant } } };
-const rowMotion: Variants = { closed: { opacity: 0, y: 3 }, open: { opacity: 1, y: 0, transition: { duration: .2, ease: enter } } };
+const rowMotion: Variants = { closed: { opacity: 0, y: 3 }, open: { opacity: 1, y: 0, transition: { duration: motionTokens.duration.standard, ease: enter } } };
 
 /** A presence mark that morphs between statuses: the color crossfades while a hole opens for away and a bar slides in for busy. */
 export function PresenceDot({ status, className }: { status: UserStatus | "offline"; className?: string }) {
@@ -153,6 +153,8 @@ export function UserMenu({ user, status: statusProp, defaultStatus = "available"
   const [innerTheme, setInnerTheme] = useState(defaultTheme);
   const [signingOut, setSigningOut] = useState(false);
   const [highlight, setHighlight] = useState<Highlight | null>(null);
+  /** Only pointer moves glide the highlight; keyboard moves land instantly. */
+  const pointerMove = useRef(false);
   const open = openProp ?? innerOpen;
   const showStatus = statusProp !== undefined || onStatusChange !== undefined;
   const status = statusProp ?? innerStatus;
@@ -277,12 +279,13 @@ export function UserMenu({ user, status: statusProp, defaultStatus = "available"
   function onListFocus(event: FocusEvent<HTMLDivElement>) {
     const stop = event.target instanceof HTMLElement ? event.target.closest<HTMLElement>("[data-stop]") : null;
     if (!stop) { setHighlight(null); return; }
-    setHighlight(current => ({ top: stop.offsetTop, height: stop.offsetHeight, tone: stop.dataset.tone, glide: current !== null }));
+    setHighlight(current => ({ top: stop.offsetTop, height: stop.offsetHeight, tone: stop.dataset.tone, glide: current !== null && pointerMove.current }));
   }
 
   // Focus follows a mouse or pen, so the keyboard carries on from wherever the pointer left the highlight.
   function onItemPointerMove(event: PointerEvent<HTMLElement>) {
     if (event.pointerType === "touch") return;
+    pointerMove.current = true;
     if (document.activeElement !== event.currentTarget) event.currentTarget.focus({ preventScroll: true });
   }
   // The inline switches are not rows, so the pointer over them releases the highlight instead of dragging it along.
@@ -300,6 +303,7 @@ export function UserMenu({ user, status: statusProp, defaultStatus = "available"
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    pointerMove.current = false;
     const stops = getStops(listRef.current);
     const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const current = active?.closest<HTMLElement>("[data-stop]") ?? null;
@@ -398,7 +402,7 @@ export function UserMenu({ user, status: statusProp, defaultStatus = "available"
 
   const bottomSheet = <AnimatePresence>
     {open && sheet && <motion.div key="scrim" className={styles.scrim} aria-hidden="true" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      transition={{ duration: reduced ? .1 : .2, ease: standard }} onClick={() => close(true)} />}
+      transition={{ duration: reduced ? motionTokens.duration.instant : motionTokens.duration.standard, ease: standard }} onClick={() => close(true)} />}
     {open && sheet && <motion.div key="sheet" ref={surfaceRef} {...menuProps} className={`${styles.panel} ${styles.sheet}`} aria-modal="true"
       variants={reduced ? stillMotion : sheetMotion} initial="closed" animate="open" exit="exit"
       drag={reduced ? false : "y"} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: .04, bottom: .9 }} dragMomentum={false} onDragEnd={onDragEnd}>

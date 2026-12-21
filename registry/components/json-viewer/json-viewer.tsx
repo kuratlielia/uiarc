@@ -6,6 +6,7 @@ import { AnimatePresence, LayoutGroup, animate, motion, useReducedMotion } from 
 import type { AnimationPlaybackControls, Transition } from "motion/react";
 import { ChevronDown, ChevronRight, ChevronUp, ChevronsDownUp, ChevronsUpDown, Copy, Link2, Search, X } from "lucide-react";
 import { motionTokens } from "@/lib/motion-tokens";
+import { writeClipboard } from "@/lib/use-copy-feedback";
 import styles from "./json-viewer.module.css";
 
 export type JsonValueType = "object" | "array" | "string" | "number" | "boolean" | "null" | "other";
@@ -183,7 +184,7 @@ function CopyButton({ label, icon, onCopy, reduced, className, focusable = false
     try { await onCopy(); setState("done"); } catch { setState("error"); }
     timer.current = window.setTimeout(() => setState("idle"), 1400);
   };
-  const glyph = state === "done" ? <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><motion.path d="M4 12l5 5L20 6" initial={reduced ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: .22, ease: [...motionTokens.ease.standard], delay: .04 }} /></svg> : state === "error" ? <X size={14} strokeWidth={2} aria-hidden="true" /> : icon;
+  const glyph = state === "done" ? <svg width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><motion.path d="M4 12l5 5L20 6" initial={reduced ? false : { pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: motionTokens.duration.standard, ease: [...motionTokens.ease.standard], delay: .04 }} /></svg> : state === "error" ? <X size={14} strokeWidth={2} aria-hidden="true" /> : icon;
   return <button type="button" tabIndex={focusable ? undefined : -1} className={[styles.action, className].filter(Boolean).join(" ")} data-state={state} aria-label={state === "done" ? "Copied" : state === "error" ? "Copy failed" : label} title={label}
     onClick={event => { event.stopPropagation(); void run(); }}>
     <AnimatePresence initial={false} mode="popLayout">
@@ -192,10 +193,6 @@ function CopyButton({ label, icon, onCopy, reduced, className, focusable = false
         transition={{ duration: reduced ? 0 : .16, ease: [...motionTokens.ease.standard] }}>{glyph}</motion.span>
     </AnimatePresence>
   </button>;
-}
-
-async function writeClipboard(text: string) {
-  await writeClipboard(text);
 }
 
 /* Scroll, row heights and the current-row highlight share one critically damped spring, so a highlight that moves while
@@ -270,6 +267,8 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
 
   /* The current row. When it is folded away, the nearest visible branch that holds it takes over. */
   const [activeRaw, setActiveRaw] = useState(rootName);
+  /** Keyboard moves land the highlight instantly; only pointer moves glide. */
+  const [keyNav, setKeyNav] = useState(false);
   const active = useMemo(() => {
     if (rows.some(row => row.id === activeRaw)) return activeRaw;
     let best = rootName;
@@ -396,12 +395,13 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
   };
 
   const onSearchKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Enter") { event.preventDefault(); stepMatch(event.shiftKey ? -1 : 1); }
+    if (event.key === "Enter") { event.preventDefault(); setKeyNav(true); stepMatch(event.shiftKey ? -1 : 1); }
     else if (event.key === "Escape" && query) { event.preventDefault(); event.stopPropagation(); onQuery(""); }
     else if (event.key === "ArrowDown" && !event.altKey) { event.preventDefault(); moveTo(active, true); }
   };
 
   const onTreeKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    if (!keyNav) setKeyNav(true);
     const row = rows[activeIndex];
     if (!row || event.altKey) return;
     const mod = event.metaKey || event.ctrlKey;
@@ -481,12 +481,13 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
               className={styles.row} data-kind={row.kind} data-active={isActive || undefined} style={{ "--level": row.level - 1 } as CSSProperties}
               initial={{ height: 0, opacity: 0, overflow: "hidden" }} animate={{ height: ROW, opacity: 1, transitionEnd: { overflow: "visible" } }} exit={{ height: 0, opacity: 0, overflow: "hidden" }} transition={rowTransition}
               onFocus={event => { if (event.target === event.currentTarget && row.id !== active) setActiveRaw(row.id); }}
+              onPointerDown={() => { if (keyNav) setKeyNav(false); }}
               onClick={() => {
                 if (row.kind === "more") { showMore(row.parent!); moveTo(row.id); return; }
                 if (branch) toggle(row.id);
                 moveTo(row.id);
               }}>
-              {isActive ? <motion.span layoutId="json-active" className={styles.highlight} transition={reduced || folded ? { duration: 0 } : scrollSpring} aria-hidden="true" /> : null}
+              {isActive ? <motion.span layoutId="json-active" className={styles.highlight} transition={reduced || folded || keyNav ? { duration: 0 } : scrollSpring} aria-hidden="true" /> : null}
               <span className={styles.line}>
                 {row.kind === "more" ? <span className={styles.more}>
                   <span className={styles.moreLabel}>Show {Math.min(pageSize, row.hidden ?? 0)} more</span>

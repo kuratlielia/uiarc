@@ -610,15 +610,15 @@ const physical = (visualDuration: number, bounce: number): Transition => {
   const root = 2 * Math.PI / (visualDuration * 1.2);
   return { type: "spring", stiffness: root * root, damping: 2 * (1 - bounce) * root, mass: 1 };
 };
-const MORPH = physical(spring.morph.visualDuration, .12), GLIDE = physical(.3, 0), GROW = physical(spring.smooth.visualDuration, 0);
+const MORPH = physical(spring.morph.visualDuration, 0), GLIDE = physical(spring.morph.visualDuration, 0), GROW = physical(spring.smooth.visualDuration, 0);
 const TRAVEL = 18;
 
 const faceVariants: Variants = {
   hidden: (direction: number) => ({ opacity: 0, x: direction * TRAVEL, filter: `blur(${blur.subtle}px)` }),
-  shown: { opacity: 1, x: 0, filter: "blur(0px)", transition: { x: MORPH, opacity: { duration: .2, ease: enter, delay: .03 }, filter: { duration: .2, ease: enter, delay: .03 } } },
-  gone: (direction: number) => ({ opacity: 0, x: direction * -TRAVEL, filter: `blur(${blur.subtle}px)`, transition: { x: MORPH, opacity: { duration: .12, ease: standard }, filter: { duration: .12, ease: standard } } }),
+  shown: { opacity: 1, x: 0, filter: "blur(0px)", transition: { x: MORPH, opacity: { duration: motionTokens.duration.standard, ease: enter, delay: .03 }, filter: { duration: motionTokens.duration.standard, ease: enter, delay: .03 } } },
+  gone: (direction: number) => ({ opacity: 0, x: direction * -TRAVEL, filter: `blur(${blur.subtle}px)`, transition: { x: MORPH, opacity: { duration: motionTokens.duration.instant, ease: standard }, filter: { duration: motionTokens.duration.instant, ease: standard } } }),
 };
-const fadeVariants: Variants = { hidden: { opacity: 0 }, shown: { opacity: 1, transition: { duration: .14 } }, gone: { opacity: 0, transition: { duration: .1 } } };
+const fadeVariants: Variants = { hidden: { opacity: 0 }, shown: { opacity: 1, transition: { duration: motionTokens.duration.fast } }, gone: { opacity: 0, transition: { duration: motionTokens.duration.instant } } };
 
 /** A toolbar face reports its natural size while current, so the shared surface can spring to it. */
 function Face({ direction, reduced, onSize, children }: { direction: number; reduced: boolean; onSize: (width: number, height: number) => void; children: ReactNode }) {
@@ -656,6 +656,8 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
   const busy = useRef(false);
   const dragging = useRef(false);
   const lastInput = useRef("");
+  /** Slash menu: keyboard moves land the highlight instantly; only pointer moves glide. */
+  const slashKeyboard = useRef(false);
   const lastEmitted = useRef<string | null>(null);
   const history = useRef<{ stack: Snapshot[]; index: number }>({ stack: [], index: -1 });
   const callbacks = useRef({ onChange, onHistoryChange });
@@ -1233,6 +1235,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
     if (slashOpen) {
       if (event.key === "ArrowDown" || event.key === "ArrowUp") {
         event.preventDefault();
+        slashKeyboard.current = true;
         setSlashActive((slashIndex + (event.key === "ArrowDown" ? 1 : -1) + slashResults.length) % slashResults.length);
         return;
       }
@@ -1413,8 +1416,8 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
     const row = listRef.current?.querySelector<HTMLElement>(`[data-index="${slashIndex}"]`);
     if (!row) return;
     if (reduced || !highlightPlaced.current || hh.get() === 0) { hy.jump(row.offsetTop); hh.jump(row.offsetHeight); highlightPlaced.current = true; return; }
-    animate(hy, row.offsetTop, GLIDE);
-    animate(hh, row.offsetHeight, GLIDE);
+    if (slashKeyboard.current) { hy.jump(row.offsetTop); hh.jump(row.offsetHeight); }
+    else { animate(hy, row.offsetTop, GLIDE); animate(hh, row.offsetHeight, GLIDE); }
     // A short panel scrolls to keep the active row in view.
     const panel = slashPanel.current;
     if (panel) {
@@ -1551,7 +1554,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
           <ul ref={listRef} id={`${uid}-slash`} role="listbox" aria-label="Blocks" className={styles.slashList}>
             <motion.li aria-hidden="true" className={styles.slashHighlight} style={{ y: hy, height: hh }} />
             {slashResults.map((item, index) => <li key={item.type} id={optionId(index)} role="option" aria-selected={index === slashIndex} data-index={index} className={styles.slashOption}
-              onPointerMove={() => { if (index !== slashIndex) setSlashActive(index); }} onClick={() => chooseSlash(item)}>
+              onPointerMove={() => { slashKeyboard.current = false; if (index !== slashIndex) setSlashActive(index); }} onClick={() => chooseSlash(item)}>
               <span className={styles.slashIcon}>{item.icon}</span>
               <span className={styles.slashLabel}>{item.label}</span>
               {item.hint && <kbd className={styles.slashHint}>{item.hint}</kbd>}

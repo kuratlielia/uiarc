@@ -11,6 +11,7 @@
 .header:not(:has(.title)) { grid-template-columns: minmax(0, 1fr); }
 .header:not(:has(.title)) .description { justify-self: start; }
 
+/* motion: the band is a one-time numbers-and-charts draw-in on scroll; its durations and 90ms steps are synced to the count-up (STAGGER, --draw), so they stay hand-timed. */
 /* The grid. Every stat has the same rows, so numbers, labels, and visuals line up across the band. */
 .stats { position: relative; display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); column-gap: var(--space-10); row-gap: var(--space-16); margin: 0; }
 .stat {

@@ -59,6 +59,7 @@ const physical = ({ visualDuration, bounce }: { visualDuration: number; bounce: 
 const settle = physical(spring.smooth);
 const glide = physical(spring.snappy, .01);
 const follow = { stiffness: glide.stiffness, damping: glide.damping, restDelta: .01 };
+// motion: the series drawing in is a chart reveal, so it keeps a longer settle than interface motion.
 const draw = physical({ visualDuration: .9, bounce: 0 });
 const TOP = 28, GAP = 14, GRIP = 14;
 const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });

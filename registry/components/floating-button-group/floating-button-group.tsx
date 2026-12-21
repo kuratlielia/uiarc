@@ -134,6 +134,8 @@ export function FloatingButtonGroup({ items, label, variant = "muted", size = "m
   const x = useMotionValue(0), y = useMotionValue(0), width = useMotionValue(0), height = useMotionValue(0);
   const opacity = useMotionValue(0), scale = useMotionValue(1);
   const traveling = useRef(false);
+  /** Arrow keys, Home and End land the highlight instantly; only pointer moves glide. */
+  const keyboardMove = useRef(false);
   const activeRef = useRef(activeId);
   const pressingRef = useRef(pressing);
 
@@ -158,7 +160,7 @@ export function FloatingButtonGroup({ items, label, variant = "muted", size = "m
     if (!rect) return;
     const visible = opacity.get() > .15;
     // Travel between buttons on the morph spring. Appearing from nothing, and every move with reduced motion, lands in place.
-    const travel = !reduced && visible && (mode === "move" || traveling.current);
+    const travel = !reduced && visible && !keyboardMove.current && (mode === "move" || traveling.current);
     if (travel) {
       traveling.current = true;
       animate(x, rect.x, motionTokens.spring.morph);
@@ -228,6 +230,7 @@ export function FloatingButtonGroup({ items, label, variant = "muted", size = "m
     event.preventDefault();
     if (!target) return;
     // The keyboard takes the highlight back until the pointer moves again.
+    keyboardMove.current = true;
     setHoverId(null);
     target.focus();
   };
@@ -268,8 +271,8 @@ export function FloatingButtonGroup({ items, label, variant = "muted", size = "m
         aria-pressed={pressed === undefined ? undefined : pressed}
         aria-disabled={disabled || undefined}
         tabIndex={stop === id ? 0 : -1}
-        onPointerMove={event => { if (event.pointerType === "mouse" || event.pointerType === "pen") setHoverId(id); }}
-        onPointerDown={event => { if (disabled || event.button !== 0) return; setHoverId(id); setPressing(true); }}
+        onPointerMove={event => { if (event.pointerType === "mouse" || event.pointerType === "pen") { keyboardMove.current = false; setHoverId(id); } }}
+        onPointerDown={event => { if (disabled || event.button !== 0) return; keyboardMove.current = false; setHoverId(id); setPressing(true); }}
         onPointerUp={() => setPressing(false)}
         onPointerCancel={() => setPressing(false)}
         onPointerLeave={() => setPressing(false)}

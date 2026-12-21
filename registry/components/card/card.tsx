@@ -33,11 +33,12 @@ type Landing = { top: number; left: number; width: number; height: number };
 
 const { blur, duration, ease, spring, stagger } = motionTokens;
 /** One critically damped spring carries the surface both ways, so it never overshoots and can reverse mid-flight. Closing is a touch quicker. */
-const grow: Transition = { ...spring.smooth, visualDuration: .3 };
-const settle: Transition = { ...spring.smooth, visualDuration: .26 };
-const RETURN_MS = 300;
+const grow: Transition = spring.morph;
+const settle: Transition = { ...spring.morph, visualDuration: duration.standard };
+/** The card takes over once the closing spring has fully landed (it is visually done at 0.2s and within a fraction of a pixel by 0.36s), so the handoff never shows a last correction. */
+const RETURN_MS = duration.considered * 1000;
 const fade: Transition = { duration: duration.instant };
-/** The photo drifts in slowly while the card is pointed at, and eases back a little faster. */
+/** motion: ambient hover drift, slower than interface motion on purpose. The photo drifts in slowly while the card is pointed at, and eases back a little faster. */
 const ZOOM = 1.04;
 const zoomIn: Transition = { duration: duration.considered * 2, ease: [...ease.standard] };
 const zoomOut: Transition = { duration: duration.considered, ease: [...ease.standard] };
@@ -124,8 +125,9 @@ export function Card({ title, description, media, action, avatar, meta, status, 
   }, [returning]);
 
   /** The same pieces live in the card and in the quick look; a shared id lets each one travel between them.
-      Crossfade is off: the arriving piece takes over at full opacity and the other hides, so one solid surface moves instead of two translucent copies. */
-  const shared = (id: string, side: Side, layout: true | "position" = true): MotionProps => morph ? { layoutId: id, layout, layoutCrossfade: false, layoutDependency: side === "card" ? open : returning ? "return" : "panel", transition: { layout: side === "card" ? settle : grow } } : {};
+      Crossfade is off: the arriving piece takes over at full opacity and the other hides, so one solid surface moves instead of two translucent copies.
+      Closing, every piece rides the surface's own spring, so the photo and copy land with it instead of trailing into the handoff. */
+  const shared = (id: string, side: Side, layout: true | "position" = true): MotionProps => morph ? { layoutId: id, layout, layoutCrossfade: false, layoutDependency: side === "card" ? open : returning ? "return" : "panel", transition: { layout: side === "card" || returning ? settle : grow } } : {};
 
   const footer = (side: Side) => avatar || meta || status || action ? <div className={styles.footer}>
     {avatar || meta || status ? <motion.div className={styles.byline} {...shared("byline", side, "position")}>

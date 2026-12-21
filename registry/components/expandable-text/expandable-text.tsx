@@ -5,6 +5,7 @@ import type { CSSProperties, FocusEvent, HTMLAttributes, ReactNode } from "react
 import { ChevronDown } from "lucide-react";
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import type { AnimationPlaybackControls } from "motion/react";
+import { motionTokens } from "@/lib/motion-tokens";
 import styles from "./expandable-text.module.css";
 
 /**
@@ -28,11 +29,12 @@ export interface ExpandableTextProps extends Omit<HTMLAttributes<HTMLDivElement>
 }
 
 const noop = () => () => {};
-/** A soft ease out: it answers the click at once, then spends most of its time settling, so a long paragraph glides open instead of snapping. */
-const ease = [0.32, 0.5, 0.2, 1] as const;
-/** Opening takes 500 to 600ms and closing 400 to 450ms, growing gently with the distance the text travels. */
-const openDuration = (distance: number) => 0.5 + Math.min(distance / 1600, 0.1);
-const closeDuration = (distance: number) => 0.4 + Math.min(distance / 2000, 0.05);
+/** The enter ease answers the click at once, then spends most of its time settling, so a long paragraph glides open instead of snapping. */
+const ease = motionTokens.ease.enter;
+const { considered, standard, instant } = motionTokens.duration;
+/** Opening is a considered reveal and closing a quicker standard move, each growing by up to an instant with the distance the text travels. */
+const openDuration = (distance: number) => considered + Math.min(distance / 1600, instant);
+const closeDuration = (distance: number) => standard + Math.min(distance / 2000, instant);
 
 /** Reduced motion only counts after hydration, so the server and the first client render agree. */
 function useReduced() {

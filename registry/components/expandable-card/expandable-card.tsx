@@ -23,7 +23,7 @@ export interface ExpandableCardProps extends Omit<ComponentPropsWithoutRef<"arti
  * One morph: the box grows in width and height on the same spring, which never overshoots, so close is the exact mirror of open.
  * Size is animated for real (not with a scale), so the text, border, and corner radius never stretch.
  */
-const morph = motionTokens.spring.smooth;
+const morph = motionTokens.spring.morph;
 /** On close the details fade out first, then the box starts to shrink; on open they fade in once the box has made room. */
 const closeHold = 0.06;
 /** A close that reverses an open still in flight skips the hold, so the spring turns around with its velocity instead of stalling. */
@@ -31,12 +31,12 @@ const settleTime = 450;
 const boxTransition = (expanded: boolean, hold: boolean): Transition => expanded || !hold ? morph : { ...morph, delay: closeHold };
 const contentTransition = (expanded: boolean): Transition => expanded
   ? { duration: motionTokens.duration.standard, ease: [...motionTokens.ease.standard], delay: 0.12 }
-  : { duration: 0.1, ease: [...motionTokens.ease.standard] };
+  : { duration: motionTokens.duration.instant, ease: [...motionTokens.ease.standard] };
 const still: Transition = { duration: 0 };
 
 /** Changed words in the summary rise in; unchanged words hold still. */
 const wordMotion: Variants = {
-  enter: { opacity: 0, y: ".35em", filter: `blur(${motionTokens.blur.soft}px)` },
+  enter: { opacity: 0, y: ".35em", filter: `blur(${motionTokens.blur.subtle}px)` },
   center: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: motionTokens.duration.standard, ease: [...motionTokens.ease.enter] } },
   exit: { opacity: 0, y: "-.3em", filter: `blur(${motionTokens.blur.subtle}px)`, transition: { duration: motionTokens.duration.fast, ease: [...motionTokens.ease.standard] } },
 };

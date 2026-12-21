@@ -32,6 +32,11 @@
 .moreText { position: relative; display: inline-flex; justify-content: center; font-variant-numeric: tabular-nums; }
 .moreLine { display: block; white-space: nowrap; }
 
+/* Chips sit a step below buttons (32px, 12px sides). The comfortable density keeps the earlier padding. On touch, an invisible band fills the row gap so each chip still answers a 40px tap. */
+:root:not([data-arc-density="comfortable"]) .body { padding: 0 12px; }
+:root:not([data-arc-density="comfortable"]) .check { left: 10px; }
+@media (pointer: coarse) { .chip::after { position: absolute; inset: calc((var(--space-2) / -2)) 0; content: ""; } }
+
 @media (prefers-reduced-motion: reduce) {
   .chip, .body, .surface { transition: none; }
   .chip:active .body { scale: none; }

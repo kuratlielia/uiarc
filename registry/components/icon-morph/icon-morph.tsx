@@ -106,7 +106,7 @@ export function CopyCheckIcon({ state = false, ...props }: IconMorphIconProps) {
       animate={state ? { scale: .7, opacity: 0 } : { scale: 1, opacity: 1 }} transition={{ ...t, opacity: fade }} />
     <motion.path d="M5 12.5 L9.5 17 L19 7.5" initial={false}
       animate={state ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
-      transition={reduced ? instant : { ...spring.smooth, delay: state ? .06 : 0, opacity: { duration: .08, delay: state ? .06 : 0 } }} />
+      transition={reduced ? instant : { ...spring.smooth, delay: state ? .06 : 0, opacity: { duration: motionTokens.duration.instant, delay: state ? .06 : 0 } }} />
   </Frame>;
 }
 
@@ -170,7 +170,7 @@ export function BellIcon({ state = false, ...props }: IconMorphIconProps) {
   const id = useIds();
   const rings = useTurnOns(state);
   const ring = rings > 0 && !reduced;
-  const slash = reduced ? instant : { ...spring.smooth, opacity: { duration: .08 } };
+  const slash = reduced ? instant : { ...spring.smooth, opacity: { duration: motionTokens.duration.instant } };
   const slashOn = { pathLength: state ? 0 : 1, opacity: state ? 0 : 1 };
   return <Frame {...props}>
     <defs>
@@ -180,6 +180,7 @@ export function BellIcon({ state = false, ...props }: IconMorphIconProps) {
       </mask>
     </defs>
     <g mask={`url(#${id}-cut)`}>
+      {/* motion: the bell swing is a one-shot physical ring, so it keeps its own longer keyframe timing. */}
       <motion.g key={`bell-${rings}`} style={{ transformOrigin: "50% 0%" }}
         animate={ring ? { rotate: [0, 16, -13, 9, -6, 3, 0] } : { rotate: 0 }} transition={{ duration: .9, ease: "easeOut" }}>
         <path d={BELL} />
@@ -203,6 +204,7 @@ export function HeartIcon({ state = false, className, ...props }: IconMorphIconP
   const likes = useTurnOns(state);
   const burst = likes > 0 && state && !reduced;
   return <Frame {...props} className={[styles.heart, className].filter(Boolean).join(" ")} data-on={state ? "" : undefined} overflow="visible">
+    {/* motion: the like burst (ring, sparks, heart pop) is a celebratory one-shot effect whose overshoot is the point. */}
     {burst && <g key={`burst-${likes}`} stroke="none">
       <motion.circle cx={12} cy={12} fill="none" stroke="currentColor" initial={{ r: 4, strokeWidth: 3, opacity: .5 }}
         animate={{ r: 13, strokeWidth: 0, opacity: 0 }} transition={{ duration: .5, ease: [...motionTokens.ease.enter] }} />

@@ -10,6 +10,7 @@
   letter-spacing: var(--tracking-body);
   line-height: var(--leading-body);
 }
+/* motion: z-index drops only after the close springs settle; this is a stacking delay, not an animation. */
 .root { z-index: 0; transition: z-index 0s linear .5s; }
 .root[data-open] { z-index: 30; transition-delay: 0s; }
 .root:not([data-open]) .surface { z-index: 0; }

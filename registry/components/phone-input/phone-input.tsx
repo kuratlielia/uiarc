@@ -211,7 +211,9 @@ const physical = (visualDuration: number, bounce: number): Transition => {
   const root = (2 * Math.PI) / (visualDuration * 1.2);
   return { type: "spring", stiffness: root * root, damping: 2 * (1 - bounce) * root, mass: 1 };
 };
-const GROW = physical(.4, 0), SHRINK = physical(.32, 0), GLIDE = physical(.28, 0), WIDTH = physical(.42, 0);
+const { morph, snappy } = motionTokens.spring;
+/** Closing is quicker than opening, so exits never outlast entries. */
+const GROW = physical(morph.visualDuration, 0), SHRINK = physical(snappy.visualDuration, 0), GLIDE = physical(morph.visualDuration, 0), WIDTH = physical(morph.visualDuration, 0);
 const PANEL_MAX = 340, CLOSED_RADIUS = 17, OPEN_RADIUS = 22, PAGE = 8;
 
 const subscribe = () => () => {};
@@ -224,9 +226,9 @@ function useReducedFlag() {
 const layerVariants: Variants = {
   enter: (dir: number) => ({ opacity: 0, y: `${dir * .6}em`, filter: `blur(${blur.soft}px)` }),
   rest: { opacity: 1, y: 0, filter: "blur(0px)", transitionEnd: { filter: "none" } },
-  exit: (dir: number) => ({ opacity: 0, y: `${dir * -.5}em`, filter: `blur(${blur.subtle}px)`, transition: { duration: .12, ease: standardEase } }),
+  exit: (dir: number) => ({ opacity: 0, y: `${dir * -.5}em`, filter: `blur(${blur.subtle}px)`, transition: { duration: motionTokens.duration.instant, ease: standardEase } }),
 };
-const layerFade: Variants = { enter: { opacity: 0 }, rest: { opacity: 1, y: 0, filter: "none" }, exit: { opacity: 0, transition: { duration: .08 } } };
+const layerFade: Variants = { enter: { opacity: 0 }, rest: { opacity: 1, y: 0, filter: "none" }, exit: { opacity: 0, transition: { duration: motionTokens.duration.instant } } };
 
 function matchesQuery(entry: PhoneCountry, needle: string) {
   if (!needle) return true;
@@ -252,7 +254,7 @@ function MessageRow({ id, text, tone }: { id: string; text: string; tone: "hint"
     <AnimatePresence initial={false} mode="popLayout">
       <motion.span key={text} id={id} className={tone === "error" ? styles.error : styles.hint} role={tone === "error" ? "alert" : undefined}
         initial={reduced ? { opacity: 0 } : { opacity: 0, y: "0.35em", filter: `blur(${blur.soft}px)` }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        exit={{ opacity: 0, transition: { duration: .1 } }} transition={{ duration: reduced ? .12 : motionTokens.duration.standard, ease: enterEase }}>{text}</motion.span>
+        exit={{ opacity: 0, transition: { duration: motionTokens.duration.instant } }} transition={{ duration: reduced ? .12 : motionTokens.duration.standard, ease: enterEase }}>{text}</motion.span>
     </AnimatePresence>
   </motion.span>;
 }
@@ -491,12 +493,14 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
   /* The highlight glides between rows on its own spring. */
   const hy = useMotionValue(0), hh = useMotionValue(0), ho = useMotionValue(0);
   const scrollIntent = useRef(false);
+  /** Keyboard moves and filtering land the highlight instantly; only pointer moves glide it. */
+  const keyNav = useRef(false);
   useLayoutEffect(() => {
     const node = open && activeKey ? rowRefs.current.get(activeKey) : undefined;
-    if (!node) { animate(ho, 0, { duration: reduced || !open ? 0 : .12, ease: standardEase }); return; }
+    if (!node) { animate(ho, 0, { duration: reduced || !open ? 0 : motionTokens.duration.instant, ease: standardEase }); return; }
     const top = node.offsetTop, height = node.offsetHeight;
-    if (ho.get() < .05 || reduced) { hy.jump(top); hh.jump(height); } else { animate(hy, top, GLIDE); animate(hh, height, GLIDE); }
-    animate(ho, 1, { duration: reduced ? 0 : .12, ease: enterEase });
+    if (ho.get() < .05 || reduced || keyNav.current) { hy.jump(top); hh.jump(height); } else { animate(hy, top, GLIDE); animate(hh, height, GLIDE); }
+    animate(ho, 1, { duration: reduced ? 0 : motionTokens.duration.instant, ease: enterEase });
     const scroller = scrollRef.current;
     if (scroller && scrollIntent.current) {
       scrollIntent.current = false;
@@ -538,6 +542,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
   function move(key: string | null | undefined) {
     if (!key) return;
     scrollIntent.current = true;
+    keyNav.current = true;
     setActive(key);
   }
 
@@ -563,6 +568,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
 
   function onQuery(next: string) {
     setQuery(next);
+    keyNav.current = true;
     setActive(null);
     if (scrollRef.current) scrollRef.current.scrollTop = 0;
     const text = next.trim().toLowerCase();
@@ -608,7 +614,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
               <span className={styles.slot} data-hidden={open || undefined}>
                 <AnimatePresence initial={false} custom={roll}>
                   <motion.span key={current.iso} className={styles.layer} custom={roll} variants={reduced ? layerFade : layerVariants} initial="enter" animate="rest" exit="exit"
-                    transition={reduced ? { duration: .12 } : { y: GLIDE, opacity: { duration: .2, ease: enterEase }, filter: { duration: .22, ease: enterEase } }}>
+                    transition={reduced ? { duration: motionTokens.duration.instant } : { y: GLIDE, opacity: { duration: motionTokens.duration.standard, ease: enterEase }, filter: { duration: motionTokens.duration.standard, ease: enterEase } }}>
                     {face(current)}
                   </motion.span>
                 </AnimatePresence>
@@ -617,7 +623,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
 
             <motion.div className={styles.searchRow} inert={!open || undefined} initial={false}
               animate={open ? { opacity: 1, filter: "blur(0px)" } : { opacity: 0, filter: reduced ? "blur(0px)" : `blur(${blur.subtle}px)` }}
-              transition={open ? { duration: .18, ease: enterEase, delay: reduced ? 0 : .05 } : { duration: .1, ease: standardEase }}>
+              transition={open ? { duration: motionTokens.duration.fast, ease: enterEase, delay: reduced ? 0 : .05 } : { duration: motionTokens.duration.instant, ease: standardEase }}>
               <Search className={styles.searchIcon} size={16} strokeWidth={1.75} aria-hidden="true" />
               <input ref={searchRef} className={styles.search} type="text" role="combobox" aria-label="Search countries or calling codes" aria-expanded={open} aria-controls={listId}
                 aria-autocomplete="list" aria-activedescendant={open && activeKey ? optionId(activeKey) : undefined} placeholder="Country or code" value={query}
@@ -625,7 +631,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
               <AnimatePresence initial={false}>
                 {query && <motion.button key="clear" type="button" className={styles.clear} aria-label="Clear search" onPointerDown={event => event.preventDefault()}
                   onClick={() => { onQuery(""); searchRef.current?.focus(); }}
-                  initial={{ opacity: 0, scale: .6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .6, transition: { duration: .1 } }} transition={reduced ? { duration: 0 } : GLIDE}>
+                  initial={{ opacity: 0, scale: .7 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: .7, transition: { duration: motionTokens.duration.instant } }} transition={reduced ? { duration: 0 } : GLIDE}>
                   <X size={14} strokeWidth={1.75} aria-hidden="true" />
                 </motion.button>}
               </AnimatePresence>
@@ -639,7 +645,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
 
           <motion.div ref={listFaceRef} className={styles.listFace} inert={!open || undefined} aria-hidden={!open || undefined} initial={false}
             animate={open ? { opacity: 1, y: 0, filter: "blur(0px)" } : { opacity: 0, y: reduced ? 0 : -6, filter: reduced ? "blur(0px)" : `blur(${blur.subtle}px)` }}
-            transition={open ? { y: GROW, opacity: { duration: .2, ease: enterEase, delay: reduced ? 0 : .04 }, filter: { duration: .22, ease: enterEase, delay: .04 } } : { duration: .1, ease: standardEase }}>
+            transition={open ? { y: GROW, opacity: { duration: motionTokens.duration.standard, ease: enterEase, delay: reduced ? 0 : .04 }, filter: { duration: motionTokens.duration.standard, ease: enterEase, delay: .04 } } : { duration: motionTokens.duration.instant, ease: standardEase }}>
             <div ref={scrollRef} className={styles.scroll}>
               <div id={listId} className={styles.options} role="listbox" aria-label="Countries">
                 <motion.span className={styles.highlight} style={{ y: hy, height: hh, opacity: ho }} aria-hidden="true" />
@@ -648,7 +654,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
                     const selected = row.entry.iso === current.iso;
                     return <div key={row.key} id={optionId(row.key)} role="option" aria-selected={selected} className={styles.option} data-active={row.key === activeKey || undefined}
                       ref={node => { if (node) rowRefs.current.set(row.key, node); else rowRefs.current.delete(row.key); }}
-                      onPointerMove={event => { if (event.pointerType === "mouse" && row.key !== activeKey) setActive(row.key); }}
+                      onPointerMove={event => { if (event.pointerType !== "mouse") return; keyNav.current = false; if (row.key !== activeKey) setActive(row.key); }}
                       onPointerDown={event => event.preventDefault()} onClick={() => pick(row.entry)}>
                       <span className={styles.flag} aria-hidden="true">{flagOf(row.entry.iso)}</span>
                       <span className={styles.name}>{row.entry.name}</span>
@@ -678,7 +684,7 @@ export const PhoneInput = forwardRef<HTMLInputElement, PhoneInputProps>(function
         <AnimatePresence initial={false}>
           {showCheck && <motion.span key="ok" className={styles.valid} aria-hidden="true"
             initial={reduced ? { opacity: 0 } : { opacity: 0, scale: .6, filter: `blur(${blur.subtle}px)` }} animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-            exit={{ opacity: 0, scale: reduced ? 1 : .8, transition: { duration: .1 } }} transition={reduced ? { duration: .12 } : motionTokens.spring.snappy}>
+            exit={{ opacity: 0, scale: reduced ? 1 : .8, transition: { duration: motionTokens.duration.instant } }} transition={reduced ? { duration: motionTokens.duration.instant } : motionTokens.spring.snappy}>
             <Check size={16} strokeWidth={2} />
           </motion.span>}
         </AnimatePresence>

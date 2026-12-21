@@ -36,6 +36,7 @@
 .cell[data-empty] { transform: scale(0); background: var(--level-0); }
 .grid[data-reveal="hidden"] .cell { opacity: 0; transform: scale(.5); transition: none; }
 .grid[data-reveal="hidden"] .cell[data-empty] { transform: scale(0); }
+/* motion: chart draw-in wave on first view; the cells develop slower than interface motion and start from .5 on purpose. */
 .grid[data-reveal="revealing"] .cell { transition: background-color 320ms var(--ease-standard) var(--delay), transform var(--duration-spring) var(--ease-spring) var(--delay), opacity 360ms var(--ease-enter) var(--delay); }
 .grid[data-highlight] .cell:not([data-empty]) { opacity: .2; }
 .grid[data-highlight="0"] .cell[data-level="0"], .grid[data-highlight="1"] .cell[data-level="1"], .grid[data-highlight="2"] .cell[data-level="2"], .grid[data-highlight="3"] .cell[data-level="3"], .grid[data-highlight="4"] .cell[data-level="4"] { opacity: 1; }
@@ -76,7 +77,8 @@
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
-  .cell, .grid[data-reveal="revealing"] .cell { transition: background-color var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard); }
+  .cell, /* motion: chart draw-in wave on first view; the cells develop slower than interface motion and start from .5 on purpose. */
+.grid[data-reveal="revealing"] .cell { transition: background-color var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard); }
   .grid[data-reveal="hidden"] .cell { transform: none; }
   .cell[data-empty], .grid[data-reveal="hidden"] .cell[data-empty] { opacity: 0; transform: none; }
   .month, .ring { transition: opacity var(--duration-fast) var(--ease-standard); }

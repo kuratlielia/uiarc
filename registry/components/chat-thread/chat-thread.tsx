@@ -175,11 +175,12 @@ type Row =
 const { spring, duration, ease, blur } = motionTokens;
 const enter = [...ease.enter] as [number, number, number, number];
 const standard = [...ease.standard] as [number, number, number, number];
+/** Spring tokens restated as stiffness and damping, so a retarget keeps its velocity. */
 const physical = (visualDuration: number, bounce: number): Transition => {
   const root = 2 * Math.PI / (visualDuration * 1.2);
   return { type: "spring", stiffness: root * root, damping: 2 * (1 - bounce) * root, mass: 1 };
 };
-const SETTLE = physical(.44, 0), GROW = physical(spring.smooth.visualDuration, 0), POP = physical(.3, 0), ARRIVE = physical(.46, 0);
+const SETTLE = physical(spring.morph.visualDuration, 0), GROW = physical(spring.smooth.visualDuration, 0), POP = physical(spring.morph.visualDuration, 0), ARRIVE = physical(spring.smooth.visualDuration, 0);
 const DEFAULT_REACTIONS = ["👍", "❤️", "😂", "🎉", "👀", "🙏"];
 const STICK_DISTANCE = 48, FAR_DISTANCE = 180;
 
@@ -596,7 +597,7 @@ export const ChatThread = forwardRef<ChatThreadHandle, ChatThreadProps>(function
                           <ul className={styles.reactions} aria-label={t.reactions}>
                             <AnimatePresence initial={false} mode="popLayout">
                               {message.reactions.map(reaction => <motion.li key={reaction.emoji} layout={!reduced}
-                                initial={reduced ? { opacity: 0 } : { opacity: 0, scale: .6 }} animate={{ opacity: 1, scale: 1 }} exit={reduced ? { opacity: 0 } : { opacity: 0, scale: .6 }} transition={POP}>
+                                initial={reduced ? { opacity: 0 } : { opacity: 0, scale: .7 }} animate={{ opacity: 1, scale: 1 }} exit={reduced ? { opacity: 0 } : { opacity: 0, scale: .7 }} transition={POP}>
                                 <button type="button" className={styles.reaction} aria-pressed={!!reaction.mine} aria-label={t.reactionCount(reaction.emoji, reaction.count, !!reaction.mine)} onClick={() => react(message.id, reaction.emoji)}>
                                   <span aria-hidden="true">{reaction.emoji}</span><Count value={reaction.count} reduced={reduced} />
                                 </button>
@@ -687,10 +688,10 @@ function ReactionPicker({ open, mine, reactions, reduced, labels, id, onToggle, 
     </button>
     <AnimatePresence>
       {open && <motion.div id={id} role="group" aria-label={labels.reactions} className={styles.picker} data-mine={mine || undefined} onKeyDown={onKeyDown}
-        initial={reduced ? { opacity: 0 } : { opacity: 0, scale: .85, y: below ? -6 : 6 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={reduced ? { opacity: 0 } : { opacity: 0, scale: .9, y: below ? -4 : 4, transition: { duration: duration.exit, ease: standard } }}
+        initial={reduced ? { opacity: 0 } : { opacity: 0, scale: .9, y: below ? -6 : 6 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={reduced ? { opacity: 0 } : { opacity: 0, scale: .9, y: below ? -4 : 4, transition: { duration: duration.exit, ease: standard } }}
         transition={reduced ? { duration: duration.fast } : POP}>
         {reactions.map((emoji, index) => <motion.button key={emoji} type="button" className={styles.emoji} aria-label={labels.reactWith(emoji)} data-emoji-index={index} tabIndex={index === active ? 0 : -1}
-          initial={reduced ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ ...POP, delay: reduced ? 0 : index * .025 }}
+          initial={reduced ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ ...POP, delay: reduced ? 0 : index * motionTokens.stagger.item }}
           onFocus={() => setActive(index)} onClick={() => onPick(emoji)}>{emoji}</motion.button>)}
       </motion.div>}
     </AnimatePresence>

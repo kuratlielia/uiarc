@@ -15,7 +15,7 @@
 /* Color is the only press response: the target never scales. */
 .dropzone:has(.trigger:active) { background: var(--surface-muted); }
 /* A file over the target closes the dashes into a solid edge and the target breathes, slowly, while it waits. */
-.dropzone.dragging { background: color-mix(in oklab, var(--accent) 2.5%, var(--surface)); animation: breathe 2.2s var(--ease-in-out) infinite; }
+.dropzone.dragging { background: color-mix(in oklab, var(--accent) 2.5%, var(--surface)); animation: breathe 2.2s var(--ease-in-out) infinite; } /* motion: ambient breathing while a file hovers */
 @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.012); } }
 /* Light that follows the pointer: a wash inside, and a brighter stretch of the edge nearest the file. */
 .wash, .glow { position: absolute; inset: 0; border-radius: inherit; opacity: 0; pointer-events: none; transition: opacity var(--duration-standard) var(--ease-standard); }

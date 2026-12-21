@@ -59,6 +59,7 @@ const TAU = Math.PI * 2;
 const { spring, ease, stagger, duration } = motionTokens;
 /** Motion drops inherited velocity on time-defined springs, so values that retarget mid-flight run the same springs written as stiffness and damping. */
 const physical = ({ visualDuration, bounce }: { visualDuration: number; bounce: number }, restDelta = .0005) => { const root = (2 * Math.PI) / (visualDuration * 1.2); return { type: "spring" as const, stiffness: root * root, damping: 2 * (1 - bounce) * root, restDelta, restSpeed: restDelta * 2 }; };
+// motion: arcs drawing in and resettling on new data are chart motion, so reveal and settle run longer than interface presets.
 const reveal = physical({ visualDuration: .72, bounce: 0 });
 const settle = physical({ visualDuration: .5, bounce: 0 });
 const pop = physical(spring.snappy, .002);
@@ -152,6 +153,7 @@ function Count({ value, format, reduced }: { value: number; format: (value: numb
     if (state.target === value && !reduced) { if (!state.mv.isAnimating()) el.textContent = format(value); return; }
     state.target = value;
     if (reduced) { state.mv.jump(value); el.textContent = format(value); return; }
+    // motion: the centre number counts to its new value, a data readout rather than interface motion.
     animate(state.mv, value, physical({ visualDuration: .4, bounce: 0 }, Math.max(Math.abs(value - state.mv.get()) * .001, 1e-6)));
   }, [value, format, reduced]);
   useEffect(() => () => { live.current?.mv.destroy(); live.current = null; }, []);

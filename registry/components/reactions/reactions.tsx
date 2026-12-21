@@ -97,6 +97,7 @@ function RollingCount({ value, reduced }: { value: number; reduced: boolean }) {
 }
 
 /** An impulse rather than a keyframe: the icon starts at rest with velocity, overshoots, and settles. A quick second tap adds to the motion instead of restarting it. */
+// motion: an impulse spring with velocity and a small overshoot is the point of the kick, so it keeps its own physics.
 const kick = { type: "spring", stiffness: 420, damping: 39 } as const;
 
 function KickIcon({ icon: Icon, pop, reduced }: { icon: LucideIcon; pop: number; reduced: boolean }) {
@@ -133,9 +134,11 @@ function Picker({ options, reacted, reduced, onPick }: { options: ReactionOption
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const x = useMotionValue(0);
   const placed = useRef(false);
+  /** Arrow keys land the highlight instantly; only the pointer glides it. */
+  const keyNav = useRef(false);
   useLayoutEffect(() => {
     const target = buttons.current[active]?.offsetLeft ?? 0;
-    if (!placed.current || reduced) { placed.current = true; x.jump(target); return; }
+    if (!placed.current || reduced || keyNav.current) { placed.current = true; x.jump(target); return; }
     // A new target retargets the running spring and keeps its velocity, so a fast sweep glides instead of stepping.
     animate(x, target, motionTokens.spring.morph);
   }, [active, reduced, x]);
@@ -147,6 +150,7 @@ function Picker({ options, reacted, reduced, onPick }: { options: ReactionOption
     const next = event.key in steps ? (focusIndex + steps[event.key]! + count) % count : event.key === "Home" ? 0 : event.key === "End" ? count - 1 : -1;
     if (next < 0) return;
     event.preventDefault();
+    keyNav.current = true;
     setHovered(null);
     setFocusIndex(next);
     buttons.current[next]?.focus();
@@ -161,7 +165,7 @@ function Picker({ options, reacted, reduced, onPick }: { options: ReactionOption
         const Icon = item.icon;
         const lit = index === active;
         return <motion.button key={item.id} ref={node => { buttons.current[index] = node; }} type="button" className={styles.option} aria-label={item.label} aria-pressed={reacted.has(item.id)} tabIndex={index === focusIndex ? 0 : -1}
-          onFocus={() => setFocusIndex(index)} onPointerMove={event => { if (event.pointerType === "mouse" && hovered !== index) setHovered(index); }} onClick={() => onPick(item.id)}
+          onFocus={() => setFocusIndex(index)} onPointerMove={event => { keyNav.current = false; if (event.pointerType === "mouse" && hovered !== index) setHovered(index); }} onClick={() => onPick(item.id)}
           initial={reduced ? fadeIn : iconIn} animate={rest} transition={reduced ? { duration: motionTokens.duration.fast } : { ...iconEnter, delay: .04 + index * motionTokens.stagger.item, opacity: { ...iconEnter.opacity, delay: .04 + index * motionTokens.stagger.item }, filter: { ...iconEnter.filter, delay: .04 + index * motionTokens.stagger.item } }}>
           <motion.span className={styles.optionIcon} animate={{ scale: lit && !reduced ? 1.14 : 1, y: lit && !reduced ? -1 : 0 }} transition={motionTokens.spring.snappy}><Icon size={20} strokeWidth={1.75} aria-hidden="true" /></motion.span>
         </motion.button>;

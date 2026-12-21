@@ -12,6 +12,7 @@ export const ease = {
 
 /** The one entrance a hero plays: children rise in reading order, once. */
 export const heroGroup: Variants = { hidden: {}, shown: { transition: { staggerChildren: motionTokens.stagger.line, delayChildren: .04 } } };
+// motion: the hero's one page-load entrance is a deliberate reveal, longer than interface motion.
 export const heroRise: Variants = {
   hidden: { opacity: 0, y: 12, filter: `blur(${motionTokens.blur.subtle}px)` },
   shown: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: .64, ease: ease.enter } },

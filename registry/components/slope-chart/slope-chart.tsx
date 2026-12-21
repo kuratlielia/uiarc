@@ -45,7 +45,7 @@ export interface SlopeChartProps {
 type Row = { item: SlopeItem; y0: number; y1: number; l0: number; l1: number; rank0: number; rank1: number; order: number };
 
 const { spring } = motionTokens;
-const follow = { stiffness: 480, damping: 42, restDelta: .01 };
+const follow = { stiffness: spring.responsive.stiffness, damping: spring.responsive.damping, restDelta: .01 };
 const LABEL_GAP = 20, PAD = 14, HEAD = 28;
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 const grouped = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
@@ -139,6 +139,8 @@ export function SlopeChart({ data, label, startLabel, endLabel, formatValue, for
   const tipX = useMotionValue(0), tipY = useMotionValue(0);
   const tipSpringX = useSpring(tipX, follow), tipSpringY = useSpring(tipY, follow);
   const wasShown = useRef(false);
+  // Keyboard moves land the tooltip at once; only the pointer gets the glide.
+  const keyed = useRef(false);
   const activeRow = rows.find(row => row.item.key === active) ?? null;
   // The tooltip keeps the last item's content while it fades out, so it never collapses to an empty box mid-fade.
   const [shownKey, setShownKey] = useState<string | null>(null);
@@ -153,7 +155,7 @@ export function SlopeChart({ data, label, startLabel, endLabel, formatValue, for
     const left = clamp(cx - tw / 2, 0, Math.max(0, width - tw));
     const top = clamp(HEAD + (above ? mid - th - 16 : mid + 16), 0, Math.max(0, plotHeight + HEAD - th));
     tipX.set(left); tipY.set(top);
-    if (!wasShown.current || reduced) { tipSpringX.jump(left); tipSpringY.jump(top); }
+    if (!wasShown.current || reduced || keyed.current) { tipSpringX.jump(left); tipSpringY.jump(top); }
     wasShown.current = true;
   });
 
@@ -172,7 +174,7 @@ export function SlopeChart({ data, label, startLabel, endLabel, formatValue, for
     }
     return distance <= 22 ? best?.item.key ?? null : null;
   };
-  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => { if (event.pointerType === "mouse" || event.buttons) setActive(nearest(event.clientX, event.clientY)); };
+  const onPointerMove = (event: PointerEvent<HTMLDivElement>) => { keyed.current = false; if (event.pointerType === "mouse" || event.buttons) setActive(nearest(event.clientX, event.clientY)); };
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (empty) return;
     if (event.key === "Escape" && active) { event.preventDefault(); setActive(null); return; }
@@ -180,6 +182,7 @@ export function SlopeChart({ data, label, startLabel, endLabel, formatValue, for
     const moves: Record<string, number> = { ArrowDown: at + 1, ArrowRight: at + 1, ArrowUp: at < 0 ? 0 : at - 1, ArrowLeft: at < 0 ? 0 : at - 1, Home: 0, End: byEnd.length - 1 };
     if (!(event.key in moves)) return;
     event.preventDefault();
+    keyed.current = true;
     setActive(byEnd[clamp(moves[event.key]!, 0, byEnd.length - 1)]!.item.key);
   };
 
@@ -208,6 +211,7 @@ export function SlopeChart({ data, label, startLabel, endLabel, formatValue, for
             <line className={styles.axis} x1={x1} x2={x1} y1={0} y2={plotHeight} />
             {rows.map((row, i) => {
               const key = row.item.key, on = active === key, accent = highlightKey === key;
+              // motion: slopes draw in once like a chart (0.7s per line, dots land as each line ends).
               const delay = reduced ? 0 : i * .05;
               return <g key={key} className={styles.item} data-on={on || undefined} data-accent={accent || undefined} data-dim={(active !== null && !on) || undefined}>
                 <motion.path className={styles.leader} initial={false} animate={{ d: `M${x0 - 6},${row.l0}L${x0 - 1},${row.y0}` }} transition={settle} />

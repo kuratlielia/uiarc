@@ -100,6 +100,8 @@ export function CommandPalette({ items, placeholder = "Search commands", onSelec
   const listRef = useRef<HTMLDivElement>(null);
   const lastPointer = useRef({ x: -1, y: -1 });
   const highlightShown = useRef(false);
+  /** Keyboard moves land the highlight instantly; only pointer moves glide. */
+  const keyboardMove = useRef(false);
   const highlightY = useMotionValue(0);
   const highlightHeight = useMotionValue(0);
   const highlightOpacity = useMotionValue(0);
@@ -148,21 +150,21 @@ export function CommandPalette({ items, placeholder = "Search commands", onSelec
     return () => observer.disconnect();
   }, []);
 
-  // One highlight follows the active result on a snappy spring, for the pointer and arrow keys alike, and fades in when it first appears.
+  // One highlight follows the active result: it glides on a snappy spring for the pointer, lands instantly for arrow keys, and fades in when it first appears.
   useLayoutEffect(() => {
     const node = activeId ? document.getElementById(`${inputId}-${activeId}`) : null;
     if (!node) {
       highlightShown.current = false;
-      animate(highlightOpacity, 0, { duration: reduced ? 0 : .1 });
+      animate(highlightOpacity, 0, { duration: reduced ? 0 : motionTokens.duration.instant });
       return;
     }
-    const move: ValueAnimationTransition<number> = !highlightShown.current || reduced ? { duration: 0 } : motionTokens.spring.snappy;
+    const move: ValueAnimationTransition<number> = !highlightShown.current || reduced || keyboardMove.current ? { duration: 0 } : motionTokens.spring.snappy;
     // Rows sit inside positioned groups, so their offset is summed up to the list (layout transforms stay out of it).
     let top = 0;
     for (let element: HTMLElement | null = node; element && element !== listRef.current; element = element.offsetParent as HTMLElement | null) top += element.offsetTop + (element === node ? 0 : element.clientTop);
     animate(highlightY, top, move);
     animate(highlightHeight, node.offsetHeight, move);
-    animate(highlightOpacity, 1, { duration: reduced ? 0 : .08 });
+    animate(highlightOpacity, 1, { duration: reduced ? 0 : motionTokens.duration.instant });
     highlightShown.current = true;
   }, [activeId, filtered, inputId, reduced, highlightY, highlightHeight, highlightOpacity]);
 
@@ -178,6 +180,7 @@ export function CommandPalette({ items, placeholder = "Search commands", onSelec
     inputRef.current?.focus();
   }
   function handleKeyDown(event: ReactKeyboardEvent<HTMLInputElement>) {
+    if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) keyboardMove.current = true;
     if (event.key === "ArrowDown") { event.preventDefault(); setActiveIndex(Math.min(safeActiveIndex + 1, Math.max(filtered.length - 1, 0))); }
     if (event.key === "ArrowUp") { event.preventDefault(); setActiveIndex(Math.max(safeActiveIndex - 1, 0)); }
     if (event.key === "Home") { event.preventDefault(); setActiveIndex(0); }
@@ -198,7 +201,7 @@ export function CommandPalette({ items, placeholder = "Search commands", onSelec
       <label className={styles.visuallyHidden} htmlFor={inputId}>{label}</label>
       <input ref={inputRef} id={inputId} role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls={`${inputId}-results`} aria-activedescendant={activeId ? `${inputId}-${activeId}` : undefined} value={query} onChange={event => { setQuery(event.target.value); setActiveIndex(null); }} onKeyDown={handleKeyDown} placeholder={placeholder} autoComplete="off"/>
       <AnimatePresence mode="popLayout" initial={false}>
-        {query ? <motion.button key="clear" className={styles.clearButton} type="button" aria-label="Clear search" onClick={() => { setQuery(""); setActiveIndex(null); inputRef.current?.focus(); }} initial={reduced ? false : { opacity: 0, scale: .6, filter: `blur(${motionTokens.blur.subtle}px)` }} animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }} exit={reduced ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: .6, filter: `blur(${motionTokens.blur.subtle}px)`, transition: leave }} transition={reduced ? { duration: 0 } : { default: motionTokens.spring.snappy, opacity: { duration: motionTokens.duration.instant } }}><X width={15} height={15} aria-hidden="true"/></motion.button> : null}
+        {query ? <motion.button key="clear" className={styles.clearButton} type="button" aria-label="Clear search" onClick={() => { setQuery(""); setActiveIndex(null); inputRef.current?.focus(); }} initial={reduced ? false : { opacity: 0, scale: .7, filter: `blur(${motionTokens.blur.subtle}px)` }} animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }} exit={reduced ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, scale: .7, filter: `blur(${motionTokens.blur.subtle}px)`, transition: leave }} transition={reduced ? { duration: 0 } : { default: motionTokens.spring.snappy, opacity: { duration: motionTokens.duration.instant } }}><X width={15} height={15} aria-hidden="true"/></motion.button> : null}
       </AnimatePresence>
       {onClose ? <button className={styles.closeButton} type="button" aria-label="Close command palette" onClick={onClose}>Esc</button> : null}
       <kbd className={styles.commandKey}>⌘ K</kbd>
@@ -217,6 +220,7 @@ export function CommandPalette({ items, placeholder = "Search commands", onSelec
                   // Ignore the synthetic moves browsers send while the list scrolls under a still pointer.
                   if (event.clientX === lastPointer.current.x && event.clientY === lastPointer.current.y) return;
                   lastPointer.current = { x: event.clientX, y: event.clientY };
+                  keyboardMove.current = false;
                   if (index !== safeActiveIndex) setActiveIndex(index);
                 }} variants={rowExit} initial={reduced ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit="exit" transition={reduced ? { duration: 0 } : { default: enter, layout: motionTokens.spring.smooth }}><span className={styles.itemIcon} aria-hidden="true">{item.icon ?? <CommandIcon width={16} height={16}/>}</span><span className={styles.resultCopy}><span className={styles.resultLabel}><Highlighted text={item.label} ranges={rangesById.get(item.id) ?? []}/></span>{item.description && <span className={styles.resultDescription}>{item.description}</span>}</span>{item.shortcut && <span className={styles.shortcut}>{keysOf(item.shortcut).map((key, i) => <kbd key={i}>{key}</kbd>)}</span>}</motion.button>)}</AnimatePresence>
               </motion.div>)}

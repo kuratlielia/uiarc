@@ -32,7 +32,7 @@ export interface NotificationCenterProps {
 type View = "all" | "unread";
 
 const enter: Transition = { duration: motionTokens.duration.standard, ease: [...motionTokens.ease.enter] };
-const exitFast: Transition = { duration: motionTokens.duration.fast, ease: [...motionTokens.ease.standard] };
+const exitFast: Transition = { duration: motionTokens.duration.exit, ease: [...motionTokens.ease.standard] };
 const instant: Transition = { duration: 0 };
 const textIn: TargetAndTransition = { opacity: 0, y: "0.3em", filter: `blur(${motionTokens.blur.soft}px)` };
 const textOut: TargetAndTransition = { opacity: 0, y: "-0.3em", filter: `blur(${motionTokens.blur.subtle}px)`, transition: exitFast };
@@ -40,7 +40,7 @@ const iconIn: TargetAndTransition = { opacity: 0, scale: .6, filter: `blur(${mot
 const shown: TargetAndTransition = { opacity: 1, y: "0em", scale: 1, filter: "blur(0px)" };
 const fadeOut: TargetAndTransition = { opacity: 0, transition: { duration: motionTokens.duration.instant } };
 /** Bulk actions cascade down the list, capped so the whole sweep stays under a quarter second. */
-const cascade = (index: number) => Math.min(index * motionTokens.stagger.item, .2);
+const cascade = (index: number) => Math.min(index * motionTokens.stagger.item, motionTokens.duration.standard);
 
 /** Outgoing copies are hidden from assistive tech while they fade, so live text reads only the current value. */
 function Swap(props: HTMLMotionProps<"span">) {
@@ -202,8 +202,8 @@ export function NotificationCenter({ notifications: initial, label = "Notificati
                   <button ref={(node) => { if (node) itemRefs.current.set(item.id, node); else itemRefs.current.delete(item.id); }} type="button" className={styles.itemToggle} aria-expanded={expandedId === item.id} aria-label={`${item.title}${item.read ? "" : ", unread"}. ${expandedId === item.id ? "Hide details" : "Show details"}`} onClick={() => setExpandedId((current) => current === item.id ? null : item.id)}>
                     <span className={styles.itemTitle}><strong>{item.title}</strong>
                       <AnimatePresence initial={false} custom={bulk}>{!item.read && <motion.span key="dot" className={styles.unreadDot} aria-hidden="true" custom={bulk}
-                        variants={{ exit: (isBulk: boolean) => reduce ? fadeOut : { opacity: 0, scale: .3, transition: { ...exitFast, delay: isBulk ? cascade(index) : 0 } } }}
-                        initial={reduce ? { opacity: 0 } : { opacity: 0, scale: .3 }} animate={{ opacity: 1, scale: 1 }} exit="exit" transition={reduce ? instant : motionTokens.spring.snappy} />}</AnimatePresence>
+                        variants={{ exit: (isBulk: boolean) => reduce ? fadeOut : { opacity: 0, scale: .7, transition: { ...exitFast, delay: isBulk ? cascade(index) : 0 } } }}
+                        initial={reduce ? { opacity: 0 } : { opacity: 0, scale: .7 }} animate={{ opacity: 1, scale: 1 }} exit="exit" transition={reduce ? instant : motionTokens.spring.snappy} />}</AnimatePresence>
                     </span>
                     <span className={styles.itemPreview}>{item.description ?? (item.actor ? `From ${item.actor.name}` : "View update details")}</span>
                   </button>
