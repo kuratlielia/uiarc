@@ -2,6 +2,12 @@
 
 New free components and blocks ship regularly. Every entry links to its live preview on uiarc.dev.
 
+## 2026-12-26
+
+### Added
+
+- [Input group](https://uiarc.dev/components/input-group) (component): One field that joins an input with prefixes, suffixes, pickers and inline buttons like copy and clear. Focus and radii are shared across every combination.
+
 ## 2026-12-24
 
 ### Added
