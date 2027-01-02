@@ -342,8 +342,8 @@ export function ShortcutRecorder({
   const shown = pending?.shortcut ?? current;
   const tokens = recording ? shortcutTokens(live.join("+"), platform) : shown ? shortcutTokens(shown, platform) : [];
   const state = recording ? "recording" : pending ? "conflict" : "idle";
-  const canReset = !recording && (pending !== null || (current ?? null) !== (restoreTo ?? null));
-  const canClear = !recording && !!current && !pending;
+  const canReset = !disabled && !recording && (pending !== null || (current ?? null) !== (restoreTo ?? null));
+  const canClear = !disabled && !recording && !!current && !pending;
   const message = pending
     ? { tone: "warning" as const, key: `c-${pending.shortcut}`, body: <>{pending.reserved ? "Reserved for" : "Already used by"} <strong className={styles.strong}>{pending.conflict.label}</strong></> }
     : nudge ? { tone: "hint" as const, key: `n-${nudge}`, body: <>{nudge}</> }
