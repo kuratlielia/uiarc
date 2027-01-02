@@ -183,7 +183,7 @@ export function CommandPalette({ items, placeholder = "Search commands", onSelec
     if (event.key === "Enter" && target) { event.preventDefault(); choose(target); }
     if (event.key === "Escape") {
       event.preventDefault();
-      if (query) { setQuery(""); setActiveIndex(null); }
+      if (query) { event.stopPropagation(); setQuery(""); setActiveIndex(null); }
       else onClose?.();
     }
   }
